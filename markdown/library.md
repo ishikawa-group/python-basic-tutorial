@@ -17,15 +17,15 @@
   ```
 
 ## pip
-* If your computer doesn't have a library you want to use, install it using `pip`, which is a package manager.
+* If a library you want to use is not installed, install it using `pip`, which is a package manager.
 * Any packages in PyPI (https://pypi.org/) is available.
-* This should be done **outside** the Python interpreter or script (that is, terminal).
-  ```bash
-  pip install numpy
-  ```
-* In Jupyter notebook (Google colab), do like
+* In Google Colab, major libraries are already installed. To install other libraries, put `!` and do like
   ```bash
   !pip install numpy
+  ```
+* On your own computer, this should be done **outside** the Python interpreter or script (that is, terminal).
+  ```bash
+  pip install numpy
   ```
 * To update some library,
   ```bash
