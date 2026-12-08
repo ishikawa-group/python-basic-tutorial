@@ -7,6 +7,7 @@
 * The LTU computes a weighted sum of its inputs ($z = w_1x_1 + w_2x_2 + \cdots + w_n x_n = {\bf w}^T\cdot{\bf x}$), then applies a step function to sum and outputs the result: $h_w({\bf x}) = {\rm step}(z) = {\rm step}({\bf w}^T\cdot{\bf x})$.
 * Common step function used in perceptrons are 
 
+$$
 \begin{align*}
 {\rm heaviside}(z)= \left\{
     \begin{matrix}
@@ -24,11 +25,11 @@
     \end{matrix}
 \right.
 \end{align*}
+$$
 
-```{image} ../fig/perceptron.png
-:width: 60%
-:align: center
-```
+<p align=center>
+<img src="../fig/perceptron.png" width=60%>
+</p>
 
 * A single LTU can be used for simple linear binary classification. It computes a linear combination of the inputs and if the result exceeds a threshold. Otherwise it outputs the positive class or else outputs the negative class.
 * For example, you can use a single LTU to classify iris flowers based on the petal length and width. Training an LTU means finding the right values for weights $w_0$, $w_1$, and $w_2$.
@@ -37,10 +38,9 @@
 * An multi-layer perceptron (MLP) typically has a following architecture: one (passthrough) input layer, one or more layers of LTUs (called *hidden layers*), and one final layer of the LTUs (called the output layer).
 * Every layer except the output layer includes a bias neuron and is fully connected to the next layer. When an ANN has two or more hidden layers, it is called a *deep neural network*.
 
-```{image} ../fig/mlp.png
-:width: 70%
-:align: center
-```
+<p align=center>
+<img src="../fig/mlp.png" width=70%>
+</p>
 
 ### Backpropagation
 * For many years, researchers struggled to find a way to train MLPs, without success. But in 1986, D. E. Rumelhart et al. published a groundbreaking article introducing the backpropagation training algorithm.
@@ -50,10 +50,9 @@
 * It computes how much each neuron in the last hidden layer contributed to the output. Similarly, contributions to the output from neurons in the hidden layer can be measured.
 * This reverse pass efficiently measures the error gradient across all the connection weights in the network by propagating the error gradient backward in the network.
 
-```{image} ../fig/backpropagation.png
-:width: 70%
-:align: center
-```
+<p align=center>
+<img src="../fig/backpropagation.png" width=70%>
+</p>
 
 ### Activation function
 * In order for the backpropagation to work properly, the authors made a key change to the MLP's architecture: they replaced the step function with the sigmoid function, $\sigma(z) = 1/(1+\exp(-z))$.
@@ -66,10 +65,9 @@
     * ${\rm ReLU}(z) = \max(0,z)$ is continuous but unfortunately not differentiable at $z=0$ (the slope changes 
       abruptly, which can make gradient descent bounce around). However, in practice, it works very well and has the advantage of being fast to compute. It does not have a maximum output value also helps reduce some issues during gradient descent.
 
-```{image} ../fig/activation.png
-:width: 100%
-:align: center
-```
+<p align=center>
+<img src="../fig/activation.png" width=100%>
+</p>
 
 ### Loss function
 * An MLP is often used for classification, with each output corresponding to a different binary class.
@@ -103,10 +101,9 @@ where $z_i$ is the raw output (logit) and $\sigma(z) = 1/(1+\exp(-z))$ is the si
   structured grid data, such as images.
 * Unlike fully connected layers in MLPs where every neuron connects to all neurons in the previous layer, CNNs use *convolutional layers* that apply learnable filters to local regions of the input.
 
-```{image} ../fig/cnn.png
-:width: 90%
-:align: center
-```
+<p align=center>
+<img src="../fig/cnn.png" width=90%>
+</p>
 
 ### Convolutional Layer
 * A convolutional layer applies a set of learnable filters (kernels) to the input. Each filter slides across the input and computes dot products, producing a *feature map*.
@@ -188,10 +185,9 @@ where $K$ is kernel size, $P$ is padding, and $S$ is stride.
 * During each training step, each neuron has a probability $p$ (typically 0.5) of being temporarily removed.
 * This prevents neurons from co-adapting too much and forces the network to learn more robust features.
 
-```{image} ../fig/dropout.png
-:width: 60%
-:align: center
-```
+<p align="center">
+<img src="../fig/dropout.png" width=60%>
+</p>
 
 * **Important**: During testing/inference, dropout is turned off and all neurons are used. To keep the expected output the same in training and inference, the outputs of the remaining neurons are multiplied by $1/(1-p)$ during training (this is what `nn.Dropout` in PyTorch does), so no scaling is needed at inference.
 
@@ -209,12 +205,12 @@ where $K$ is kernel size, $P$ is padding, and $S$ is stride.
   3. Scale and shift with learnable parameters $\gamma$ and $\beta$
 
 * For a mini-batch of activations, it normalizes by:
-
+$$
 \begin{gather*}
 \hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}} \\
 y_i = \gamma \hat{x}_i + \beta
 \end{gather*}
-
+$$
 where $\mu_B$ and $\sigma_B^2$ are the mean and variance of the mini-batch, and $\gamma$, $\beta$ are learnable parameters.
 
 * **Example**: Imagine you have activations [100, 200, 150, 50] in a mini-batch

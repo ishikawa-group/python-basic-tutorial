@@ -1,0 +1,14 @@
+# Files that should not be copied to the webpage (docs/)
+
+# Datasets
+data
+gan/data
+transformer/data
+
+# Build settings
+.bookignore
+.gitignore
+package.json
+package-lock.json
+requirements.txt
+BUILD.md

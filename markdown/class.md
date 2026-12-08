@@ -126,7 +126,7 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 * display_info: Method that prints out the maker, model, and year of the car.
 * Create an instance of the Car class, set some values for its attributes, and display its information.
 
-[answer](./answer.md#class)
+<a href="./answer.md#class">answer</a>
 
 ---
 

@@ -67,7 +67,7 @@
 ## Exercise
 * Define and call the function that repeats the string you inputted ("abc" -> "abcabc")
 
-[answer](./answer.md#function-1)
+<a href="./answer.md#function1">answer</a>
 
 ## Argument
 * **argument** is the variable that one passes to the function. The function usually does some procedure using that argument. You can pass an argument to the function, like
@@ -139,4 +139,4 @@
 ## Exercise
 1. Create a function that takes two numbers as arguments and returns their sum.
 2. Create a function that receives a list (e.g. [10, 20, 30]), and then returns the new list in which each elements are doubled.
-[answer](./answer.md#function-2)
+<a href="./answer.md#function2">answer</a>

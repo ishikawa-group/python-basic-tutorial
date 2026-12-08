@@ -68,4 +68,4 @@
 
 ## Exercise (numpy)
 * Let's say you have sales data for a week represented as a NumPy array. Calculate the total sales for the week.
-[answer](./answer.md#numpy)
+<a href="./answer.md#numpy">answer</a>

@@ -123,4 +123,4 @@
 
 ## Exercise
 * Create a dictionary representing a person's information (name, age, city) and access specific elements.
-[answer](./answer.md#dict)
+<a href="./answer.md#dict">answer</a>

@@ -36,4 +36,4 @@ print(f"a = {a}, b={b}")
 1. Define the variables `name` (string) and `age` (integer), and print them in one sentence like "My name is John and I am 20 years old." using the f-string.
 2. Define `pi = 3.14159265`, and print it (a) as a float with 2 decimal points and (b) in the exponential format with 3 decimal points.
 
-[answer](./answer.md#print)
+<a href="./answer.md#print">answer</a>
