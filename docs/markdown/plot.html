@@ -558,8 +558,8 @@ plt.show()
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
 <span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
 
-<span class="hljs-comment"># setting font family</span>
-plt.rcParams[<span class="hljs-string">"font.family"</span>] = <span class="hljs-string">"Arial"</span>
+<span class="hljs-comment"># setting font family ("serif", "sans-serif", "monospace", or the name of a font installed)</span>
+plt.rcParams[<span class="hljs-string">"font.family"</span>] = <span class="hljs-string">"serif"</span>
 
 x = np.linspace(<span class="hljs-number">0</span>, <span class="hljs-number">4</span>*np.pi, <span class="hljs-number">100</span>)
 y = np.sin(x)
@@ -573,17 +573,8 @@ ax.plot(x, y)
 ax.set_xlabel(<span class="hljs-string">"x-axis"</span>, fontsize=<span class="hljs-number">16</span>)
 ax.set_ylabel(<span class="hljs-string">"y = sin(x)"</span>, fontsize=<span class="hljs-number">16</span>)
 
-<span class="hljs-comment"># when changing font size</span>
-<span class="hljs-comment">## old ticklabels</span>
-xticklabel = ax.get_xticklabels()
-yticklabel = ax.get_yticklabels()
-
-<span class="hljs-comment">## new ticklabels</span>
-ax.set_xticklabels(labels=xticklabel, fontsize=<span class="hljs-number">16</span>)
-ax.set_yticklabels(labels=yticklabel, fontsize=<span class="hljs-number">16</span>)
-
-<span class="hljs-comment"># adjusting tick parameters</span>
-ax.tick_params(direction=<span class="hljs-string">"in"</span>, length=<span class="hljs-number">10</span>, width=<span class="hljs-number">1</span>)
+<span class="hljs-comment"># changing font size of tick labels and adjusting tick parameters</span>
+ax.tick_params(labelsize=<span class="hljs-number">16</span>, direction=<span class="hljs-string">"in"</span>, length=<span class="hljs-number">10</span>, width=<span class="hljs-number">1</span>)
 
 plt.tight_layout()
 plt.show()
@@ -668,7 +659,7 @@ plt.show()
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Plot","level":"1.4.3","depth":2,"next":{"title":"Numpy","level":"1.4.4","depth":2,"path":"markdown/numpy.md","ref":"./markdown/numpy.md","articles":[]},"previous":{"title":"Generative adversarial network","level":"1.4.2","depth":2,"path":"markdown/gan_basic.md","ref":"./markdown/gan_basic.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/plot.md","mtime":"2026-12-08T12:46:46.369Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T13:12:26.831Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Plot","level":"1.4.3","depth":2,"next":{"title":"Numpy","level":"1.4.4","depth":2,"path":"markdown/numpy.md","ref":"./markdown/numpy.md","articles":[]},"previous":{"title":"Generative adversarial network","level":"1.4.2","depth":2,"path":"markdown/gan_basic.md","ref":"./markdown/gan_basic.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/plot.md","mtime":"2026-12-08T13:16:32.217Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T13:16:34.184Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

@@ -147,8 +147,8 @@ plt.show()
 import numpy as np
 import matplotlib.pyplot as plt
 
-# setting font family
-plt.rcParams["font.family"] = "Arial"
+# setting font family ("serif", "sans-serif", "monospace", or the name of a font installed)
+plt.rcParams["font.family"] = "serif"
 
 x = np.linspace(0, 4*np.pi, 100)
 y = np.sin(x)
@@ -162,17 +162,8 @@ ax.plot(x, y)
 ax.set_xlabel("x-axis", fontsize=16)
 ax.set_ylabel("y = sin(x)", fontsize=16)
 
-# when changing font size
-## old ticklabels
-xticklabel = ax.get_xticklabels()
-yticklabel = ax.get_yticklabels()
-
-## new ticklabels
-ax.set_xticklabels(labels=xticklabel, fontsize=16)
-ax.set_yticklabels(labels=yticklabel, fontsize=16)
-
-# adjusting tick parameters
-ax.tick_params(direction="in", length=10, width=1)
+# changing font size of tick labels and adjusting tick parameters
+ax.tick_params(labelsize=16, direction="in", length=10, width=1)
 
 plt.tight_layout()
 plt.show()
