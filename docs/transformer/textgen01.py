@@ -39,7 +39,7 @@ def get_batch(data, batch_size, block_size):
     x: block_size characters
     y: the same part shifted by one character (= the next characters)
     """
-    starts = torch.randint(len(data) - block_size - 1, (batch_size,))
+    starts = torch.randint(len(data) - block_size, (batch_size,))
     x = torch.stack([data[i:i + block_size] for i in starts])
     y = torch.stack([data[i + 1:i + block_size + 1] for i in starts])
     return x, y
