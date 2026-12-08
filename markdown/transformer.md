@@ -212,7 +212,7 @@ x = token_embedding(character) + position_embedding(position)
 | **Loss** | BCE (+ L1) | Cross entropy |
 | **Randomness** | Random noise as the input | Random choice of the next token |
 
-# Example scripts
+## Example scripts
 * The scripts are in the [transformer](https://github.com/ishikawa-group/python-basic-tutorial/tree/main/transformer) directory of the repository of this tutorial.
 * They become more advanced step by step:
 
@@ -237,7 +237,7 @@ x = token_embedding(character) + position_embedding(position)
   python textgen03.py
   ```
 
-## Results
+### Results
 * The bigram model (`textgen02.py`) looks at one character only, so the loss does not become lower than about 2.5. The generated text looks like a row of random characters.
 
 ```
@@ -277,7 +277,7 @@ Duke they at you.
 * The above results were obtained with CPU (it took about 6 minutes for `textgen03.py`). The generated text is different every time and in every environment.
 * Note that the model has only about 0.6 million parameters and learned from the text of 1 MB. The large language models have more than billions of parameters and learn from far larger text, but the basic mechanism is the same.
 
-## Things to try
+### Things to try
 * Change `prompt` in the last line to some words (e.g. `prompt="ROMEO:"`), and see how the text continues. Only the characters contained in the training text can be used.
 * Change `steps`, `embed_dim`, `num_heads`, or `num_layers` in `textgen03.py`, and see how the loss and the generated text change.
 * Change `block_size` to a small value (e.g. 4). The model can look at fewer characters, so the text becomes poor.

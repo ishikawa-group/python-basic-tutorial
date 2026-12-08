@@ -79,4 +79,4 @@
 1. Create a new text file and write some content to it using Python.
 2. Read the content from the file you just created.
 
-<a href="./answer.md#file">answer</a>
+[answer](./answer.md#file)

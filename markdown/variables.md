@@ -114,4 +114,4 @@ print(d + e)
 1. Create two variables x and y and assign integer values to them.
 2. Perform arithmetic operations (addition, subtraction, multiplication, division) using these variables.
 3. Print the results of each operation.
-<a href="./answer.md#variable">answer</a>
+[answer](./answer.md#variable)

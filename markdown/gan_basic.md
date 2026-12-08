@@ -12,17 +12,19 @@
   - The Discriminator tries to get better at catching fakes
   - As they compete, both improve - and the Generator learns to create realistic images.
 
-<p align="center">
-<img src="../fig/gan.png" width=60%>
-</p>
+```{image} ../fig/gan.png
+:width: 60%
+:align: center
+```
 
 ## Example: MNIST Handwritten Digits
 * A classic example of GAN is generating handwritten digit images. The MNIST dataset contains 60,000 images of 
 handwritten digits (0-9).
 
-<p align=center>
-<img src="../fig/mnist.png" width=40%>
-</p>
+```{image} ../fig/mnist.png
+:width: 40%
+:align: center
+```
 
 **How it works:**
 1. The Generator starts with random noise (meaningless numbers)
@@ -49,15 +51,15 @@ handwritten digits (0-9).
 - In the advanced example, images are normalized to [-1, 1], so Tanh is used for the Generator output instead
 
 
-# GAN Training Overview
+## GAN Training Overview
 * Training a GAN involves alternating between two steps:
 
-## 1. Train Discriminator
+### 1. Train Discriminator
 - Show real images → should output "real" (1)
 - Show fake images from Generator → should output "fake" (0)
 - Update Discriminator weights to improve classification
 
-## 2. Train Generator
+### 2. Train Generator
 - Generate fake images
 - Try to fool Discriminator into saying "real"
 - Update Generator weights to produce more realistic images
@@ -78,14 +80,14 @@ handwritten digits (0-9).
 └─────────────────────────────────────────────────────────┘
 ```
 
-## Loss Function in GAN
+### Loss Function in GAN
 * Both the Generator and the Discriminator use the **adversarial loss**, i.e. the binary cross entropy (BCE) loss for the real/fake classification.
 * For image-to-image tasks, the L1 loss is also used for the Generator. This is explained in [the advanced page](./gan_advanced.md).
 
 
-# Summary
+## Summary
 
-## Structure of the script
+### Structure of the script
 * The script for generating the MNIST digits, [gan/mnist_gan.py](https://github.com/ishikawa-group/python-basic-tutorial/blob/main/gan/mnist_gan.py), has the following structure.
   1. **Define hyperparameters**: size of the random noise (`latent_dim = 64`), number of neurons in the hidden layers (`hidden_dim = 256`), batch size, number of epochs, and learning rate
   2. **Define Generator**: random noise (64) → hidden layers with ReLU → image (28x28 = 784 pixels) with Sigmoid
@@ -101,7 +103,7 @@ handwritten digits (0-9).
 - **Adversarial training**: D and G compete - as D gets better at detecting fakes, G gets better at creating them
 - **Result**: After training, G can generate realistic digit images from any random noise input
 
-## Running the script
+### Running the script
 * To run it in Google Colab, download the repository and execute the script in the `gan` directory. Do the following in a code cell.
   ```
   !git clone https://github.com/ishikawa-group/python-basic-tutorial.git
