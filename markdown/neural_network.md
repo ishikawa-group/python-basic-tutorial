@@ -2,7 +2,7 @@
 * In this lecture, we will learn the basics of the neural network (NN).
 
 ## Perceptron
-* The perceptron is one of the simplest artificial neural network (ANN) archtechtures.
+* The perceptron is one of the simplest artificial neural network (ANN) architectures.
 * It is based on a artificial neuron called a linear threshold unit (LTU): the inputs and output are numbers and each input connection is associated with a weight $w$.
 * The LTU computes a weighted sum of its inputs ($z = w_1x_1 + w_2x_2 + \cdots + w_n x_n = {\bf w}^T\cdot{\bf x}$), then applies a step function to sum and outputs the result: $h_w({\bf x}) = {\rm step}(z) = {\rm step}({\bf w}^T\cdot{\bf x})$.
 * Common step function used in perceptrons are 
@@ -35,8 +35,8 @@ $$
 * For example, you can use a single LTU to classify iris flowers based on the petal length and width. Training an LTU means finding the right values for weights $w_0$, $w_1$, and $w_2$.
 
 ### Multi-layer perceptron
-* An multi-layer perceptron (MLP) typically has a following architechture: one (passthrough) input layer, one or more layers of LTUs (called *hidden layers*), and one final layer of the LTUs (called the output layer).
-* Every layer except the output layer includes a bias neuron and is fully connected to the next layer. When an ANN has two or more hidden layers, it is called a *deep neutral network*.
+* An multi-layer perceptron (MLP) typically has a following architecture: one (passthrough) input layer, one or more layers of LTUs (called *hidden layers*), and one final layer of the LTUs (called the output layer).
+* Every layer except the output layer includes a bias neuron and is fully connected to the next layer. When an ANN has two or more hidden layers, it is called a *deep neural network*.
 
 <p align=center>
 <img src="../fig/mlp.png" width=70%>
@@ -44,7 +44,7 @@ $$
 
 ### Backpropagation
 * For many years, researchers struggled to find a way to train MLPs, without success. But in 1986, D. E. Rumelhart et al. published a groundbreaking article introducing the backpropagation training algorithm.
-* For each training instance, the algorithm feeds it to the network and coumputes the output of every neuron in each consective layer.
+* For each training instance, the algorithm feeds it to the network and computes the output of every neuron in each consecutive layer.
 * Then it measures the network's output error (i.e. the difference between the desired output and the actual output 
   of the network). The error is measured by the **loss function**.
 * It computes how much each neuron in the last hidden layer contributed to the output. Similarly, contributions to the output from neurons in the hidden layer can be measured.
@@ -55,7 +55,7 @@ $$
 </p>
 
 ### Activation function
-* In order for the backpropagation to work properly, the authors made a key change to the MLP's archtecture: they replaced the step function with the sigmoid function, $\sigma(z) = 1/(1+\exp(-z))$.
+* In order for the backpropagation to work properly, the authors made a key change to the MLP's architecture: they replaced the step function with the sigmoid function, $\sigma(z) = 1/(1+\exp(-z))$.
 * This was an important change, because the step function contains only flat segments, so there is no gradient to work with. However, the sigmoid function has a well-defined nonzero derivative everywhere, allowing gradient descent to make some progress at every step.
 * The backpropagation algorithm may be used with other activation functions, instead of the sigmoid function.
 * Two popular activation functions are:
@@ -71,11 +71,11 @@ $$
 
 ### Loss function
 * An MLP is often used for classification, with each output corresponding to a different binary class.
-* Let's consider the binary classification problem, in which the machine learning model tries to categolize the sample either into 0 or 1.
-* The classifier tries to calculate the probability for categolizing the sample data. Good classifier has lower loss function, and in binary classification problem the binary cross entropy (BCE) loss is often used.
+* Let's consider the binary classification problem, in which the machine learning model tries to categorize the sample either into 0 or 1.
+* The classifier tries to calculate the probability for categorizing the sample data. Good classifier has lower loss function, and in binary classification problem the binary cross entropy (BCE) loss is often used.
 
 $$
-BCE = -\frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left\{ y_i\ln p + (1-y_i)\ln(1-p(y_i)) \right\}
+BCE = -\frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left\{ y_i\ln p(y_i) + (1-y_i)\ln(1-p(y_i)) \right\}
 $$
 
 * Here, $y_i$ is the actual class label (e.g. 0 or 1) obtained from the labeled data. $p(y_i)$ is the probability of that class, calculated from the model. When $p(y_i)$ is close to $y_i$, the BCE loss is small.
@@ -165,9 +165,9 @@ where $K$ is kernel size, $P$ is padding, and $S$ is stride.
 
 <p align="center">
 <img src="../fig/dropout.png" width=60%>
-<p>
+</p>
 
-* **Important**: During testing/inference, dropout is turned off, but the weights are scaled by $(1-p)$ to account for the missing neurons during training.
+* **Important**: During testing/inference, dropout is turned off and all neurons are used. To keep the expected output the same in training and inference, the outputs of the remaining neurons are multiplied by $1/(1-p)$ during training (this is what `nn.Dropout` in PyTorch does), so no scaling is needed at inference.
 
 ## Batch Normalization
 * Batch normalization is a technique to improve training stability and speed by normalizing the inputs to each layer.

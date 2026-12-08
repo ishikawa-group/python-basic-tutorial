@@ -33,7 +33,7 @@
 * `np.arange(n)`: sequence of numbers with n elements.
 
 #### Linear spacing
-* You can have an uniformly-ditributed numbers by `linspace` function.
+* You can have an uniformly-distributed numbers by `linspace` function.
   ```python
   import numpy as np
   x = np.linspace(-10, 10, 100)  # start, end, number of points

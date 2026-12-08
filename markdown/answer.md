@@ -55,6 +55,22 @@ print("Age:",  person["age"])
 print("City:", person["city"])
 ```
 
+## print
+<p id="print"></p>
+
+1.
+```python
+name = "John"
+age = 20
+print(f"My name is {name} and I am {age} years old.")
+```
+2.
+```python
+pi = 3.14159265
+print(f"pi = {pi:.2f}")  # => pi = 3.14
+print(f"pi = {pi:.3e}")  # => pi = 3.142e+00
+```
+
 ## file
 <p id="file"></p>
 
@@ -117,13 +133,13 @@ print(new_list)
 
 ```python
 class Car:
-    def __init__(self, make, model, year):
-        self.make = make
+    def __init__(self, maker, model, year):
+        self.maker = maker
         self.model = model
         self.year = year
 
     def display_info(self):
-        print(f"Car: {self.year} {self.make} {self.model}")
+        print(f"Car: {self.year} {self.maker} {self.model}")
 
 # Creating an instance of the Car class
 my_car = Car("Toyota", "Corolla", 2020)
@@ -147,78 +163,6 @@ total_sales = np.sum(sales)
 print("Total sales for the week: ", total_sales)
 ```
 
-## scipy
-<p id="scipy"></p>
-
-```python
-import numpy as np
-from scipy import integrate
-
-# Define the function to integrate
-def my_func(x):
-    #return x**2  # Example function: x^2
-    return np.exp(-x**2)
-
-# Perform numerical integration using quad
-result, _ = integrate.quad(my_func, -10, 10)  # Integrate x^2 from 0 to 4
-
-print("Result of the integration:", result)
-```
-
-## pandas
-<p id="pandas1"></p>
-
-1. 
-```python
-import pandas as pd
-
-# Load the sales data into a Pandas DataFrame
-file_path = "sales_data.csv"  # Replace with your file path
-data = pd.read_csv(file_path)
-
-# Display the first few rows of the DataFrame
-print("First few rows of the data:")
-print(dat)
-
-# Calculate basic statistics
-total_sales = data["Sales"].sum()
-average_sales = data["Sales"].mean()
-max_sales = data["Sales"].max()
-min_sales = data["Sales"].min()
-
-print("Total Sales: ",   total_sales)
-print("Average Sales: ", average_sales)
-print("Maximum Sales: ", max_sales)
-print("Minimum Sales: ", min_sales)
-```
-
-<p id="pandas2"></p>
-
-2. 
-```python
-import pandas as pd
-import matplotlib.pyplot as plt
-
-# import csv
-df = pd.read_csv("employee.csv")
-
-# taking high-salary group
-df_high = df[df["Salary"] > 55000]
-
-# calculate and print the mean values
-ave_age_high = df_high["Age"].mean()
-ave_age = df["Age"].mean()
-print(f"Average age of salary > 55k is {ave_age_high:.1f}.")
-print(f"Average age of all is {ave_age:.1f}.")
-
-# mean values by Department
-print(df.groupby("Department").mean(numeric_only=True))
-
-# scatter plot
-df.plot(x="Age", y="Salary", kind="scatter")
-plt.show()
-```
-
 ## Plot
 
 <p id="plot"></p>
@@ -235,44 +179,5 @@ plt.plot(x, y_line)
 plt.scatter(x, y_point, color="r")
 plt.xlabel("x")
 plt.ylabel("f = cos(x)")
-plt.show()
-```
-
-## Machine learning
-
-<p id="ml"></p>
-
-```python
-from sklearn import datasets, linear_model
-import matplotlib.pyplot as plt
-import pandas as pd
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import r2_score
-
-dia = datasets.load_diabetes()
-X = pd.DataFrame(dia.data, columns=dia.feature_names)
-y = pd.DataFrame(dia.target, columns=["target"])
-df = pd.concat([X, y], axis=1)
-
-x = df[["bmi"]]
-
-x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2)
-
-model = linear_model.LinearRegression()
-model.fit(x_train, y_train)
-
-r2_train = r2_score(y_train, model.predict(x_train))
-r2_test  = r2_score(y_test, model.predict(x_test))
-
-print(f"Training R2: {r2_train:.3f}")
-print(f"Test R2: {r2_test:.3f}")
-
-# plot
-plt.figure(figsize=(5, 5))
-plt.scatter(df["bmi"], df["target"])
-plt.plot(x_test, model.predict(x_test), color="red")
-plt.xlabel("bmi")
-plt.ylabel("target")
-plt.title("bmi vs target (Linear Regression)")
 plt.show()
 ```

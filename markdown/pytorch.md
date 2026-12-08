@@ -106,6 +106,11 @@ model = nn.Sequential(
 
 ```python
 # For binary classification (real/fake)
+# The input is the probability, i.e. the output of Sigmoid
+criterion = nn.BCELoss()
+
+# The same loss including Sigmoid inside
+# The input is the raw output (logit) without Sigmoid
 criterion = nn.BCEWithLogitsLoss()
 
 # For regression (pixel-wise difference)

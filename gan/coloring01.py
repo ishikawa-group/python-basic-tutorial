@@ -30,7 +30,7 @@ def train(train_loader, epochs=1, learning_rate=2e-4):
 
 def generate(generator, test_loader):
     """Colorize test images and save result."""
-    print(f"generate(generator, test_loader")
+    print("generate(generator, test_loader)")
     print("  -> Would colorize test images")
     print("  -> Would save result.png")
     return "result.png"

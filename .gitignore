@@ -1,3 +1,15 @@
 images*
 *.ckpt
 example.txt
+
+# datasets downloaded when running the scripts
+/data/
+gan/data/MNIST/
+gan/data/HFAF-dataset/
+
+# build tools and caches
+node_modules/
+__pycache__/
+
+# favicon etc. of the webpage (would be matched by images* above)
+!/docs/gitbook/images/

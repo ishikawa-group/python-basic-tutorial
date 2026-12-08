@@ -123,7 +123,7 @@
   print(i)  # => not defined
   ```
 
-* This is because `i` in the above funcion is *local variable*.
+* This is because `i` in the above function is *local variable*.
 * Instead, variables defined outside the function is *global variable* so they can be accessed even inside the function.
   ```python
   i = 10
@@ -138,5 +138,5 @@
 
 ## Exercise
 1. Create a function that takes two numbers as arguments and returns their sum.
-2. Create a function that recieves a list (e.g. [10, 20, 30]), and then returns the new list in which each elements are doubled.
+2. Create a function that receives a list (e.g. [10, 20, 30]), and then returns the new list in which each elements are doubled.
 <a href="./answer.md#function2">answer</a>

@@ -20,7 +20,7 @@
   ```
 * You can combine lists as
   ```python
-  [0, 1, 2] + [3, 4]  # => [0, 1, 2, 3, 4, 5]
+  [0, 1, 2] + [3, 4]  # => [0, 1, 2, 3, 4]
   ```
 * Multiplication is also possible
   ```python

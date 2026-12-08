@@ -5,7 +5,7 @@
 
 | letter | meaning             |
 | ------ | ------------------- |
-| r      | read (defualt)      |
+| r      | read (default)      |
 | w      | write               |
 | a      | append              |
 
@@ -62,7 +62,7 @@
           line = line.strip()
           print(line)
   ```
-* `strip` is the function to remove change-line charactors.
+* `strip` is the function to remove change-line characters.
 
 * The `with` statement works with any "context manager" that needs setup/cleanup. For example, in PyTorch:
   ```python

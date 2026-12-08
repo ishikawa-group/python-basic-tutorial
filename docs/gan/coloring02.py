@@ -100,9 +100,9 @@ class Discriminator(nn.Module):
         self.model = nn.Sequential(
             nn.Flatten(),
             nn.Linear(input_dim, hidden_dim),
-            nn.ReLU(0.2),
+            nn.LeakyReLU(0.2),
             nn.Linear(hidden_dim, hidden_dim),
-            nn.ReLU(0.2),
+            nn.LeakyReLU(0.2),
             nn.Linear(hidden_dim, 1),
             nn.Sigmoid(),
         )

@@ -3,7 +3,7 @@
 <html lang="" >
     <head>
         <meta charset="UTF-8">
-        <title>Generative adversarial network (advanced) · Python Introductino</title>
+        <title>Generative adversarial network (advanced) · Python Introduction</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 6.0.2">
@@ -422,6 +422,56 @@
                                 <h1 id="gan-advanced-topics">GAN advanced topics</h1>
 <ul>
 <li>Here some advanced topics about the GAN are explained</li>
+<li>As an example, we use the GAN that colorizes grayscale images of anime faces.</li>
+</ul>
+<h1 id="example-scripts">Example scripts</h1>
+<ul>
+<li>The scripts are in the <a href="https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan" target="_blank">gan</a> directory of the repository of this tutorial.</li>
+<li>They become more advanced step by step:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Generator</th>
+<th>Discriminator</th>
+<th>Generator loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>coloring01.py</code></td>
+<td>-</td>
+<td>-</td>
+<td>- (dummy script that only prints the flow)</td>
+</tr>
+<tr>
+<td><code>coloring02.py</code></td>
+<td>Simple encoder-decoder</td>
+<td>Fully connected</td>
+<td>BCE</td>
+</tr>
+<tr>
+<td><code>coloring03.py</code></td>
+<td>U-Net</td>
+<td>Fully connected</td>
+<td>BCE + L1</td>
+</tr>
+<tr>
+<td><code>coloring04.py</code></td>
+<td>U-Net</td>
+<td>PatchGAN</td>
+<td>BCE + L1</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>To run them, execute the script in the <code>gan</code> directory (see <a href="gan_basic.html">the GAN basics page</a> for downloading the repository).<pre><code class="lang-bash"><span class="hljs-built_in">cd</span> python-basic-tutorial/gan
+python coloring04.py
+</code></pre>
+</li>
+<li>The images in <code>gan/data/HFAF-small</code> are used. This is a subset of the <a href="https://github.com/VickkiMars/HFAF-dataset" target="_blank">HFAF dataset</a>, made with <code>data/download_hfaf.py</code> and <code>data/hfaf_subset.py</code>.</li>
+<li>After the training, the grayscale inputs (top), colorized images (middle), and original images (bottom) are displayed.</li>
 </ul>
 <h1 id="convolution-and-conv2d">Convolution and Conv2d</h1>
 <ul>
@@ -558,37 +608,32 @@ y = up(x)
 </ul>
 <p><strong>Encoder (downsampling):</strong></p>
 <ul>
-<li>Shrinks the image step by step: e.g., 96x96 → 48x48 → 24x24 → 12x12 → 6x6</li>
+<li>Shrinks the image step by step: e.g., 64x64 → 32x32 → 16x16 → 8x8</li>
 <li>Each step extracts higher-level features</li>
 <li>Captures "what" is in the image (shapes, objects)</li>
 </ul>
 <p><strong>Decoder (upsampling):</strong></p>
 <ul>
-<li>Expands the image back: 6x6 → 12x12 → 24x24 → 48x48 → 96x96</li>
+<li>Expands the image back: 8x8 → 16x16 → 32x32 → 64x64</li>
 <li>Each step reconstructs spatial details</li>
 <li>Reconstructs "where" things are</li>
 </ul>
-<pre><code>Input                                              Output
-  │                                                  ▲
-  ▼                                                  │
+<pre><code>Input (64x64)                                  Output (64x64)
+   │                                                ▲
+   ▼                                                │
 ┌─────┐                                          ┌─────┐
-│96x96│─────────────────────────────────────────▶│96x96│  Skip Connection
+│32x32│─────────────────────────────────────────▶│32x32│  Skip Connection
 └──┬──┘                                          └──▲──┘
    │                                                │
    ▼                                                │
 ┌─────┐                                          ┌─────┐
-│48x48│─────────────────────────────────────────▶│48x48│  Skip Connection
+│16x16│─────────────────────────────────────────▶│16x16│  Skip Connection
 └──┬──┘                                          └──▲──┘
    │                                                │
    ▼                                                │
-┌─────┐                                          ┌─────┐
-│24x24│─────────────────────────────────────────▶│24x24│  Skip Connection
-└──┬──┘                                          └──▲──┘
-   │                                                │
-   ▼                                                │
-┌─────┐              Bottleneck                  ┌─────┐
-│12x12│─────────────────────────────────────────▶│12x12│
-└─────┘                                          └─────┘
+┌─────┐              Bottleneck                     │
+│ 8x8 │─────────────────────────────────────────────┘
+└─────┘
 
    ◀─── Encoder (shrink) ───▶  ◀─── Decoder (expand) ───▶
 </code></pre><h3 id="skip-connections">Skip Connections</h3>
@@ -597,7 +642,7 @@ y = up(x)
 </ul>
 <p><strong>The Problem without Skip Connections:</strong></p>
 <ul>
-<li>When the image shrinks to 6x6, fine details (edges, textures) are lost</li>
+<li>When the image shrinks to 8x8, fine details (edges, textures) are lost</li>
 <li>The decoder has to "guess" these details when expanding back</li>
 <li>Result: blurry output images</li>
 </ul>
@@ -660,15 +705,15 @@ y = up(x)
         <span class="hljs-variable language_">self</span>.model = nn.Sequential(
             <span class="hljs-comment"># Input: 4 channels (1 gray + 3 color for conditional GAN)</span>
             nn.Conv2d(<span class="hljs-number">4</span>, <span class="hljs-number">64</span>, kernel_size=<span class="hljs-number">4</span>, stride=<span class="hljs-number">2</span>, padding=<span class="hljs-number">1</span>),   <span class="hljs-comment"># 64-&gt;32</span>
-            nn.ReLU(<span class="hljs-number">0.2</span>),
+            nn.LeakyReLU(<span class="hljs-number">0.2</span>),
 
             nn.Conv2d(<span class="hljs-number">64</span>, <span class="hljs-number">128</span>, kernel_size=<span class="hljs-number">4</span>, stride=<span class="hljs-number">2</span>, padding=<span class="hljs-number">1</span>), <span class="hljs-comment"># 32-&gt;16</span>
             nn.BatchNorm2d(<span class="hljs-number">128</span>),
-            nn.ReLU(<span class="hljs-number">0.2</span>),
+            nn.LeakyReLU(<span class="hljs-number">0.2</span>),
 
             nn.Conv2d(<span class="hljs-number">128</span>, <span class="hljs-number">256</span>, kernel_size=<span class="hljs-number">4</span>, stride=<span class="hljs-number">2</span>, padding=<span class="hljs-number">1</span>), <span class="hljs-comment"># 16-&gt;8</span>
             nn.BatchNorm2d(<span class="hljs-number">256</span>),
-            nn.ReLU(<span class="hljs-number">0.2</span>),
+            nn.LeakyReLU(<span class="hljs-number">0.2</span>),
 
             nn.Conv2d(<span class="hljs-number">256</span>, <span class="hljs-number">1</span>, kernel_size=<span class="hljs-number">4</span>, stride=<span class="hljs-number">2</span>, padding=<span class="hljs-number">1</span>),  <span class="hljs-comment"># 8-&gt;4</span>
             nn.Sigmoid(),
@@ -681,12 +726,13 @@ y = up(x)
 <h3 id="training-with-patchgan">Training with PatchGAN</h3>
 <ul>
 <li>The loss function (BCELoss) works the same way</li>
-<li><code>torch.ones_like(output)</code> creates a grid of 1s (all patches should be "real")</li>
-<li><code>torch.zeros_like(output)</code> creates a grid of 0s (all patches should be "fake")</li>
+<li><code>torch.ones_like(pred_fake)</code> creates a grid of 1s (all patches should be "real")</li>
+<li><code>torch.zeros_like(pred_fake)</code> creates a grid of 0s (all patches should be "fake")</li>
 </ul>
 <pre><code class="lang-python"><span class="hljs-comment"># Loss is computed over all patches</span>
-loss_real = bce_loss(discriminator(gray, real), torch.ones_like(pred))
-loss_fake = bce_loss(discriminator(gray, fake), torch.zeros_like(pred))
+pred_fake = discriminator(gray, fake.detach())  <span class="hljs-comment"># [B, 1, 4, 4]</span>
+loss_real = bce_loss(discriminator(gray, real), torch.ones_like(pred_fake))
+loss_fake = bce_loss(pred_fake, torch.zeros_like(pred_fake))
 </code></pre>
 <h1 id="loss-functions-l1-loss-vs-bce-loss">Loss Functions: L1 Loss vs BCE Loss</h1>
 <ul>
@@ -741,20 +787,21 @@ loss = bce_loss(prediction, target)  <span class="hljs-comment"># Real (1) or Fa
 </tr>
 <tr>
 <td><strong>Without it</strong></td>
-<td>Unrealistic output</td>
 <td>Wrong colors/structure</td>
+<td>Blurry, unrealistic output</td>
 </tr>
 </tbody>
 </table>
 <h3 id="why-use-both">Why Use Both?</h3>
 <pre><code class="lang-python"><span class="hljs-comment"># Generator uses BOTH losses</span>
-loss_bce = bce_loss(discriminator(fake), torch.ones_like(pred))  <span class="hljs-comment"># Fool D</span>
+pred_fake = discriminator(gray, fake)
+loss_gan = bce_loss(pred_fake, torch.ones_like(pred_fake))  <span class="hljs-comment"># Fool D</span>
 loss_l1 = l1_loss(fake, real) * <span class="hljs-number">100</span>  <span class="hljs-comment"># Match target pixels</span>
-loss_g = loss_bce + loss_l1  <span class="hljs-comment"># Combined</span>
+loss_g = loss_gan + loss_l1  <span class="hljs-comment"># Combined</span>
 
 <span class="hljs-comment"># Discriminator uses only BCE</span>
-loss_real = bce_loss(discriminator(real), torch.ones_like(pred))  <span class="hljs-comment"># Real→1</span>
-loss_fake = bce_loss(discriminator(fake), torch.zeros_like(pred)) <span class="hljs-comment"># Fake→0</span>
+loss_real = bce_loss(discriminator(gray, real), torch.ones_like(pred_fake))            <span class="hljs-comment"># Real→1</span>
+loss_fake = bce_loss(discriminator(gray, fake.detach()), torch.zeros_like(pred_fake))  <span class="hljs-comment"># Fake→0</span>
 loss_d = (loss_real + loss_fake) / <span class="hljs-number">2</span>
 </code></pre>
 <p><strong>BCE alone</strong>: Generator might create realistic but wrong images
@@ -803,7 +850,7 @@ loss_d = (loss_real + loss_fake) / <span class="hljs-number">2</span>
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"next":{"title":"Answers","level":"1.5","depth":1,"path":"markdown/answer.md","ref":"./markdown/answer.md","articles":[]},"previous":{"title":"PyTorch","level":"1.4.5","depth":2,"path":"markdown/pytorch.md","ref":"./markdown/pytorch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introductino","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_advanced.md","mtime":"2025-12-23T23:38:27.906Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2025-12-24T01:33:28.307Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"next":{"title":"Answers","level":"1.5","depth":1,"path":"markdown/answer.md","ref":"./markdown/answer.md","articles":[]},"previous":{"title":"PyTorch","level":"1.4.5","depth":2,"path":"markdown/pytorch.md","ref":"./markdown/pytorch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_advanced.md","mtime":"2026-12-08T12:57:17.928Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T13:02:47.012Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

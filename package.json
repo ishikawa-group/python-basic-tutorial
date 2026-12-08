@@ -1,0 +1,14 @@
+{
+  "name": "python-basic-tutorial",
+  "private": true,
+  "description": "Build settings for the webpage (HonKit)",
+  "scripts": {
+    "build": "honkit build . docs"
+  },
+  "devDependencies": {
+    "gitbook-plugin-back-to-top-button": "0.1.4",
+    "gitbook-plugin-hide-published-with": "0.0.1",
+    "honkit": "6.0.2",
+    "honkit-plugin-katex": "1.1.7"
+  }
+}

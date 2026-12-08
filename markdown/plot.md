@@ -58,7 +58,7 @@
 ### Setting ticks
 * Ticks can be set as follows.
   ```python
-  plt.xticks(np.arange(0, 2+0.1, 9.5))
+  plt.xticks(np.arange(0, 2+0.1, 0.5))
   ```
 
 ---
@@ -94,7 +94,7 @@ plt.show()
 ### Setting limits
 ```python
 ax.set_xlim([0, 1])
-ax.set_xlim([0, 1])
+ax.set_ylim([0, 1])
 ```
 ### Setting labels
 ```python

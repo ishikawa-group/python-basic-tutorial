@@ -5,7 +5,7 @@
 * `if` statement can be written as follows
   ```python
   if a > 0:
-      print("a is lager than zero")
+      print("a is larger than zero")
   else:
       print("a is smaller than zero")
   ```
@@ -45,7 +45,7 @@
   for i in range(10):
       if i == 5:
           continue
-  else:
+      else:
           print(i)
   ```
 * The `for` loop goes to the next step when it finds `continue`. So rest of the part is not executed.
