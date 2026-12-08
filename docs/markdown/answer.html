@@ -559,71 +559,7 @@ total_sales = np.<span class="hljs-built_in">sum</span>(sales)
 
 <span class="hljs-built_in">print</span>(<span class="hljs-string">"Total sales for the week: "</span>, total_sales)
 </code></pre>
-<h2 id="scipy">scipy</h2>
-<p id="scipy"></p>
-
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
-<span class="hljs-keyword">from</span> scipy <span class="hljs-keyword">import</span> integrate
-
-<span class="hljs-comment"># Define the function to integrate</span>
-<span class="hljs-keyword">def</span> <span class="hljs-title function_">my_func</span>(<span class="hljs-params">x</span>):
-    <span class="hljs-comment">#return x**2  # Example function: x^2</span>
-    <span class="hljs-keyword">return</span> np.exp(-x**<span class="hljs-number">2</span>)
-
-<span class="hljs-comment"># Perform numerical integration using quad</span>
-result, _ = integrate.quad(my_func, -<span class="hljs-number">10</span>, <span class="hljs-number">10</span>)  <span class="hljs-comment"># Integrate x^2 from 0 to 4</span>
-
-<span class="hljs-built_in">print</span>(<span class="hljs-string">"Result of the integration:"</span>, result)
-</code></pre>
-<h2 id="pandas">pandas</h2>
-<p id="pandas1"></p>
-
-<ol>
-<li>```python
-import pandas as pd</li>
-</ol>
-<h1 id="load-the-sales-data-into-a-pandas-dataframe">Load the sales data into a Pandas DataFrame</h1>
-<p>file_path = "sales_data.csv"  # Replace with your file path
-data = pd.read_csv(file_path)</p>
-<h1 id="display-the-first-few-rows-of-the-dataframe">Display the first few rows of the DataFrame</h1>
-<p>print("First few rows of the data:")
-print(data.head())</p>
-<h1 id="calculate-basic-statistics">Calculate basic statistics</h1>
-<p>total_sales = data["Sales"].sum()
-average_sales = data["Sales"].mean()
-max_sales = data["Sales"].max()
-min_sales = data["Sales"].min()</p>
-<p>print("Total Sales: ",   total_sales)
-print("Average Sales: ", average_sales)
-print("Maximum Sales: ", max_sales)
-print("Minimum Sales: ", min_sales)</p>
-<pre><code>
-&lt;p id="pandas2"&gt;&lt;/p&gt;
-
-2. 
-```python
-import pandas as pd
-import matplotlib.pyplot as plt
-
-# import csv
-df = pd.read_csv("employee.csv")
-
-# taking high-salary group
-df_high = df[df["Salary"] &gt; 55000]
-
-# calculate and print the mean values
-ave_age_high = df_high["Age"].mean()
-ave_age = df["Age"].mean()
-print(f"Average age of salary &gt; 55k is {ave_age_high:.1f}.")
-print(f"Average age of all is {ave_age:.1f}.")
-
-# mean values by Department
-print(df.groupby("Department").mean(numeric_only=True))
-
-# scatter plot
-df.plot(x="Age", y="Salary", kind="scatter")
-plt.show()
-</code></pre><h2 id="plot">Plot</h2>
+<h2 id="plot">Plot</h2>
 <p id="plot"></p>
 
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
@@ -637,42 +573,6 @@ plt.plot(x, y_line)
 plt.scatter(x, y_point, color=<span class="hljs-string">"r"</span>)
 plt.xlabel(<span class="hljs-string">"x"</span>)
 plt.ylabel(<span class="hljs-string">"f = cos(x)"</span>)
-plt.show()
-</code></pre>
-<h2 id="machine-learning">Machine learning</h2>
-<p id="ml"></p>
-
-<pre><code class="lang-python"><span class="hljs-keyword">from</span> sklearn <span class="hljs-keyword">import</span> datasets, linear_model
-<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
-<span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd
-<span class="hljs-keyword">from</span> sklearn.model_selection <span class="hljs-keyword">import</span> train_test_split
-<span class="hljs-keyword">from</span> sklearn.metrics <span class="hljs-keyword">import</span> r2_score
-
-dia = datasets.load_diabetes()
-X = pd.DataFrame(dia.data, columns=dia.feature_names)
-y = pd.DataFrame(dia.target, columns=[<span class="hljs-string">"target"</span>])
-df = pd.concat([X, y], axis=<span class="hljs-number">1</span>)
-
-x = df[[<span class="hljs-string">"bmi"</span>]]
-
-x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=<span class="hljs-number">0.2</span>)
-
-model = linear_model.LinearRegression()
-model.fit(x_train, y_train)
-
-r2_train = r2_score(y_train, model.predict(x_train))
-r2_test  = r2_score(y_test, model.predict(x_test))
-
-<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Training R2: <span class="hljs-subst">{r2_train:<span class="hljs-number">.3</span>f}</span>"</span>)
-<span class="hljs-built_in">print</span>(<span class="hljs-string">f"Test R2: <span class="hljs-subst">{r2_test:<span class="hljs-number">.3</span>f}</span>"</span>)
-
-<span class="hljs-comment"># plot</span>
-plt.figure(figsize=(<span class="hljs-number">5</span>, <span class="hljs-number">5</span>))
-plt.scatter(df[<span class="hljs-string">"bmi"</span>], df[<span class="hljs-string">"target"</span>])
-plt.plot(x_test, model.predict(x_test), color=<span class="hljs-string">"red"</span>)
-plt.xlabel(<span class="hljs-string">"bmi"</span>)
-plt.ylabel(<span class="hljs-string">"target"</span>)
-plt.title(<span class="hljs-string">"bmi vs target (Linear Regression)"</span>)
 plt.show()
 </code></pre>
 
@@ -714,7 +614,7 @@ plt.show()
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Answers","level":"1.5","depth":1,"previous":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"path":"markdown/gan_advanced.md","ref":"./markdown/gan_advanced.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/answer.md","mtime":"2026-12-08T12:46:46.371Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T12:47:06.062Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Answers","level":"1.5","depth":1,"previous":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"path":"markdown/gan_advanced.md","ref":"./markdown/gan_advanced.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/answer.md","mtime":"2026-12-08T12:58:34.469Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T12:58:37.756Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
