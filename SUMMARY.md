@@ -23,7 +23,6 @@
   * [PyTorch](./markdown/pytorch.md)
   * [Generative adversarial network (advanced)](./markdown/gan_advanced.md)
 
-* [Transformer]()
-  * [Transformer](./markdown/transformer.md)
+* [Transformer](./markdown/transformer.md)
 
 * [Answers](./markdown/answer.md)
