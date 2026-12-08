@@ -8,3 +8,4 @@
   * Functions and Class
   * Neural network
   * Generative adversarial network
+  * Transformer

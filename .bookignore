@@ -8,6 +8,7 @@ markdown/try_except.md
 # Datasets
 data
 gan/data
+transformer/data
 
 # Build settings
 .bookignore
