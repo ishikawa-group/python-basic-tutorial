@@ -7,9 +7,8 @@ example.txt
 gan/data/MNIST/
 gan/data/HFAF-dataset/
 
-# build tools and caches
-node_modules/
+# caches
 __pycache__/
 
-# favicon etc. of the webpage (would be matched by images* above)
-!/docs/gitbook/images/
+# cache of Sphinx (the webpage itself is built into docs/)
+_build/

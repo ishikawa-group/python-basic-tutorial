@@ -1,879 +1,695 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="search" title="Search" href="../search.html"><link rel="next" title="GAN advanced topics" href="gan_advanced.html"><link rel="prev" title="Numpy" href="numpy.html">
 
-<!DOCTYPE HTML>
-<html lang="" >
-    <head>
-        <meta charset="UTF-8">
-        <title>PyTorch · Python Introduction</title>
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <meta name="description" content="">
-        <meta name="generator" content="HonKit 6.0.2">
-        
-        
-        
-    
-    <link rel="stylesheet" href="../gitbook/style.css">
-
-    
-            
-                
-                <link rel="stylesheet" href="../gitbook/honkit-plugin-katex/katex.min.css">
-                
-            
-                
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-back-to-top-button/plugin.css">
-                
-            
-                
-                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-highlight/website.css">
-                
-            
-                
-                <link rel="stylesheet" href="../gitbook/gitbook-plugin-search/search.css">
-                
-            
-                
-                <link rel="stylesheet" href="../gitbook/@honkit/honkit-plugin-fontsettings/website.css">
-                
-            
-        
-
-    
-
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-        
-    
-
-        
-    
-    
-    <meta name="HandheldFriendly" content="true"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="../gitbook/images/apple-touch-icon-precomposed-152.png">
-    <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
-
-    
-    <link rel="next" href="gan_advanced.html" />
-    
-    
-    <link rel="prev" href="numpy.html" />
-    
-
-    </head>
-    <body>
-        
-<div class="book honkit-cloak">
-    <div class="book-summary">
-        
-            
-<div id="book-search-input" role="search">
-    <input type="text" placeholder="Type to search" />
-</div>
-
-            
-                <nav role="navigation">
-                
-
-
-<ul class="summary">
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>PyTorch Basics - Python Introduction</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2e35e2b1" />
     
     
 
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
     
 
-    
-        
-        
-    
-        <li class="chapter " data-level="1.1" data-path="../">
-            
-                <a href="../">
-            
-                    
-                    Introduction
-            
-                </a>
-            
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
 
-            
-        </li>
-    
-        <li class="chapter " data-level="1.2" >
-            
-                <span>
-            
-                    
-                    Setup and Basics
-            
-                </span>
-            
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
 
-            
-            <ul class="articles">
-                
-    
-        <li class="chapter " data-level="1.2.1" data-path="setup.html">
-            
-                <a href="setup.html">
-            
-                    
-                    Environment setup
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.2.2" data-path="variables.html">
-            
-                <a href="variables.html">
-            
-                    
-                    Variables and operators
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.2.3" data-path="list_dict.html">
-            
-                <a href="list_dict.html">
-            
-                    
-                    List, tuple and dict
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.2.4" data-path="if_for.html">
-            
-                <a href="if_for.html">
-            
-                    
-                    If, for and while statement
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.2.5" data-path="print.html">
-            
-                <a href="print.html">
-            
-                    
-                    Print function
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.2.6" data-path="file.html">
-            
-                <a href="file.html">
-            
-                    
-                    File usage in Python
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.2.7" data-path="library.html">
-            
-                <a href="library.html">
-            
-                    
-                    Using libraries
-            
-                </a>
-            
-
-            
-        </li>
-    
-
-            </ul>
-            
-        </li>
-    
-        <li class="chapter " data-level="1.3" >
-            
-                <span>
-            
-                    
-                    Functions and Class
-            
-                </span>
-            
-
-            
-            <ul class="articles">
-                
-    
-        <li class="chapter " data-level="1.3.1" data-path="function.html">
-            
-                <a href="function.html">
-            
-                    
-                    Functions
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.3.2" data-path="class.html">
-            
-                <a href="class.html">
-            
-                    
-                    Class
-            
-                </a>
-            
-
-            
-        </li>
-    
-
-            </ul>
-            
-        </li>
-    
-        <li class="chapter " data-level="1.4" >
-            
-                <span>
-            
-                    
-                    Generative Adversarial Networks
-            
-                </span>
-            
-
-            
-            <ul class="articles">
-                
-    
-        <li class="chapter " data-level="1.4.1" data-path="neural_network.html">
-            
-                <a href="neural_network.html">
-            
-                    
-                    Neural network
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.4.2" data-path="gan_basic.html">
-            
-                <a href="gan_basic.html">
-            
-                    
-                    Generative adversarial network
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.4.3" data-path="plot.html">
-            
-                <a href="plot.html">
-            
-                    
-                    Plot
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.4.4" data-path="numpy.html">
-            
-                <a href="numpy.html">
-            
-                    
-                    Numpy
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter active" data-level="1.4.5" data-path="pytorch.html">
-            
-                <a href="pytorch.html">
-            
-                    
-                    PyTorch
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.4.6" data-path="gan_advanced.html">
-            
-                <a href="gan_advanced.html">
-            
-                    
-                    Generative adversarial network (advanced)
-            
-                </a>
-            
-
-            
-        </li>
-    
-
-            </ul>
-            
-        </li>
-    
-        <li class="chapter " data-level="1.5" data-path="transformer.html">
-            
-                <a href="transformer.html">
-            
-                    
-                    Transformer
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="1.6" data-path="answer.html">
-            
-                <a href="answer.html">
-            
-                    
-                    Answers
-            
-                </a>
-            
-
-            
-        </li>
-    
-
-    
-
-    <li class="divider"></li>
-
-    <li>
-        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
-            Published with HonKit
-        </a>
-    </li>
-</ul>
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
 
 
-                </nav>
-            
-        
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
     </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Python Introduction</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Python Introduction</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Setup and Basics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="setup.html">Environment setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="variables.html">Variables and operators</a></li>
+<li class="toctree-l1"><a class="reference internal" href="list_dict.html">List, tuple and dict</a></li>
+<li class="toctree-l1"><a class="reference internal" href="if_for.html">If, for and while statement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="print.html">Print function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file.html">File usage in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="library.html">Using libraries</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Functions and Class</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="function.html">Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="class.html">Class</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">PyTorch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gan_advanced.html">Generative adversarial network (advanced)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Transformer</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="transformer.html">Transformer</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Answers</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="answer.html">Answers</a></li>
+</ul>
 
-    <div class="book-body">
-        
-            <div class="body-inner">
-                
-                    
-
-<div class="book-header" role="navigation">
-    
-
-    <!-- Title -->
-    <h1>
-        <i class="fa fa-circle-o-notch fa-spin"></i>
-        <a href=".." >PyTorch</a>
-    </h1>
+</div>
 </div>
 
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          
 
-
-
-                    <div class="page-wrapper" tabindex="-1" role="main">
-                        <div class="page-inner">
-                            
-<div id="book-search-results">
-    <div class="search-noresults">
-    
-                                <section class="normal markdown-section">
-                                
-                                <h1 id="pytorch-basics">PyTorch Basics</h1>
-<ul>
-<li>PyTorch is a deep learning library developed by Meta (Facebook).</li>
-<li>It provides tensors (like NumPy arrays but with GPU support).</li>
-<li>It also supports automatic differentiation for building neural networks.</li>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="pytorch-basics">
+<h1>PyTorch Basics<a class="headerlink" href="#pytorch-basics" title="Link to this heading">¶</a></h1>
+<ul class="simple">
+<li><p>PyTorch is a deep learning library developed by Meta (Facebook).</p></li>
+<li><p>It provides tensors (like NumPy arrays but with GPU support).</p></li>
+<li><p>It also supports automatic differentiation for building neural networks.</p></li>
 </ul>
-<h2 id="import">Import</h2>
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> torch
-<span class="hljs-keyword">from</span> torch <span class="hljs-keyword">import</span> nn
-<span class="hljs-keyword">from</span> torch.optim <span class="hljs-keyword">import</span> Adam
-<span class="hljs-keyword">from</span> torch.utils.data <span class="hljs-keyword">import</span> DataLoader, random_split
-</code></pre>
-<h2 id="tensor">Tensor</h2>
-<ul>
-<li>A tensor is a multi-dimensional array (like NumPy), used for data and model weights.</li>
-<li>Two basics you will see all the time: <code>shape</code> (size) and <code>dtype</code> (type).</li>
-<li>Very small example:</li>
+<section id="import">
+<h2>Import<a class="headerlink" href="#import" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Adam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">random_split</span>
+</pre></div>
+</div>
+</section>
+<section id="tensor">
+<h2>Tensor<a class="headerlink" href="#tensor" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>A tensor is a multi-dimensional array (like NumPy), used for data and model weights.</p></li>
+<li><p>Two basics you will see all the time: <code class="docutils literal notranslate"><span class="pre">shape</span></code> (size) and <code class="docutils literal notranslate"><span class="pre">dtype</span></code> (type).</p></li>
+<li><p>Very small example:</p></li>
 </ul>
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> torch
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
-x = torch.tensor([[<span class="hljs-number">1.0</span>, <span class="hljs-number">2.0</span>], [<span class="hljs-number">3.0</span>, <span class="hljs-number">4.0</span>]])  <span class="hljs-comment"># shape: (2, 2)</span>
-<span class="hljs-built_in">print</span>(x.shape, x.dtype)
-<span class="hljs-built_in">print</span>(x[<span class="hljs-number">0</span>, <span class="hljs-number">1</span>])   <span class="hljs-comment"># indexing -&gt; 2.0</span>
-<span class="hljs-built_in">print</span>(x + <span class="hljs-number">10</span>)    <span class="hljs-comment"># add 10 to every element</span>
-</code></pre>
-<h2 id="device-cpu--gpu">Device (CPU / GPU)</h2>
-<ul>
-<li>PyTorch can run on CPU or GPU. GPU is much faster for training.</li>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]])</span>  <span class="c1"># shape: (2, 2)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>   <span class="c1"># indexing -&gt; 2.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">10</span><span class="p">)</span>    <span class="c1"># add 10 to every element</span>
+</pre></div>
+</div>
+</section>
+<section id="device-cpu-gpu">
+<span id="device-cpu--gpu"></span><h2>Device (CPU / GPU)<a class="headerlink" href="#device-cpu-gpu" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>PyTorch can run on CPU or GPU. GPU is much faster for training.</p></li>
 </ul>
-<pre><code class="lang-python"><span class="hljs-comment"># Check available device</span>
-<span class="hljs-keyword">if</span> torch.cuda.is_available():
-    device = <span class="hljs-string">"cuda"</span>           <span class="hljs-comment"># NVIDIA GPU</span>
-<span class="hljs-keyword">elif</span> torch.backends.mps.is_available():
-    device = <span class="hljs-string">"mps"</span>            <span class="hljs-comment"># Apple Silicon GPU</span>
-<span class="hljs-keyword">else</span>:
-    device = <span class="hljs-string">"cpu"</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Check available device</span>
+<span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span>           <span class="c1"># NVIDIA GPU</span>
+<span class="k">elif</span> <span class="n">torch</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">mps</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="s2">"mps"</span>            <span class="c1"># Apple Silicon GPU</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">device</span> <span class="o">=</span> <span class="s2">"cpu"</span>
 
-<span class="hljs-comment"># Move tensor/model to device</span>
-x = x.to(device)
-model = model.to(device)
-</code></pre>
-<h2 id="nnmodule-defining-models">nn.Module (defining models)</h2>
-<ul>
-<li>Neural networks are defined as classes that inherit from <code>nn.Module</code>.</li>
+<span class="c1"># Move tensor/model to device</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="nn-module-defining-models">
+<span id="nnmodule-defining-models"></span><h2>nn.Module (defining models)<a class="headerlink" href="#nn-module-defining-models" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Neural networks are defined as classes that inherit from <code class="docutils literal notranslate"><span class="pre">nn.Module</span></code>.</p></li>
 </ul>
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> torch
-<span class="hljs-keyword">from</span> torch <span class="hljs-keyword">import</span> nn
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
 
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">SimpleModel</span>(nn.Module):
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-built_in">super</span>().__init__()
-        <span class="hljs-variable language_">self</span>.layer1 = nn.Linear(<span class="hljs-number">10</span>, <span class="hljs-number">5</span>)
-        <span class="hljs-variable language_">self</span>.layer2 = nn.Linear(<span class="hljs-number">5</span>, <span class="hljs-number">1</span>)
+<span class="k">class</span><span class="w"> </span><span class="nc">SimpleModel</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">layer2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">forward</span>(<span class="hljs-params">self, x</span>):
-        x = <span class="hljs-variable language_">self</span>.layer1(x)
-        x = torch.relu(x)
-        x = <span class="hljs-variable language_">self</span>.layer2(x)
-        <span class="hljs-keyword">return</span> x
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">layer2</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">x</span>
 
-model = SimpleModel()
+<span class="n">model</span> <span class="o">=</span> <span class="n">SimpleModel</span><span class="p">()</span>
 
-x = torch.randn(<span class="hljs-number">4</span>, <span class="hljs-number">10</span>)  <span class="hljs-comment"># 4 samples, 10 features each</span>
-y = model(x)
-<span class="hljs-built_in">print</span>(y.shape)          <span class="hljs-comment"># -&gt; torch.Size([4, 1])</span>
-</code></pre>
-<h2 id="nnsequential">nn.Sequential</h2>
-<ul>
-<li>For simple networks, you can use <code>nn.Sequential</code> to stack layers.</li>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># 4 samples, 10 features each</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>          <span class="c1"># -&gt; torch.Size([4, 1])</span>
+</pre></div>
+</div>
+</section>
+<section id="nn-sequential">
+<span id="nnsequential"></span><h2>nn.Sequential<a class="headerlink" href="#nn-sequential" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>For simple networks, you can use <code class="docutils literal notranslate"><span class="pre">nn.Sequential</span></code> to stack layers.</p></li>
 </ul>
-<pre><code class="lang-python">model = nn.Sequential(
-    nn.Linear(<span class="hljs-number">10</span>, <span class="hljs-number">5</span>),
-    nn.ReLU(),
-    nn.Linear(<span class="hljs-number">5</span>, <span class="hljs-number">1</span>),
-)
-</code></pre>
-<h1 id="common-layers">Common Layers</h1>
-<table>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="common-layers">
+<h2>Common Layers<a class="headerlink" href="#common-layers" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Layer</th>
-<th>Example</th>
-<th>Role</th>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Role</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>nn.Linear</code></td>
-<td><code>nn.Linear(128, 64)</code></td>
-<td>Fully connected layer</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Linear</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nn.Linear(128,</span> <span class="pre">64)</span></code></p></td>
+<td><p>Fully connected layer</p></td>
 </tr>
-<tr>
-<td><code>nn.Conv2d</code></td>
-<td><code>nn.Conv2d(3, 64, kernel_size=4, stride=2, padding=1)</code></td>
-<td>2D convolution (extract features)</td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Conv2d</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nn.Conv2d(3,</span> <span class="pre">64,</span> <span class="pre">kernel_size=4,</span> <span class="pre">stride=2,</span> <span class="pre">padding=1)</span></code></p></td>
+<td><p>2D convolution (extract features)</p></td>
 </tr>
-<tr>
-<td><code>nn.ConvTranspose2d</code></td>
-<td><code>nn.ConvTranspose2d(64, 3, 4, 2, 1)</code></td>
-<td>Upsampling (reverse of Conv2d)</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn.ConvTranspose2d</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nn.ConvTranspose2d(64,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">2,</span> <span class="pre">1)</span></code></p></td>
+<td><p>Upsampling (reverse of Conv2d)</p></td>
 </tr>
-<tr>
-<td><code>nn.Flatten</code></td>
-<td><code>nn.Flatten()</code></td>
-<td>Flatten tensor to 1D</td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Flatten</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nn.Flatten()</span></code></p></td>
+<td><p>Flatten tensor to 1D</p></td>
 </tr>
-<tr>
-<td><code>nn.BatchNorm2d</code></td>
-<td><code>nn.BatchNorm2d(64)</code></td>
-<td>Normalize feature maps (stabilize training)</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn.BatchNorm2d</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nn.BatchNorm2d(64)</span></code></p></td>
+<td><p>Normalize feature maps (stabilize training)</p></td>
 </tr>
 </tbody>
 </table>
-<h1 id="activation-functions">Activation Functions</h1>
-<table>
+</div>
+</section>
+<section id="activation-functions">
+<h2>Activation Functions<a class="headerlink" href="#activation-functions" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Function</th>
-<th>Example</th>
-<th>Output Range</th>
-<th>Use Case</th>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Output Range</p></th>
+<th class="head"><p>Use Case</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>nn.ReLU</code></td>
-<td><code>nn.ReLU()</code></td>
-<td>[0, ∞)</td>
-<td>General purpose</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn.ReLU</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nn.ReLU()</span></code></p></td>
+<td><p>[0, ∞)</p></td>
+<td><p>General purpose</p></td>
 </tr>
-<tr>
-<td><code>nn.LeakyReLU</code></td>
-<td><code>nn.LeakyReLU(0.2)</code></td>
-<td>(-∞, ∞)</td>
-<td>Avoid dead gradients</td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn.LeakyReLU</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nn.LeakyReLU(0.2)</span></code></p></td>
+<td><p>(-∞, ∞)</p></td>
+<td><p>Avoid dead gradients</p></td>
 </tr>
-<tr>
-<td><code>nn.Tanh</code></td>
-<td><code>nn.Tanh()</code></td>
-<td>[-1, 1]</td>
-<td>Image output</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Tanh</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nn.Tanh()</span></code></p></td>
+<td><p>[-1, 1]</p></td>
+<td><p>Image output</p></td>
 </tr>
-<tr>
-<td><code>nn.Sigmoid</code></td>
-<td><code>nn.Sigmoid()</code></td>
-<td>[0, 1]</td>
-<td>Binary classification</td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Sigmoid</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nn.Sigmoid()</span></code></p></td>
+<td><p>[0, 1]</p></td>
+<td><p>Binary classification</p></td>
 </tr>
 </tbody>
 </table>
-<h1 id="loss-functions">Loss Functions</h1>
-<pre><code class="lang-python"><span class="hljs-comment"># For binary classification (real/fake)</span>
-<span class="hljs-comment"># The input is the probability, i.e. the output of Sigmoid</span>
-criterion = nn.BCELoss()
+</div>
+</section>
+<section id="loss-functions">
+<h2>Loss Functions<a class="headerlink" href="#loss-functions" title="Link to this heading">¶</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># For binary classification (real/fake)</span>
+<span class="c1"># The input is the probability, i.e. the output of Sigmoid</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
 
-<span class="hljs-comment"># The same loss including Sigmoid inside</span>
-<span class="hljs-comment"># The input is the raw output (logit) without Sigmoid</span>
-criterion = nn.BCEWithLogitsLoss()
+<span class="c1"># The same loss including Sigmoid inside</span>
+<span class="c1"># The input is the raw output (logit) without Sigmoid</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCEWithLogitsLoss</span><span class="p">()</span>
 
-<span class="hljs-comment"># For regression (pixel-wise difference)</span>
-l1_loss = nn.L1Loss()
+<span class="c1"># For regression (pixel-wise difference)</span>
+<span class="n">l1_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">L1Loss</span><span class="p">()</span>
 
-<span class="hljs-comment"># Usage</span>
-loss = criterion(prediction, target)
-</code></pre>
-<h1 id="optimizer">Optimizer</h1>
-<ul>
-<li>An optimizer updates weights to reduce the loss.</li>
-<li>Typical steps:<ol>
-<li><code>zero_grad()</code>: clear old gradients from the previous step</li>
-<li><code>backward()</code>: compute gradients (how loss changes w.r.t. each weight)</li>
-<li><code>step()</code>: update weights using those gradients</li>
+<span class="c1"># Usage</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">prediction</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="optimizer">
+<h2>Optimizer<a class="headerlink" href="#optimizer" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>An optimizer updates weights to reduce the loss.</p></li>
+<li><p>Typical steps:</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">zero_grad()</span></code>: clear old gradients from the previous step</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">backward()</span></code>: compute gradients (how loss changes w.r.t. each weight)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">step()</span></code>: update weights using those gradients</p></li>
 </ol>
 </li>
 </ul>
 <p>Very small example (one update step):</p>
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> torch
-<span class="hljs-keyword">from</span> torch <span class="hljs-keyword">import</span> nn
-<span class="hljs-keyword">from</span> torch.optim <span class="hljs-keyword">import</span> Adam
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Adam</span>
 
-model = nn.Linear(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>)
-optimizer = Adam(model.parameters(), lr=<span class="hljs-number">0.1</span>)
-criterion = nn.MSELoss()
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>
 
-x = torch.tensor([[<span class="hljs-number">1.0</span>], [<span class="hljs-number">2.0</span>], [<span class="hljs-number">3.0</span>]])
-y = torch.tensor([[<span class="hljs-number">2.0</span>], [<span class="hljs-number">4.0</span>], [<span class="hljs-number">6.0</span>]])  <span class="hljs-comment"># target: y = 2x</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">]])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">6.0</span><span class="p">]])</span>  <span class="c1"># target: y = 2x</span>
 
-pred = model(x)
-loss = criterion(pred, y)
+<span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 
-optimizer.zero_grad()
-loss.backward()
-optimizer.step()
+<span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+<span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
 
-<span class="hljs-built_in">print</span>(<span class="hljs-built_in">float</span>(loss))
-</code></pre>
-<h1 id="dataloader">DataLoader</h1>
-<ul>
-<li><code>DataLoader</code> turns a <code>Dataset</code> into an iterator of <strong>mini-batches</strong>.</li>
-<li><p>Use <code>batch_size</code> to control batch size and <code>shuffle=True</code> for training.</p>
-</li>
-<li><p>Very small example:</p>
-</li>
+<span class="nb">print</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">loss</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="dataloader">
+<h2>DataLoader<a class="headerlink" href="#dataloader" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DataLoader</span></code> turns a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> into an iterator of <strong>mini-batches</strong>.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> to control batch size and <code class="docutils literal notranslate"><span class="pre">shuffle=True</span></code> for training.</p></li>
+<li><p>Very small example:</p></li>
 </ul>
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> torch
-<span class="hljs-keyword">from</span> torch.utils.data <span class="hljs-keyword">import</span> DataLoader, TensorDataset
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">TensorDataset</span>
 
-<span class="hljs-comment"># 4 samples: x -&gt; y</span>
-x = torch.tensor([[<span class="hljs-number">0.0</span>], [<span class="hljs-number">1.0</span>], [<span class="hljs-number">2.0</span>], [<span class="hljs-number">3.0</span>]])
-y = torch.tensor([<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>])
+<span class="c1"># 4 samples: x -&gt; y</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">]])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
 
-dataset = TensorDataset(x, y)
-loader = DataLoader(dataset, batch_size=<span class="hljs-number">2</span>, shuffle=<span class="hljs-literal">True</span>)
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">TensorDataset</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="n">loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-<span class="hljs-keyword">for</span> batch_x, batch_y <span class="hljs-keyword">in</span> loader:
-    <span class="hljs-built_in">print</span>(batch_x, batch_y)
-</code></pre>
-<ul>
-<li>Common options: <code>batch_size</code>, <code>shuffle</code>, <code>num_workers</code>, <code>drop_last</code>.</li>
+<span class="k">for</span> <span class="n">batch_x</span><span class="p">,</span> <span class="n">batch_y</span> <span class="ow">in</span> <span class="n">loader</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">batch_x</span><span class="p">,</span> <span class="n">batch_y</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Common options: <code class="docutils literal notranslate"><span class="pre">batch_size</span></code>, <code class="docutils literal notranslate"><span class="pre">shuffle</span></code>, <code class="docutils literal notranslate"><span class="pre">num_workers</span></code>, <code class="docutils literal notranslate"><span class="pre">drop_last</span></code>.</p></li>
 </ul>
-<h1 id="torchnograd">torch.no_grad()</h1>
-<ul>
-<li>Disable gradient computation during inference (saves memory).</li>
+</section>
+<section id="torch-no-grad">
+<span id="torchno_grad"></span><h2>torch.no_grad()<a class="headerlink" href="#torch-no-grad" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Disable gradient computation during inference (saves memory).</p></li>
 </ul>
-<pre><code class="lang-python">model.<span class="hljs-built_in">eval</span>()  <span class="hljs-comment"># Set model to evaluation mode</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>  <span class="c1"># Set model to evaluation mode</span>
 
-<span class="hljs-keyword">with</span> torch.no_grad():
-    output = model(<span class="hljs-built_in">input</span>)
-</code></pre>
-<h1 id="torchvisiontransforms">torchvision.transforms</h1>
-<ul>
-<li><code>torchvision.transforms</code> helps you preprocess images before feeding them to a model.</li>
-<li><p><code>Compose([...])</code> applies transforms in order.</p>
-</li>
-<li><p>Very small example</p>
-</li>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="torchvision-transforms">
+<span id="torchvisiontransforms"></span><h2>torchvision.transforms<a class="headerlink" href="#torchvision-transforms" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">torchvision.transforms</span></code> helps you preprocess images before feeding them to a model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Compose([...])</span></code> applies transforms in order.</p></li>
+<li><p>Very small example</p></li>
 </ul>
-<pre><code class="lang-python"><span class="hljs-keyword">from</span> torchvision <span class="hljs-keyword">import</span> transforms
-<span class="hljs-keyword">from</span> PIL <span class="hljs-keyword">import</span> Image
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torchvision</span><span class="w"> </span><span class="kn">import</span> <span class="n">transforms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
 
-transform = transforms.Compose([
-    transforms.Resize((<span class="hljs-number">32</span>, <span class="hljs-number">32</span>)),
-    transforms.ToTensor(),
-])
+<span class="n">transform</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">Resize</span><span class="p">((</span><span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">)),</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span>
+<span class="p">])</span>
 
-img = Image.new(<span class="hljs-string">"L"</span>, (<span class="hljs-number">28</span>, <span class="hljs-number">28</span>), color=<span class="hljs-number">128</span>)  <span class="hljs-comment"># dummy grayscale image</span>
-tensor = transform(img)
-<span class="hljs-built_in">print</span>(tensor.shape, <span class="hljs-built_in">float</span>(tensor.<span class="hljs-built_in">min</span>()), <span class="hljs-built_in">float</span>(tensor.<span class="hljs-built_in">max</span>()))
-</code></pre>
-<ul>
-<li>Common transforms:</li>
+<span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"L"</span><span class="p">,</span> <span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>  <span class="c1"># dummy grayscale image</span>
+<span class="n">tensor</span> <span class="o">=</span> <span class="n">transform</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span> <span class="nb">float</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Common transforms:</p></li>
 </ul>
-<table>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Transform</th>
-<th>Example</th>
-<th>Description</th>
+<tr class="row-odd"><th class="head"><p>Transform</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Description</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>Resize</code></td>
-<td><code>transforms.Resize((96, 96))</code></td>
-<td>Resize image</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Resize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transforms.Resize((96,</span> <span class="pre">96))</span></code></p></td>
+<td><p>Resize image</p></td>
 </tr>
-<tr>
-<td><code>ToTensor</code></td>
-<td><code>transforms.ToTensor()</code></td>
-<td>PIL Image → Tensor [0, 1]</td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ToTensor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transforms.ToTensor()</span></code></p></td>
+<td><p>PIL Image → Tensor [0, 1]</p></td>
 </tr>
-<tr>
-<td><code>Normalize</code></td>
-<td><code>transforms.Normalize((0.5,), (0.5,))</code></td>
-<td>Normalize values</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Normalize</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transforms.Normalize((0.5,),</span> <span class="pre">(0.5,))</span></code></p></td>
+<td><p>Normalize values</p></td>
 </tr>
-<tr>
-<td><code>Grayscale</code></td>
-<td><code>transforms.Grayscale(num_output_channels=1)</code></td>
-<td>Convert to grayscale</td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Grayscale</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transforms.Grayscale(num_output_channels=1)</span></code></p></td>
+<td><p>Convert to grayscale</p></td>
 </tr>
-<tr>
-<td><code>Compose</code></td>
-<td><code>transforms.Compose([...])</code></td>
-<td>Chain multiple transforms</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Compose</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">transforms.Compose([...])</span></code></p></td>
+<td><p>Chain multiple transforms</p></td>
 </tr>
 </tbody>
 </table>
-<h1 id="custom-dataset">Custom Dataset</h1>
-<ul>
-<li>Create a custom <code>Dataset</code> when your data is not already in a built-in dataset class.</li>
-<li><p>You must implement <code>__len__()</code> and <code>__getitem__()</code>.</p>
-</li>
-<li><p>Very small example:</p>
-</li>
-</ul>
-<pre><code class="lang-python"><span class="hljs-keyword">import</span> torch
-<span class="hljs-keyword">from</span> torch.utils.data <span class="hljs-keyword">import</span> Dataset
-
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">TinyDataset</span>(<span class="hljs-title class_ inherited__">Dataset</span>):
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-variable language_">self</span>.x = torch.tensor([[<span class="hljs-number">0.0</span>], [<span class="hljs-number">1.0</span>], [<span class="hljs-number">2.0</span>], [<span class="hljs-number">3.0</span>]])
-        <span class="hljs-variable language_">self</span>.y = torch.tensor([<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>])
-
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__len__</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.x)
-
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__getitem__</span>(<span class="hljs-params">self, idx</span>):
-        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>.x[idx], <span class="hljs-variable language_">self</span>.y[idx]
-
-dataset = TinyDataset()
-<span class="hljs-built_in">print</span>(<span class="hljs-built_in">len</span>(dataset))
-<span class="hljs-built_in">print</span>(dataset[<span class="hljs-number">0</span>])
-</code></pre>
-<ul>
-<li>The <code>__len__</code> and <code>__getitem__</code> methods are what <code>DataLoader</code> uses internally.</li>
-</ul>
-
-                                
-                                </section>
-                            
-    </div>
-    <div class="search-results">
-        <div class="has-results">
-            
-            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
-            <ul class="search-results-list"></ul>
-            
-        </div>
-        <div class="no-results">
-            
-            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
-            
-        </div>
-    </div>
 </div>
+</section>
+<section id="custom-dataset">
+<h2>Custom Dataset<a class="headerlink" href="#custom-dataset" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Create a custom <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> when your data is not already in a built-in dataset class.</p></li>
+<li><p>You must implement <code class="docutils literal notranslate"><span class="pre">__len__()</span></code> and <code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code>.</p></li>
+<li><p>Very small example:</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
-                        </div>
-                    </div>
+<span class="k">class</span><span class="w"> </span><span class="nc">TinyDataset</span><span class="p">(</span><span class="n">Dataset</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">]])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">TinyDataset</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dataset</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">__len__</span></code> and <code class="docutils literal notranslate"><span class="pre">__getitem__</span></code> methods are what <code class="docutils literal notranslate"><span class="pre">DataLoader</span></code> uses internally.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="gan_advanced.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">GAN advanced topics</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="numpy.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
                 
+                <div class="title">Numpy</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; Ishikawa group
             </div>
-
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
             
-                
-                <a href="numpy.html" class="navigation navigation-prev " aria-label="Previous page: Numpy">
-                    <i class="fa fa-angle-left"></i>
-                </a>
-                
-                
-                <a href="gan_advanced.html" class="navigation navigation-next " aria-label="Next page: Generative adversarial network (advanced)">
-                    <i class="fa fa-angle-right"></i>
-                </a>
-                
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
             
+          </div>
+          <div class="right-details">
+            <div class="icons">
+              <a class="muted-link " href="https://github.com/ishikawa-group/python-basic-tutorial" aria-label="GitHub">
+                <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path>
+                </svg>
+            </a>
+              
+            </div>
+          </div>
+        </div>
         
+      </footer>
     </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">PyTorch Basics</a><ul>
+<li><a class="reference internal" href="#import">Import</a></li>
+<li><a class="reference internal" href="#tensor">Tensor</a></li>
+<li><a class="reference internal" href="#device-cpu-gpu">Device (CPU / GPU)</a></li>
+<li><a class="reference internal" href="#nn-module-defining-models">nn.Module (defining models)</a></li>
+<li><a class="reference internal" href="#nn-sequential">nn.Sequential</a></li>
+<li><a class="reference internal" href="#common-layers">Common Layers</a></li>
+<li><a class="reference internal" href="#activation-functions">Activation Functions</a></li>
+<li><a class="reference internal" href="#loss-functions">Loss Functions</a></li>
+<li><a class="reference internal" href="#optimizer">Optimizer</a></li>
+<li><a class="reference internal" href="#dataloader">DataLoader</a></li>
+<li><a class="reference internal" href="#torch-no-grad">torch.no_grad()</a></li>
+<li><a class="reference internal" href="#torchvision-transforms">torchvision.transforms</a></li>
+<li><a class="reference internal" href="#custom-dataset">Custom Dataset</a></li>
+</ul>
+</li>
+</ul>
 
-    <script>
-        var gitbook = gitbook || [];
-        gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"PyTorch","level":"1.4.5","depth":2,"next":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"path":"markdown/gan_advanced.md","ref":"./markdown/gan_advanced.md","articles":[]},"previous":{"title":"Numpy","level":"1.4.4","depth":2,"path":"markdown/numpy.md","ref":"./markdown/numpy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/pytorch.md","mtime":"2026-12-08T20:35:52.898Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T20:36:52.183Z"},"basePath":"..","book":{"language":""}});
-        });
-    </script>
-</div>
-
-        
-    <noscript>
-        <style>
-            .honkit-cloak {
-                display: block !important;
-            }
-        </style>
-    </noscript>
-    <script>
-        // Restore sidebar state as critical path for prevent layout shift
-        function __init__getSidebarState(defaultValue){
-            var baseKey = "";
-            var key = baseKey + ":sidebar";
-            try {
-                var value = localStorage[key];
-                if (value === undefined) {
-                    return defaultValue;
-                }
-                var parsed = JSON.parse(value);
-                return parsed == null ? defaultValue : parsed;
-            } catch (e) {
-                return defaultValue;
-            }
-        }
-        function __init__restoreLastSidebarState() {
-            var isMobile = window.matchMedia("(max-width: 600px)").matches;
-            if (isMobile) {
-                // Init last state if not mobile
-                return;
-            }
-            var sidebarState = __init__getSidebarState(true);
-            var book = document.querySelector(".book");
-            // Show sidebar if it enabled
-            if (sidebarState && book) {
-                book.classList.add("without-animation", "with-summary");
-            }
-        }
-
-        try {
-            __init__restoreLastSidebarState();
-        } finally {
-            var book = document.querySelector(".book");
-            book.classList.remove("honkit-cloak");
-        }
-    </script>
-    <script src="../gitbook/gitbook.js"></script>
-    <script src="../gitbook/theme.js"></script>
-    
-        
-        <script src="../gitbook/gitbook-plugin-back-to-top-button/plugin.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-hide-published-with/plugin.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-search/search-engine.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-search/search.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-lunr/lunr.min.js"></script>
-        
-    
-        
-        <script src="../gitbook/gitbook-plugin-lunr/search-lunr.js"></script>
-        
-    
-        
-        <script src="../gitbook/@honkit/honkit-plugin-fontsettings/fontsettings.js"></script>
-        
-    
-
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=7f41d439"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
     </body>
 </html>
-
