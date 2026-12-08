@@ -13,7 +13,11 @@
 | `coloring03.py` | U-Net | Fully connected | BCE + L1 |
 | `coloring04.py` | U-Net | PatchGAN | BCE + L1 |
 
-* To run them, execute the script in the `gan` directory (see [the GAN basics page](./gan_basic.md) for downloading the repository).
+* To run them in Google Colab, execute the script in the `gan` directory (see [the GAN basics page](./gan_basic.md) for downloading the repository and moving to the `gan` directory).
+  ```
+  %run coloring04.py
+  ```
+* On your own computer, do the following in the terminal.
   ```bash
   cd python-basic-tutorial/gan
   python coloring04.py

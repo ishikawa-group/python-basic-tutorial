@@ -242,7 +242,16 @@ for epoch in range(epochs):
 
 ## Running the script
 * The actual script of the above pseudo-code is [gan/mnist_gan.py](https://github.com/ishikawa-group/python-basic-tutorial/blob/main/gan/mnist_gan.py) in the repository of this tutorial.
-* To run it, download the repository and execute the script in the `gan` directory.
+* To run it in Google Colab, download the repository and execute the script in the `gan` directory. Do the following in a code cell.
+  ```
+  !git clone https://github.com/ishikawa-group/python-basic-tutorial.git
+  %cd python-basic-tutorial/gan
+  %run mnist_gan.py
+  ```
+* The training is much faster with GPU, so choose the GPU runtime beforehand (see [Environment setup](./setup.md)).
+* The MNIST dataset is downloaded automatically to `gan/data` at the first run.
+* After the training of 30 epochs, 16 generated images are displayed.
+* On your own computer, do the following in the terminal.
   ```bash
   git clone https://github.com/ishikawa-group/python-basic-tutorial.git
   cd python-basic-tutorial
@@ -250,6 +259,3 @@ for epoch in range(epochs):
   cd gan
   python mnist_gan.py
   ```
-* The MNIST dataset is downloaded automatically to `gan/data` at the first run.
-* After the training of 30 epochs, 16 generated images are displayed.
-* The training is much faster with GPU; you can use it with Google Colab.

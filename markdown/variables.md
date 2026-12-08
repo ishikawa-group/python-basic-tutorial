@@ -13,7 +13,8 @@
   ```bash
   python test.py
   ```
-* In the following, we recommend executing commands in the interactive mode. That is, do `python` in the terminal then execute the command after `>>>`.
+* In Google Colab, you write the commands in a code cell and execute it; the result is shown below the cell. This is close to the interactive mode, and we recommend executing the commands in the following in this way.
+* On your own computer, do `python` in the terminal then execute the command after `>>>`.
 
 ### The difference between C++ and Python
 * C++: compiled, statically typed, and requires manual memory management, providing high performance and control, suited for performance-critical applications.

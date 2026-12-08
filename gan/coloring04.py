@@ -302,7 +302,7 @@ def generate(generator, test_loader):
 if __name__ == "__main__":
     print(f"Device: {device}")
 
-    data_dir = "data/HFAF-small"  # In Colab: "/content/data/HFAF-small"
+    data_dir = "data/HFAF-small"  # path from the "gan" directory
     epochs = 10
     batch_size = 16
     learning_rate = 2e-4

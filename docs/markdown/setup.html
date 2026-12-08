@@ -359,7 +359,39 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="answer.html">
+        <li class="chapter " data-level="1.5" >
+            
+                <span>
+            
+                    
+                    Transformer
+            
+                </span>
+            
+
+            
+            <ul class="articles">
+                
+    
+        <li class="chapter " data-level="1.5.1" data-path="transformer.html">
+            
+                <a href="transformer.html">
+            
+                    
+                    Transformer
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+            </ul>
+            
+        </li>
+    
+        <li class="chapter " data-level="1.6" data-path="answer.html">
             
                 <a href="answer.html">
             
@@ -419,6 +451,90 @@
                                 
                                 <h1 id="setting-up-the-python-environment">Setting up the Python environment</h1>
 <ul>
+<li>In this tutorial, we mainly use <strong>Google Colaboratory (Google Colab)</strong>.</li>
+<li>With Google Colab, you can use Python in the web browser, so you don't need to install anything on your computer.</li>
+<li>If you want to use Python on your own computer, see <a href="#local">Local environment (optional)</a> at the bottom of this page.</li>
+</ul>
+<h1 id="google-colaboratory">Google Colaboratory</h1>
+<ul>
+<li>Google Colab is a free, cloud-based platform where you can write and run Python code using Jupyter notebooks.</li>
+<li>Python and major libraries (NumPy, Matplotlib, PyTorch, etc.) are already installed.</li>
+<li>You can use expensive GPUs (graphical processing unit) with Google Colab for free (with some limitations).</li>
+<li>What you need is a Google Account and a web browser.</li>
+</ul>
+<h2 id="setup">Setup</h2>
+<ol>
+<li>Sign in with your Google Account (make it if you don't have one).</li>
+<li>Go to Google Colaboratory page in your web browser.<ul>
+<li><a href="https://colab.research.google.com/" target="_blank">https://colab.research.google.com/</a></li>
+</ul>
+</li>
+<li>Create a New Notebook<ul>
+<li>"File(ファイル)" --&gt; "New Notebook(ノートブックを新規作成)" to start a new Python notebook.</li>
+</ul>
+</li>
+<li>Use the Notebook<ul>
+<li>"+Code(コード)" will insert the code cell in your notebook.</li>
+<li>In a code cell, you can input Python code. For example,<pre><code class="lang-python"><span class="hljs-built_in">print</span>(<span class="hljs-string">"Hello, world!"</span>)
+</code></pre>
+</li>
+<li>With "&gt;" button (or Shift + Enter), the code will be executed, and the result is shown below the cell.</li>
+<li>Variables are kept between the cells, so you can use the variable defined in the previous cell.</li>
+</ul>
+</li>
+<li>Saving and Sharing<ul>
+<li>The notebook is saved to your Google Drive: "My Drive(マイドライブ)" --&gt; "Colab Notebooks" (by default).</li>
+<li>"File" --&gt; "Save" will save your notebook immediately.</li>
+<li>"File" --&gt; "Download(ダウンロード)" will download the notebook (.ipynb) to your computer.</li>
+</ul>
+</li>
+</ol>
+<h2 id="files">Files</h2>
+<ul>
+<li>Click the folder button in the left panel then the files in Google Colab are shown.</li>
+<li>You can upload the files from your computer by drag and drop there.</li>
+<li>You can directly edit the Python script (.py) file in Google Colab; click the .py file from the directory tree.</li>
+<li><strong>The files in Google Colab are deleted when the runtime is disconnected.</strong> Download the files you need to your computer, or save them to Google Drive.</li>
+<li>To use the files in your Google Drive, do the following in a code cell. Your Google Drive is then seen in <code>/content/drive/MyDrive</code>.<pre><code class="lang-python"><span class="hljs-keyword">from</span> google.colab <span class="hljs-keyword">import</span> drive
+drive.mount(<span class="hljs-string">"/content/drive"</span>)
+</code></pre>
+</li>
+</ul>
+<h2 id="notebook-specific-grammar">Notebook-specific grammar</h2>
+<ul>
+<li>Putting <code>!</code> indicates the <em>shell command</em>.<ul>
+<li>e.g. <code>!ls</code> shows the files, and <code>!pip install numpy</code> installs a library.</li>
+</ul>
+</li>
+<li>Putting <code>%</code> indicates the <em>magic command</em>.<ul>
+<li>e.g. To change the directory, specify <code>%cd</code> (not <code>!cd</code> because it generates new shell).</li>
+<li>e.g. To execute a Python script (.py) file, specify <code>%run</code> like <code>%run test.py</code>.</li>
+</ul>
+</li>
+</ul>
+<h2 id="using-gpu">Using GPU</h2>
+<ol>
+<li>"Runtime(ランタイム)" tab.</li>
+<li>"Change runtime type(ランタイムのタイプを変更)".</li>
+<li><p>Choose GPU you want, and save.</p>
+</li>
+<li><p>You can check whether the GPU is available as follows (PyTorch is explained later).</p>
+<pre><code class="lang-python"><span class="hljs-keyword">import</span> torch
+<span class="hljs-built_in">print</span>(torch.cuda.is_available())  <span class="hljs-comment"># =&gt; True when GPU is available</span>
+</code></pre>
+</li>
+<li>Changing the runtime type restarts the runtime, so variables and files are lost. Choose the GPU before starting the calculation.</li>
+</ol>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The runtime is disconnected when you don't use it for a while, or when it is used for a long time (about 12 hours at most in the free version).</li>
+<li>The time you can use the GPU is limited in the free version.</li>
+</ul>
+<p id="local"></p>
+
+<h1 id="local-environment-optional">Local environment (optional)</h1>
+<ul>
+<li>This part is for those who want to use Python on their own computer. <strong>You can skip it when you use Google Colab.</strong></li>
 <li>To setup the Python programming environment, you need to do following steps:<ol>
 <li>Install pyenv</li>
 <li>Install Python</li>
@@ -426,8 +542,8 @@
 </li>
 <li>Windows and Mac users go different route for step1, while step 2 is common.</li>
 </ul>
-<h1 id="installing-pyenv">Installing pyenv</h1>
-<h3 id="windows">Windows</h3>
+<h2 id="installing-pyenv">Installing pyenv</h2>
+<h4 id="windows">Windows</h4>
 <ol>
 <li><p>Install WSL2 (Windows Subsystem for Linux ver.2); following is an example in Windows 10</p>
 <ol>
@@ -463,7 +579,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 </code></pre>
 </li>
 </ol>
-<h3 id="mac">Mac</h3>
+<h4 id="mac">Mac</h4>
 <ol>
 <li>Install Homebrew (if not installed)<ul>
 <li>copy command in <a href="https://brew.sh/ja/" target="_blank">https://brew.sh/ja/</a> in the terminal.</li>
@@ -473,9 +589,9 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 </code></pre>
 </li>
 </ol>
-<h3 id="linux">Linux</h3>
+<h4 id="linux">Linux</h4>
 <p><code>git clone https://github.com/pyenv/pyenv.git ~/.pyenv</code></p>
-<h3 id="pyenv-configuration-all-environments">pyenv configuration (all environments)</h3>
+<h4 id="pyenv-configuration-all-environments">pyenv configuration (all environments)</h4>
 <ol>
 <li>Update Bash Configuration. Execute following three lines.<pre><code class="lang-bash"><span class="hljs-built_in">echo</span> <span class="hljs-string">'export PYENV_ROOT="HOME/.pyenv"′&gt;&gt;&nbsp;/.bashrcecho′exportPATH="HOME/.pyenv"'</span> &gt;&gt; ~/.bashrc
   <span class="hljs-built_in">echo</span> <span class="hljs-string">'export PATH="HOME/.pyenv"′&gt;&gt;&nbsp;/.bashrcecho′exportPATH="PYENV_ROOT/bin:PATH"′&gt;&gt;&nbsp;/.bashrcecho′eval"PATH"'</span> &gt;&gt; ~/.bashrc
@@ -490,7 +606,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 </li>
 <li>If you are using zsh, replace <code>~/.bashrc</code> with <code>~/.zshrc</code>.</li>
 </ol>
-<h1 id="install-python-using-pyenv">Install Python using pyenv</h1>
+<h2 id="install-python-using-pyenv">Install Python using pyenv</h2>
 <ol>
 <li><p>List available Python versions</p>
 <pre><code class="lang-bash">pyenv install --list
@@ -511,7 +627,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 </code></pre>
 </li>
 </ol>
-<h1 id="installing-pip">Installing pip</h1>
+<h2 id="installing-pip">Installing pip</h2>
 <ul>
 <li><code>pip</code> is the Python package manager.</li>
 <li>If pyenv is installed, pip is automatically installed.</li>
@@ -522,7 +638,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 </li>
 <li>After installing pip, you can download the library like: <code>pip install numpy</code>.</li>
 </ul>
-<h2 id="python-install-from-source">Python install from source</h2>
+<h3 id="python-install-from-source">Python install from source</h3>
 <ul>
 <li>When you don't have permission or OS is old, installing Python via pyenv doesn't work.</li>
 <li>In that case, you need to install Python from source code.</li>
@@ -533,19 +649,19 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 <li><code>make</code> then <code>make install</code>.</li>
 <li><code>pip</code> is also install. Do not forget to set PATH, and alias to map <code>python</code> -&gt; <code>python3</code> and <code>pip</code> -&gt; <code>pip3</code>.</li>
 </ul>
-<h3 id="troubleshooting">Troubleshooting</h3>
+<h4 id="troubleshooting">Troubleshooting</h4>
 <ul>
 <li><code>'ImportError: No module named '_tkinter', please install the python3-tk package'</code> (Windows)<ul>
 <li>Do <code>sudo apt install python3-tk</code>.</li>
 </ul>
 </li>
 </ul>
-<h1 id="vscode">VScode</h1>
+<h2 id="vscode">VScode</h2>
 <ul>
 <li>Visual Studio code (VS code) is a free code editor made by Microsoft.</li>
 <li>Works both on Windows and Mac.</li>
 </ul>
-<h2 id="setup">Setup</h2>
+<h3 id="setup">Setup</h3>
 <ol>
 <li>Download the installer from <a href="https://code.visualstudio.com/" target="_blank">https://code.visualstudio.com/</a></li>
 <li>Install extensions(拡張機能)<ul>
@@ -554,7 +670,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 </ul>
 </li>
 </ol>
-<h2 id="writing-python-script">Writing Python script</h2>
+<h3 id="writing-python-script">Writing Python script</h3>
 <ol>
 <li>Open a folder where Python script exists</li>
 <li>After writing the code, save file</li>
@@ -562,54 +678,6 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 </li>
 <li><p>You can change the Python interpreter (like pyenv) by clicking the "Python ..." in the bottom bar.</p>
 </li>
-</ol>
-<h1 id="google-colaboratory">Google Colaboratory</h1>
-<ul>
-<li>Google Colab is a free, cloud-based platform where you can write and run Python code using Jupyter notebooks</li>
-<li>You can use expensive GPUs (graphical processing unit) with Google Colab for free (with some limitations)</li>
-</ul>
-<h3 id="setup">Setup</h3>
-<ol>
-<li>Sign in with your Google Account (if exists).</li>
-<li>Go to Google Colaboratory page in your web browser.<ul>
-<li><a href="https://colab.research.google.com/notebooks/intro.ipynb" target="_blank">https://colab.research.google.com/notebooks/intro.ipynb</a></li>
-</ul>
-</li>
-<li>Create a New Notebook<ul>
-<li>"File(ファイル)" --&gt; "New Notebook(ノートブックを新規作成)" to start a new Python notebook.</li>
-</ul>
-</li>
-<li>Copy your notebook to Google Drive.<ul>
-<li>Keep your notebook to Google Drive by clicking "Copy to Drive(ドライブにコピー)".</li>
-</ul>
-</li>
-<li>Use the Notebook<ul>
-<li>"+Code(コード)" will insert the code cell in your notebook.</li>
-<li>In a code cell, you can input Python code.</li>
-<li>With "&gt;" button, the code will be executed.</li>
-</ul>
-</li>
-<li>Saving and Sharing<ul>
-<li>"File" --&gt; "Save" will save your notebook to Google Drive.</li>
-<li>Click the folder button in left panel then folders are open.</li>
-<li>You file is save to "drive" --&gt; "Mydrive" (by default).</li>
-</ul>
-</li>
-</ol>
-<h3 id="notebook-specific-grammar">Notebook-specific grammar</h3>
-<ul>
-<li>Putting <code>!</code> indicates the <em>shell command</em>.</li>
-<li>Putting <code>%</code> indicates the <em>magic command</em>.<ul>
-<li>e.g. To change the directory, specify <code>%cd</code> (not <code>!cd</code> because it generates new shell).</li>
-</ul>
-</li>
-<li>You can directly edit the Python script (.py) file in Google Colab; click the .py file from the directory tree. </li>
-</ul>
-<h3 id="using-gpu">Using GPU</h3>
-<ol>
-<li>"Runtime" tab.</li>
-<li>"Change the type of Runtime".</li>
-<li>Choose GPU you want.</li>
 </ol>
 
                                 
@@ -650,7 +718,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Environment setup","level":"1.2.1","depth":2,"next":{"title":"Variables and operators","level":"1.2.2","depth":2,"path":"markdown/variables.md","ref":"./markdown/variables.md","articles":[]},"previous":{"title":"Setup and Basics","level":"1.2","depth":1,"ref":"","articles":[{"title":"Environment setup","level":"1.2.1","depth":2,"path":"markdown/setup.md","ref":"./markdown/setup.md","articles":[]},{"title":"Variables and operators","level":"1.2.2","depth":2,"path":"markdown/variables.md","ref":"./markdown/variables.md","articles":[]},{"title":"List, tuple and dict","level":"1.2.3","depth":2,"path":"markdown/list_dict.md","ref":"./markdown/list_dict.md","articles":[]},{"title":"If, for and while statement","level":"1.2.4","depth":2,"path":"markdown/if_for.md","ref":"./markdown/if_for.md","articles":[]},{"title":"Print function","level":"1.2.5","depth":2,"path":"markdown/print.md","ref":"./markdown/print.md","articles":[]},{"title":"File usage in Python","level":"1.2.6","depth":2,"path":"markdown/file.md","ref":"./markdown/file.md","articles":[]},{"title":"Using libraries","level":"1.2.7","depth":2,"path":"markdown/library.md","ref":"./markdown/library.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/setup.md","mtime":"2026-12-08T13:01:54.440Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T13:02:47.012Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Environment setup","level":"1.2.1","depth":2,"next":{"title":"Variables and operators","level":"1.2.2","depth":2,"path":"markdown/variables.md","ref":"./markdown/variables.md","articles":[]},"previous":{"title":"Setup and Basics","level":"1.2","depth":1,"ref":"","articles":[{"title":"Environment setup","level":"1.2.1","depth":2,"path":"markdown/setup.md","ref":"./markdown/setup.md","articles":[]},{"title":"Variables and operators","level":"1.2.2","depth":2,"path":"markdown/variables.md","ref":"./markdown/variables.md","articles":[]},{"title":"List, tuple and dict","level":"1.2.3","depth":2,"path":"markdown/list_dict.md","ref":"./markdown/list_dict.md","articles":[]},{"title":"If, for and while statement","level":"1.2.4","depth":2,"path":"markdown/if_for.md","ref":"./markdown/if_for.md","articles":[]},{"title":"Print function","level":"1.2.5","depth":2,"path":"markdown/print.md","ref":"./markdown/print.md","articles":[]},{"title":"File usage in Python","level":"1.2.6","depth":2,"path":"markdown/file.md","ref":"./markdown/file.md","articles":[]},{"title":"Using libraries","level":"1.2.7","depth":2,"path":"markdown/library.md","ref":"./markdown/library.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/setup.md","mtime":"2026-12-08T13:11:51.526Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T13:32:20.046Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
