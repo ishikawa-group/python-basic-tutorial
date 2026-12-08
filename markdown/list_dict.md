@@ -120,11 +120,6 @@
   for i, j in d.items():
       print(i, "is", j, "Yen.")
   ```
-* Setting initial values to dict from key can be done by `.fromkeys()`.
-  ```python
-  keys = {"a", "b", "c"}
-  {}.fromkeys(keys, 0)  # --> {"a": 0, "b": 0, "c": 0}
-  ```
 
 ## Exercise
 * Create a dictionary representing a person's information (name, age, city) and access specific elements.

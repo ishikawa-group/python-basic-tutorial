@@ -88,7 +88,6 @@ model = nn.Sequential(
 | `nn.Conv2d` | `nn.Conv2d(3, 64, kernel_size=4, stride=2, padding=1)` | 2D convolution (extract features) |
 | `nn.ConvTranspose2d` | `nn.ConvTranspose2d(64, 3, 4, 2, 1)` | Upsampling (reverse of Conv2d) |
 | `nn.Flatten` | `nn.Flatten()` | Flatten tensor to 1D |
-| `nn.LazyLinear` | `nn.LazyLinear(1)` | Linear layer (auto-detects input size) |
 | `nn.BatchNorm2d` | `nn.BatchNorm2d(64)` | Normalize feature maps (stabilize training) |
 
 

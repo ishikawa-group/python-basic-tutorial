@@ -195,13 +195,7 @@ Usually, objected-oriented programming has some merits, for example, it is easie
   ```
 * You can add some attributes specialized to the child class by calling `super().__init__()` in `__init__`.
   ```python
-  class Person:
-      def __init__(self, name, age):
-          self.name = name
-          self.age = age
-
-      def self_introduce(self):
-          print(f"I'm {self.name}, {self.age} years old.")
+  # Person class is the same as above
 
   class SoccerPlayer(Person):
       def __init__(self, name, age, is_striker):

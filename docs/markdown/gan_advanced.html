@@ -64,6 +64,8 @@
     <link rel="shortcut icon" href="../gitbook/images/favicon.ico" type="image/x-icon">
 
     
+    <link rel="next" href="transformer.html" />
+    
     
     <link rel="prev" href="pytorch.html" />
     
@@ -359,21 +361,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" >
-            
-                <span>
-            
-                    
-                    Transformer
-            
-                </span>
-            
-
-            
-            <ul class="articles">
-                
-    
-        <li class="chapter " data-level="1.5.1" data-path="transformer.html">
+        <li class="chapter " data-level="1.5" data-path="transformer.html">
             
                 <a href="transformer.html">
             
@@ -383,11 +371,6 @@
                 </a>
             
 
-            
-        </li>
-    
-
-            </ul>
             
         </li>
     
@@ -505,32 +488,40 @@ python coloring04.py
 <li>The images in <code>gan/data/HFAF-small</code> are used. This is a subset of the <a href="https://github.com/VickkiMars/HFAF-dataset" target="_blank">HFAF dataset</a>, made with <code>data/download_hfaf.py</code> and <code>data/hfaf_subset.py</code>.</li>
 <li>After the training, the grayscale inputs (top), colorized images (middle), and original images (bottom) are displayed.</li>
 </ul>
-<h1 id="convolution-and-conv2d">Convolution and Conv2d</h1>
+<h1 id="train-test-split">Train-Test Split</h1>
 <ul>
-<li>Convolution is the fundamental operation in CNNs (Convolutional Neural Networks)</li>
-<li>It extracts features from images by sliding a small filter (kernel) across the input</li>
+<li>In the scripts, the images are split into two parts with <code>random_split</code> of PyTorch:</li>
 </ul>
-<h3 id="what-is-convolution">What is Convolution?</h3>
-<p>A convolution slides a small <strong>kernel</strong> (filter) over the input image:</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Purpose</th>
+<th>Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Training set</strong></td>
+<td>Used to train the model (update weights)</td>
+<td>80%</td>
+</tr>
+<tr>
+<td><strong>Test set</strong></td>
+<td>Used to evaluate performance on unseen data</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li>At each position, it multiplies the kernel values with the overlapping pixels</li>
-<li>The sum of these products becomes one output pixel</li>
-<li>This process detects patterns like edges, textures, and shapes</li>
+<li><strong>Prevent overfitting</strong>: If we evaluate on the same data we trained on, the model might just "memorize" the training data instead of learning general patterns.</li>
+<li><strong>Measure generalization</strong>: The test set simulates real-world usage where the model sees new, unseen data.</li>
+<li>The colorized images displayed after the training are those of the test set.</li>
 </ul>
-<pre><code>Input (5x5)              Kernel (3x3)           Output (3x3)
-┌───┬───┬───┬───┬───┐    ┌───┬───┬───┐         ┌───┬───┬───┐
-│ 1 │ 2 │ 3 │ 0 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
-├───┼───┼───┼───┼───┤    ├───┼───┼───┤    ──▶  ├───┼───┼───┤
-│ 0 │ 1 │ 2 │ 1 │ 0 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
-├───┼───┼───┼───┼───┤    ├───┼───┼───┤         ├───┼───┼───┤
-│ 1 │ 0 │ 1 │ 2 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
-├───┼───┼───┼───┼───┤    └───┴───┴───┘         └───┴───┴───┘
-│ 2 │ 1 │ 0 │ 1 │ 0 │
-├───┼───┼───┼───┼───┤    Kernel slides across input,
-│ 0 │ 1 │ 2 │ 0 │ 1 │    computing weighted sums
-└───┴───┴───┴───┴───┘
-</code></pre><h3 id="conv2d-in-pytorch">Conv2d in PyTorch</h3>
-<p><code>nn.Conv2d</code> applies 2D convolution to images:</p>
+<h1 id="conv2d-in-pytorch">Conv2d in PyTorch</h1>
+<ul>
+<li>The convolution is explained in <a href="neural_network.html">Neural network</a>. In PyTorch, <code>nn.Conv2d</code> applies 2D convolution to images:</li>
+</ul>
 <pre><code class="lang-python"><span class="hljs-keyword">import</span> torch
 <span class="hljs-keyword">from</span> torch <span class="hljs-keyword">import</span> nn
 
@@ -549,33 +540,6 @@ y = conv(x)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">"input:"</span>, x.shape)   <span class="hljs-comment"># torch.Size([1, 3, 64, 64])</span>
 <span class="hljs-built_in">print</span>(<span class="hljs-string">"output:"</span>, y.shape)  <span class="hljs-comment"># torch.Size([1, 16, 64, 64])</span>
 </code></pre>
-<h3 id="key-parameters">Key Parameters</h3>
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Description</th>
-<th>Effect on Output Size</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>kernel_size</strong></td>
-<td>Size of the sliding filter</td>
-<td>Larger kernel → smaller output</td>
-</tr>
-<tr>
-<td><strong>stride</strong></td>
-<td>Step size when sliding</td>
-<td>Larger stride → smaller output</td>
-</tr>
-<tr>
-<td><strong>padding</strong></td>
-<td>Zero-padding around input</td>
-<td>More padding → larger output</td>
-</tr>
-</tbody>
-</table>
 <h3 id="common-patterns">Common Patterns</h3>
 <p><strong>Same size</strong> (stride=1, padding matches kernel):</p>
 <pre><code class="lang-python">nn.Conv2d(<span class="hljs-number">16</span>, <span class="hljs-number">32</span>, kernel_size=<span class="hljs-number">3</span>, stride=<span class="hljs-number">1</span>, padding=<span class="hljs-number">1</span>)  <span class="hljs-comment"># 64x64 → 64x64</span>
@@ -583,13 +547,6 @@ y = conv(x)
 <p><strong>Half size</strong> (stride=2 for downsampling):</p>
 <pre><code class="lang-python">nn.Conv2d(<span class="hljs-number">16</span>, <span class="hljs-number">32</span>, kernel_size=<span class="hljs-number">4</span>, stride=<span class="hljs-number">2</span>, padding=<span class="hljs-number">1</span>)  <span class="hljs-comment"># 64x64 → 32x32</span>
 </code></pre>
-<h3 id="why-convolution-works-for-images">Why Convolution Works for Images</h3>
-<ol>
-<li><strong>Local patterns</strong>: Kernels detect local features (edges, corners, textures)</li>
-<li><strong>Parameter sharing</strong>: Same kernel applied everywhere → fewer parameters</li>
-<li><strong>Translation invariance</strong>: Can detect a pattern anywhere in the image</li>
-<li><strong>Hierarchical features</strong>: Stack layers to detect simple → complex patterns</li>
-</ol>
 <h1 id="transposed-convolution-deconvolution">Transposed Convolution (Deconvolution)</h1>
 <ul>
 <li>Standard convolution often reduces spatial dimensions.</li>
@@ -866,10 +823,14 @@ loss_d = (loss_real + loss_fake) / <span class="hljs-number">2</span>
 
             
                 
-                <a href="pytorch.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page: PyTorch">
+                <a href="pytorch.html" class="navigation navigation-prev " aria-label="Previous page: PyTorch">
                     <i class="fa fa-angle-left"></i>
                 </a>
                 
+                
+                <a href="transformer.html" class="navigation navigation-next " aria-label="Next page: Transformer">
+                    <i class="fa fa-angle-right"></i>
+                </a>
                 
             
         
@@ -878,7 +839,7 @@ loss_d = (loss_real + loss_fake) / <span class="hljs-number">2</span>
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"next":{"title":"Transformer","level":"1.5","depth":1,"ref":"","articles":[{"title":"Transformer","level":"1.5.1","depth":2,"path":"markdown/transformer.md","ref":"./markdown/transformer.md","articles":[]}]},"previous":{"title":"PyTorch","level":"1.4.5","depth":2,"path":"markdown/pytorch.md","ref":"./markdown/pytorch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_advanced.md","mtime":"2026-12-08T13:11:51.532Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T13:32:20.046Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"next":{"title":"Transformer","level":"1.5","depth":1,"path":"markdown/transformer.md","ref":"./markdown/transformer.md","articles":[]},"previous":{"title":"PyTorch","level":"1.4.5","depth":2,"path":"markdown/pytorch.md","ref":"./markdown/pytorch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_advanced.md","mtime":"2026-12-08T20:35:52.902Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T20:36:52.183Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

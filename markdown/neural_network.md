@@ -107,6 +107,22 @@ where $z_i$ is the raw output (logit) and $\sigma(z) = 1/(1+\exp(-z))$ is the si
 
 ### Convolutional Layer
 * A convolutional layer applies a set of learnable filters (kernels) to the input. Each filter slides across the input and computes dot products, producing a *feature map*.
+
+```
+Input (5x5)              Kernel (3x3)           Output (3x3)
+┌───┬───┬───┬───┬───┐    ┌───┬───┬───┐         ┌───┬───┬───┐
+│ 1 │ 2 │ 3 │ 0 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
+├───┼───┼───┼───┼───┤    ├───┼───┼───┤    ──▶  ├───┼───┼───┤
+│ 0 │ 1 │ 2 │ 1 │ 0 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
+├───┼───┼───┼───┼───┤    ├───┼───┼───┤         ├───┼───┼───┤
+│ 1 │ 0 │ 1 │ 2 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
+├───┼───┼───┼───┼───┤    └───┴───┴───┘         └───┴───┴───┘
+│ 2 │ 1 │ 0 │ 1 │ 0 │
+├───┼───┼───┼───┼───┤    Kernel slides across input,
+│ 0 │ 1 │ 2 │ 0 │ 1 │    computing weighted sums
+└───┴───┴───┴───┴───┘
+```
+
 * Key parameters:
   - **Kernel size**: The size of the filter (e.g., 3x3, 4x4)
   - **Stride**: How many pixels the filter moves at each step. Stride=2 reduces spatial dimensions by half.
@@ -119,6 +135,12 @@ H_{out} = \frac{H_{in} - K + 2P}{S} + 1
 $$
 
 where $K$ is kernel size, $P$ is padding, and $S$ is stride.
+
+* Why convolution works for images:
+  - **Local patterns**: Kernels detect local features (edges, corners, textures)
+  - **Parameter sharing**: Same kernel applied everywhere → fewer parameters
+  - **Translation invariance**: Can detect a pattern anywhere in the image
+  - **Hierarchical features**: Stack layers to detect simple → complex patterns
 
 ### Pooling Layers
 * Pooling layers reduce the spatial dimensions of the feature maps, which helps:

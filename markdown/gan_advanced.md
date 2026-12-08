@@ -25,36 +25,21 @@
 * The images in `gan/data/HFAF-small` are used. This is a subset of the [HFAF dataset](https://github.com/VickkiMars/HFAF-dataset), made with `data/download_hfaf.py` and `data/hfaf_subset.py`.
 * After the training, the grayscale inputs (top), colorized images (middle), and original images (bottom) are displayed.
 
-# Convolution and Conv2d
+# Train-Test Split
+* In the scripts, the images are split into two parts with `random_split` of PyTorch:
 
-* Convolution is the fundamental operation in CNNs (Convolutional Neural Networks)
-* It extracts features from images by sliding a small filter (kernel) across the input
+| Dataset | Purpose | Ratio |
+|---------|---------|-------|
+| **Training set** | Used to train the model (update weights) | 80% |
+| **Test set** | Used to evaluate performance on unseen data | 20% |
 
-### What is Convolution?
+* **Prevent overfitting**: If we evaluate on the same data we trained on, the model might just "memorize" the training data instead of learning general patterns.
+* **Measure generalization**: The test set simulates real-world usage where the model sees new, unseen data.
+* The colorized images displayed after the training are those of the test set.
 
-A convolution slides a small **kernel** (filter) over the input image:
-- At each position, it multiplies the kernel values with the overlapping pixels
-- The sum of these products becomes one output pixel
-- This process detects patterns like edges, textures, and shapes
 
-```
-Input (5x5)              Kernel (3x3)           Output (3x3)
-┌───┬───┬───┬───┬───┐    ┌───┬───┬───┐         ┌───┬───┬───┐
-│ 1 │ 2 │ 3 │ 0 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
-├───┼───┼───┼───┼───┤    ├───┼───┼───┤    ──▶  ├───┼───┼───┤
-│ 0 │ 1 │ 2 │ 1 │ 0 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
-├───┼───┼───┼───┼───┤    ├───┼───┼───┤         ├───┼───┼───┤
-│ 1 │ 0 │ 1 │ 2 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
-├───┼───┼───┼───┼───┤    └───┴───┴───┘         └───┴───┴───┘
-│ 2 │ 1 │ 0 │ 1 │ 0 │
-├───┼───┼───┼───┼───┤    Kernel slides across input,
-│ 0 │ 1 │ 2 │ 0 │ 1 │    computing weighted sums
-└───┴───┴───┴───┴───┘
-```
-
-### Conv2d in PyTorch
-
-`nn.Conv2d` applies 2D convolution to images:
+# Conv2d in PyTorch
+* The convolution is explained in [Neural network](./neural_network.md). In PyTorch, `nn.Conv2d` applies 2D convolution to images:
 
 ```python
 import torch
@@ -76,14 +61,6 @@ print("input:", x.shape)   # torch.Size([1, 3, 64, 64])
 print("output:", y.shape)  # torch.Size([1, 16, 64, 64])
 ```
 
-### Key Parameters
-
-| Parameter | Description | Effect on Output Size |
-|-----------|-------------|----------------------|
-| **kernel_size** | Size of the sliding filter | Larger kernel → smaller output |
-| **stride** | Step size when sliding | Larger stride → smaller output |
-| **padding** | Zero-padding around input | More padding → larger output |
-
 ### Common Patterns
 
 **Same size** (stride=1, padding matches kernel):
@@ -95,13 +72,6 @@ nn.Conv2d(16, 32, kernel_size=3, stride=1, padding=1)  # 64x64 → 64x64
 ```python
 nn.Conv2d(16, 32, kernel_size=4, stride=2, padding=1)  # 64x64 → 32x32
 ```
-
-### Why Convolution Works for Images
-
-1. **Local patterns**: Kernels detect local features (edges, corners, textures)
-2. **Parameter sharing**: Same kernel applied everywhere → fewer parameters
-3. **Translation invariance**: Can detect a pattern anywhere in the image
-4. **Hierarchical features**: Stack layers to detect simple → complex patterns
 
 
 # Transposed Convolution (Deconvolution)

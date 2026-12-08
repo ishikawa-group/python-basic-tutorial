@@ -359,21 +359,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" >
-            
-                <span>
-            
-                    
-                    Transformer
-            
-                </span>
-            
-
-            
-            <ul class="articles">
-                
-    
-        <li class="chapter " data-level="1.5.1" data-path="transformer.html">
+        <li class="chapter " data-level="1.5" data-path="transformer.html">
             
                 <a href="transformer.html">
             
@@ -383,11 +369,6 @@
                 </a>
             
 
-            
-        </li>
-    
-
-            </ul>
             
         </li>
     
@@ -572,6 +553,20 @@ structured grid data, such as images.</li>
 <h3 id="convolutional-layer">Convolutional Layer</h3>
 <ul>
 <li>A convolutional layer applies a set of learnable filters (kernels) to the input. Each filter slides across the input and computes dot products, producing a <em>feature map</em>.</li>
+</ul>
+<pre><code>Input (5x5)              Kernel (3x3)           Output (3x3)
+┌───┬───┬───┬───┬───┐    ┌───┬───┬───┐         ┌───┬───┬───┐
+│ 1 │ 2 │ 3 │ 0 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
+├───┼───┼───┼───┼───┤    ├───┼───┼───┤    ──▶  ├───┼───┼───┤
+│ 0 │ 1 │ 2 │ 1 │ 0 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
+├───┼───┼───┼───┼───┤    ├───┼───┼───┤         ├───┼───┼───┤
+│ 1 │ 0 │ 1 │ 2 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
+├───┼───┼───┼───┼───┤    └───┴───┴───┘         └───┴───┴───┘
+│ 2 │ 1 │ 0 │ 1 │ 0 │
+├───┼───┼───┼───┼───┤    Kernel slides across input,
+│ 0 │ 1 │ 2 │ 0 │ 1 │    computing weighted sums
+└───┴───┴───┴───┴───┘
+</code></pre><ul>
 <li><p>Key parameters:</p>
 <ul>
 <li><strong>Kernel size</strong>: The size of the filter (e.g., 3x3, 4x4)</li>
@@ -586,6 +581,15 @@ structured grid data, such as images.</li>
 H_{out} = \frac{H_{in} - K + 2P}{S} + 1
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.83333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2805559999999999em;"><span style="top:-2.5500000000000003em;margin-left:-0.08125em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2777777777777778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2777777777777778em;"></span></span><span class="base"><span class="strut" style="height:2.04633em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.36033em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.08125em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.31166399999999994em;"><span style="top:-2.5500000000000003em;margin-left:-0.08125em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222222222222222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222222222222222em;"></span></span><span class="base"><span class="strut" style="height:0.64444em;vertical-align:0em;"></span><span class="mord">1</span></span></span></span></span></p>
 <p>where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">K</span></span></span></span> is kernel size, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> is padding, and <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.68333em;vertical-align:0em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> is stride.</p>
+<ul>
+<li>Why convolution works for images:<ul>
+<li><strong>Local patterns</strong>: Kernels detect local features (edges, corners, textures)</li>
+<li><strong>Parameter sharing</strong>: Same kernel applied everywhere → fewer parameters</li>
+<li><strong>Translation invariance</strong>: Can detect a pattern anywhere in the image</li>
+<li><strong>Hierarchical features</strong>: Stack layers to detect simple → complex patterns</li>
+</ul>
+</li>
+</ul>
 <h3 id="pooling-layers">Pooling Layers</h3>
 <ul>
 <li><p>Pooling layers reduce the spatial dimensions of the feature maps, which helps:</p>
@@ -745,7 +749,7 @@ where <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Neural network","level":"1.4.1","depth":2,"next":{"title":"Generative adversarial network","level":"1.4.2","depth":2,"path":"markdown/gan_basic.md","ref":"./markdown/gan_basic.md","articles":[]},"previous":{"title":"Generative Adversarial Networks","level":"1.4","depth":1,"ref":"","articles":[{"title":"Neural network","level":"1.4.1","depth":2,"path":"markdown/neural_network.md","ref":"./markdown/neural_network.md","articles":[]},{"title":"Generative adversarial network","level":"1.4.2","depth":2,"path":"markdown/gan_basic.md","ref":"./markdown/gan_basic.md","articles":[]},{"title":"Plot","level":"1.4.3","depth":2,"path":"markdown/plot.md","ref":"./markdown/plot.md","articles":[]},{"title":"Numpy","level":"1.4.4","depth":2,"path":"markdown/numpy.md","ref":"./markdown/numpy.md","articles":[]},{"title":"PyTorch","level":"1.4.5","depth":2,"path":"markdown/pytorch.md","ref":"./markdown/pytorch.md","articles":[]},{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"path":"markdown/gan_advanced.md","ref":"./markdown/gan_advanced.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/neural_network.md","mtime":"2026-12-08T12:46:46.380Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T13:32:20.046Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Neural network","level":"1.4.1","depth":2,"next":{"title":"Generative adversarial network","level":"1.4.2","depth":2,"path":"markdown/gan_basic.md","ref":"./markdown/gan_basic.md","articles":[]},"previous":{"title":"Generative Adversarial Networks","level":"1.4","depth":1,"ref":"","articles":[{"title":"Neural network","level":"1.4.1","depth":2,"path":"markdown/neural_network.md","ref":"./markdown/neural_network.md","articles":[]},{"title":"Generative adversarial network","level":"1.4.2","depth":2,"path":"markdown/gan_basic.md","ref":"./markdown/gan_basic.md","articles":[]},{"title":"Plot","level":"1.4.3","depth":2,"path":"markdown/plot.md","ref":"./markdown/plot.md","articles":[]},{"title":"Numpy","level":"1.4.4","depth":2,"path":"markdown/numpy.md","ref":"./markdown/numpy.md","articles":[]},{"title":"PyTorch","level":"1.4.5","depth":2,"path":"markdown/pytorch.md","ref":"./markdown/pytorch.md","articles":[]},{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"path":"markdown/gan_advanced.md","ref":"./markdown/gan_advanced.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/neural_network.md","mtime":"2026-12-08T20:35:52.901Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T20:36:52.183Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
