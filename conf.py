@@ -25,12 +25,7 @@ myst_enable_extensions = [
 myst_heading_anchors = 3   # make anchors for headings (used by the links to the answers)
 
 # HTML output
-html_theme = "sphinx_book_theme"
+html_theme = "furo"
 html_title = "Python Introduction"
-html_theme_options = {
-    "repository_url": "https://github.com/ishikawa-group/python-basic-tutorial",
-    "use_repository_button": True,
-    "show_navbar_depth": 1,
-}
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]

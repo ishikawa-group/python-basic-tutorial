@@ -1,5 +1,5 @@
 # Libraries for building the webpage with Sphinx
 sphinx==9.2.0
 myst-parser==5.2.0
-sphinx-book-theme==1.4.0
+furo==2025.12.19
 sphinx-copybutton==0.5.2
