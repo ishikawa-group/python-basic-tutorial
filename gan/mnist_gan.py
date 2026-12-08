@@ -176,10 +176,7 @@ for epoch in range(epochs):
 # Generate final images
 generator.eval()
 with torch.no_grad():
-    noise = torch.randn(16, latent_dim).to(device)
-    generated_images = generator(noise).cpu().view(-1, 28, 28)
-
-    # random noize
+    # random noise
     noise = torch.randn(16, latent_dim).to(device)
 
     # get generated images from generator

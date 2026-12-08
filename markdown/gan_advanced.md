@@ -1,5 +1,25 @@
 # GAN advanced topics
 * Here some advanced topics about the GAN are explained
+* As an example, we use the GAN that colorizes grayscale images of anime faces.
+
+# Example scripts
+* The scripts are in the [gan](https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan) directory of the repository of this tutorial.
+* They become more advanced step by step:
+
+| Script | Generator | Discriminator | Generator loss |
+|--------|-----------|---------------|----------------|
+| `coloring01.py` | - | - | - (dummy script that only prints the flow) |
+| `coloring02.py` | Simple encoder-decoder | Fully connected | BCE |
+| `coloring03.py` | U-Net | Fully connected | BCE + L1 |
+| `coloring04.py` | U-Net | PatchGAN | BCE + L1 |
+
+* To run them, execute the script in the `gan` directory (see [the GAN basics page](./gan_basic.md) for downloading the repository).
+  ```bash
+  cd python-basic-tutorial/gan
+  python coloring04.py
+  ```
+* The images in `gan/data/HFAF-small` are used. This is a subset of the [HFAF dataset](https://github.com/VickkiMars/HFAF-dataset), made with `data/download_hfaf.py` and `data/hfaf_subset.py`.
+* After the training, the grayscale inputs (top), colorized images (middle), and original images (bottom) are displayed.
 
 # Convolution and Conv2d
 
@@ -127,37 +147,32 @@ print("output:", y.shape)  # torch.Size([1, 8, 16, 16])
 * U-Net has a U-shaped structure with two parts:
 
 **Encoder (downsampling):**
-- Shrinks the image step by step: e.g., 96x96 → 48x48 → 24x24 → 12x12 → 6x6
+- Shrinks the image step by step: e.g., 64x64 → 32x32 → 16x16 → 8x8
 - Each step extracts higher-level features
 - Captures "what" is in the image (shapes, objects)
 
 **Decoder (upsampling):**
-- Expands the image back: 6x6 → 12x12 → 24x24 → 48x48 → 96x96
+- Expands the image back: 8x8 → 16x16 → 32x32 → 64x64
 - Each step reconstructs spatial details
 - Reconstructs "where" things are
 
 ```
-Input                                              Output
-  │                                                  ▲
-  ▼                                                  │
+Input (64x64)                                  Output (64x64)
+   │                                                ▲
+   ▼                                                │
 ┌─────┐                                          ┌─────┐
-│96x96│─────────────────────────────────────────▶│96x96│  Skip Connection
+│32x32│─────────────────────────────────────────▶│32x32│  Skip Connection
 └──┬──┘                                          └──▲──┘
    │                                                │
    ▼                                                │
 ┌─────┐                                          ┌─────┐
-│48x48│─────────────────────────────────────────▶│48x48│  Skip Connection
+│16x16│─────────────────────────────────────────▶│16x16│  Skip Connection
 └──┬──┘                                          └──▲──┘
    │                                                │
    ▼                                                │
-┌─────┐                                          ┌─────┐
-│24x24│─────────────────────────────────────────▶│24x24│  Skip Connection
-└──┬──┘                                          └──▲──┘
-   │                                                │
-   ▼                                                │
-┌─────┐              Bottleneck                  ┌─────┐
-│12x12│─────────────────────────────────────────▶│12x12│
-└─────┘                                          └─────┘
+┌─────┐              Bottleneck                     │
+│ 8x8 │─────────────────────────────────────────────┘
+└─────┘
 
    ◀─── Encoder (shrink) ───▶  ◀─── Decoder (expand) ───▶
 ```
@@ -167,7 +182,7 @@ Input                                              Output
 * The horizontal arrows in the diagram are **skip connections**. This is what makes U-Net special.
 
 **The Problem without Skip Connections:**
-- When the image shrinks to 6x6, fine details (edges, textures) are lost
+- When the image shrinks to 8x8, fine details (edges, textures) are lost
 - The decoder has to "guess" these details when expanding back
 - Result: blurry output images
 
@@ -253,13 +268,14 @@ class Discriminator(nn.Module):
 ### Training with PatchGAN
 
 * The loss function (BCELoss) works the same way
-* `torch.ones_like(output)` creates a grid of 1s (all patches should be "real")
-* `torch.zeros_like(output)` creates a grid of 0s (all patches should be "fake")
+* `torch.ones_like(pred_fake)` creates a grid of 1s (all patches should be "real")
+* `torch.zeros_like(pred_fake)` creates a grid of 0s (all patches should be "fake")
 
 ```python
 # Loss is computed over all patches
-loss_real = bce_loss(discriminator(gray, real), torch.ones_like(pred))
-loss_fake = bce_loss(discriminator(gray, fake), torch.zeros_like(pred))
+pred_fake = discriminator(gray, fake.detach())  # [B, 1, 4, 4]
+loss_real = bce_loss(discriminator(gray, real), torch.ones_like(pred_fake))
+loss_fake = bce_loss(pred_fake, torch.zeros_like(pred_fake))
 ```
 
 
@@ -306,13 +322,14 @@ loss = bce_loss(prediction, target)  # Real (1) or Fake (0)?
 
 ```python
 # Generator uses BOTH losses
-loss_bce = bce_loss(discriminator(fake), torch.ones_like(pred))  # Fool D
+pred_fake = discriminator(gray, fake)
+loss_gan = bce_loss(pred_fake, torch.ones_like(pred_fake))  # Fool D
 loss_l1 = l1_loss(fake, real) * 100  # Match target pixels
-loss_g = loss_bce + loss_l1  # Combined
+loss_g = loss_gan + loss_l1  # Combined
 
 # Discriminator uses only BCE
-loss_real = bce_loss(discriminator(real), torch.ones_like(pred))  # Real→1
-loss_fake = bce_loss(discriminator(fake), torch.zeros_like(pred)) # Fake→0
+loss_real = bce_loss(discriminator(gray, real), torch.ones_like(pred_fake))            # Real→1
+loss_fake = bce_loss(discriminator(gray, fake.detach()), torch.zeros_like(pred_fake))  # Fake→0
 loss_d = (loss_real + loss_fake) / 2
 ```
 

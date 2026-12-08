@@ -471,26 +471,32 @@ handwritten digits (0-9).</li>
 <tr>
 <td><strong>ReLU</strong></td>
 <td>Outputs 0 for negative, keeps positive</td>
-<td>Generator</td>
+<td>Hidden layers of Generator and Discriminator</td>
+</tr>
+<tr>
+<td><strong>Sigmoid</strong></td>
+<td>Squashes output to [0, 1]</td>
+<td>Final layer of Generator and Discriminator</td>
 </tr>
 <tr>
 <td><strong>LeakyReLU</strong></td>
 <td>Like ReLU but allows small negatives</td>
-<td>Discriminator</td>
+<td>Discriminator in the advanced example</td>
 </tr>
 <tr>
 <td><strong>Tanh</strong></td>
 <td>Squashes output to [-1, 1]</td>
-<td>Generator's final layer</td>
+<td>Generator's final layer in the advanced example</td>
 </tr>
 </tbody>
 </table>
 <h2 id="why-these-choices">Why These Choices?</h2>
 <ul>
-<li><strong>Tanh for Generator output</strong>: MNIST images are normalized to [-1, 1], so Generator must output the same range</li>
-<li><strong>LeakyReLU for Discriminator</strong>: Prevents "dead neurons" and helps gradients flow better</li>
+<li><strong>Sigmoid for Generator output</strong>: Pixel values of MNIST images are in [0, 1], so Generator must output the same range</li>
+<li><strong>Sigmoid for Discriminator output</strong>: The output is the probability that the image is real (1) or fake (0)</li>
 <li><strong>Adam optimizer</strong>: Adapts learning rate automatically, works well for GANs</li>
-<li><strong>BCEWithLogitsLoss</strong>: Binary Cross Entropy loss for real/fake classification</li>
+<li><strong>BCELoss</strong>: Binary Cross Entropy loss for real/fake classification. Since the Discriminator already applies Sigmoid, <code>BCELoss</code> is used (not <code>BCEWithLogitsLoss</code>, which includes Sigmoid inside)</li>
+<li>In the advanced example, images are normalized to [-1, 1], so Tanh is used for the Generator output instead</li>
 </ul>
 <h1 id="gan-training-overview">GAN Training Overview</h1>
 <ul>
@@ -600,7 +606,7 @@ latent_dim = <span class="hljs-number">64</span>      <span class="hljs-comment"
 hidden_dim = <span class="hljs-number">256</span>     <span class="hljs-comment"># Number of neurons in hidden layers</span>
 image_dim = <span class="hljs-number">28</span> * <span class="hljs-number">28</span>  <span class="hljs-comment"># MNIST image size (784 pixels)</span>
 batch_size = <span class="hljs-number">64</span>
-epochs = <span class="hljs-number">50</span>
+epochs = <span class="hljs-number">30</span>
 learning_rate = <span class="hljs-number">0.0002</span>
 
 <span class="hljs-comment"># ============================================</span>
@@ -614,8 +620,8 @@ learning_rate = <span class="hljs-number">0.0002</span>
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
         <span class="hljs-comment"># Layer 1: latent_dim → hidden_dim, then ReLU activation</span>
         <span class="hljs-comment"># Layer 2: hidden_dim → hidden_dim, then ReLU activation</span>
-        <span class="hljs-comment"># Layer 3: hidden_dim → image_dim, then Tanh activation</span>
-        <span class="hljs-comment"># Tanh outputs values in range [-1, 1]</span>
+        <span class="hljs-comment"># Layer 3: hidden_dim → image_dim, then Sigmoid activation</span>
+        <span class="hljs-comment"># Sigmoid outputs values in range [0, 1]</span>
         <span class="hljs-keyword">pass</span>
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">forward</span>(<span class="hljs-params">self, z</span>):
@@ -632,9 +638,10 @@ learning_rate = <span class="hljs-number">0.0002</span>
     <span class="hljs-comment"># Output: single value (probability of being real)</span>
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-comment"># Layer 1: image_dim → hidden_dim, then LeakyReLU activation</span>
-        <span class="hljs-comment"># Layer 2: hidden_dim → hidden_dim, then LeakyReLU activation</span>
-        <span class="hljs-comment"># Layer 3: hidden_dim → 1 (single output)</span>
+        <span class="hljs-comment"># Layer 1: image_dim → hidden_dim, then ReLU activation</span>
+        <span class="hljs-comment"># Layer 2: hidden_dim → hidden_dim, then ReLU activation</span>
+        <span class="hljs-comment"># Layer 3: hidden_dim → 1 (single output), then Sigmoid activation</span>
+        <span class="hljs-comment"># Sigmoid outputs values in range [0, 1] (probability)</span>
         <span class="hljs-keyword">pass</span>
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">forward</span>(<span class="hljs-params">self, x</span>):
@@ -655,7 +662,7 @@ discriminator = Discriminator()
 <span class="hljs-comment"># 5. Load MNIST Dataset</span>
 <span class="hljs-comment"># ============================================</span>
 <span class="hljs-comment"># Load 60,000 training images of handwritten digits</span>
-<span class="hljs-comment"># Normalize pixel values to range [-1, 1]</span>
+<span class="hljs-comment"># Pixel values are in range [0, 1]</span>
 <span class="hljs-comment"># Create batches of size batch_size</span>
 
 <span class="hljs-comment"># ============================================</span>
@@ -711,6 +718,19 @@ discriminator = Discriminator()
 <li><strong>Adversarial training</strong>: D and G compete - as D gets better at detecting fakes, G gets better at creating them</li>
 <li><strong>Result</strong>: After training, G can generate realistic digit images from any random noise input</li>
 </ul>
+<h2 id="running-the-script">Running the script</h2>
+<ul>
+<li>The actual script of the above pseudo-code is <a href="https://github.com/ishikawa-group/python-basic-tutorial/blob/main/gan/mnist_gan.py" target="_blank">gan/mnist_gan.py</a> in the repository of this tutorial.</li>
+<li>To run it, download the repository and execute the script in the <code>gan</code> directory.<pre><code class="lang-bash">git <span class="hljs-built_in">clone</span> https://github.com/ishikawa-group/python-basic-tutorial.git
+<span class="hljs-built_in">cd</span> python-basic-tutorial/gan
+pip install torch torchvision matplotlib
+python mnist_gan.py
+</code></pre>
+</li>
+<li>The MNIST dataset is included in <code>gan/data</code> (it is downloaded automatically when not found).</li>
+<li>After the training of 30 epochs, 16 generated images are displayed.</li>
+<li>The training is much faster with GPU; you can use it with Google Colab.</li>
+</ul>
 
                                 
                                 </section>
@@ -754,7 +774,7 @@ discriminator = Discriminator()
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network","level":"1.4.2","depth":2,"next":{"title":"Plot","level":"1.4.3","depth":2,"path":"markdown/plot.md","ref":"./markdown/plot.md","articles":[]},"previous":{"title":"Neural network","level":"1.4.1","depth":2,"path":"markdown/neural_network.md","ref":"./markdown/neural_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_basic.md","mtime":"2026-12-08T12:43:13.323Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T12:47:06.062Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network","level":"1.4.2","depth":2,"next":{"title":"Plot","level":"1.4.3","depth":2,"path":"markdown/plot.md","ref":"./markdown/plot.md","articles":[]},"previous":{"title":"Neural network","level":"1.4.1","depth":2,"path":"markdown/neural_network.md","ref":"./markdown/neural_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_basic.md","mtime":"2026-12-08T12:54:14.997Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T12:56:48.584Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

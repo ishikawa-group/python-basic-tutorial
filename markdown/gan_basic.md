@@ -35,16 +35,18 @@ handwritten digits (0-9).
 
 | Function | What it does | Used in |
 |----------|--------------|---------|
-| **ReLU** | Outputs 0 for negative, keeps positive | Generator |
-| **LeakyReLU** | Like ReLU but allows small negatives | Discriminator |
-| **Tanh** | Squashes output to [-1, 1] | Generator's final layer |
+| **ReLU** | Outputs 0 for negative, keeps positive | Hidden layers of Generator and Discriminator |
+| **Sigmoid** | Squashes output to [0, 1] | Final layer of Generator and Discriminator |
+| **LeakyReLU** | Like ReLU but allows small negatives | Discriminator in the advanced example |
+| **Tanh** | Squashes output to [-1, 1] | Generator's final layer in the advanced example |
 
 ## Why These Choices?
 
-- **Tanh for Generator output**: MNIST images are normalized to [-1, 1], so Generator must output the same range
-- **LeakyReLU for Discriminator**: Prevents "dead neurons" and helps gradients flow better
+- **Sigmoid for Generator output**: Pixel values of MNIST images are in [0, 1], so Generator must output the same range
+- **Sigmoid for Discriminator output**: The output is the probability that the image is real (1) or fake (0)
 - **Adam optimizer**: Adapts learning rate automatically, works well for GANs
-- **BCEWithLogitsLoss**: Binary Cross Entropy loss for real/fake classification
+- **BCELoss**: Binary Cross Entropy loss for real/fake classification. Since the Discriminator already applies Sigmoid, `BCELoss` is used (not `BCEWithLogitsLoss`, which includes Sigmoid inside)
+- In the advanced example, images are normalized to [-1, 1], so Tanh is used for the Generator output instead
 
 
 # GAN Training Overview
@@ -126,7 +128,7 @@ latent_dim = 64      # Size of random noise input to Generator
 hidden_dim = 256     # Number of neurons in hidden layers
 image_dim = 28 * 28  # MNIST image size (784 pixels)
 batch_size = 64
-epochs = 50
+epochs = 30
 learning_rate = 0.0002
 
 # ============================================
@@ -140,8 +142,8 @@ class Generator:
     def __init__(self):
         # Layer 1: latent_dim → hidden_dim, then ReLU activation
         # Layer 2: hidden_dim → hidden_dim, then ReLU activation
-        # Layer 3: hidden_dim → image_dim, then Tanh activation
-        # Tanh outputs values in range [-1, 1]
+        # Layer 3: hidden_dim → image_dim, then Sigmoid activation
+        # Sigmoid outputs values in range [0, 1]
         pass
 
     def forward(self, z):
@@ -158,9 +160,10 @@ class Discriminator:
     # Output: single value (probability of being real)
 
     def __init__(self):
-        # Layer 1: image_dim → hidden_dim, then LeakyReLU activation
-        # Layer 2: hidden_dim → hidden_dim, then LeakyReLU activation
-        # Layer 3: hidden_dim → 1 (single output)
+        # Layer 1: image_dim → hidden_dim, then ReLU activation
+        # Layer 2: hidden_dim → hidden_dim, then ReLU activation
+        # Layer 3: hidden_dim → 1 (single output), then Sigmoid activation
+        # Sigmoid outputs values in range [0, 1] (probability)
         pass
 
     def forward(self, x):
@@ -181,7 +184,7 @@ discriminator = Discriminator()
 # 5. Load MNIST Dataset
 # ============================================
 # Load 60,000 training images of handwritten digits
-# Normalize pixel values to range [-1, 1]
+# Pixel values are in range [0, 1]
 # Create batches of size batch_size
 
 # ============================================
@@ -236,3 +239,16 @@ for epoch in range(epochs):
 - **Discriminator**: Learns to distinguish real images from fake ones
 - **Adversarial training**: D and G compete - as D gets better at detecting fakes, G gets better at creating them
 - **Result**: After training, G can generate realistic digit images from any random noise input
+
+## Running the script
+* The actual script of the above pseudo-code is [gan/mnist_gan.py](https://github.com/ishikawa-group/python-basic-tutorial/blob/main/gan/mnist_gan.py) in the repository of this tutorial.
+* To run it, download the repository and execute the script in the `gan` directory.
+  ```bash
+  git clone https://github.com/ishikawa-group/python-basic-tutorial.git
+  cd python-basic-tutorial/gan
+  pip install torch torchvision matplotlib
+  python mnist_gan.py
+  ```
+* The MNIST dataset is included in `gan/data` (it is downloaded automatically when not found).
+* After the training of 30 epochs, 16 generated images are displayed.
+* The training is much faster with GPU; you can use it with Google Colab.
