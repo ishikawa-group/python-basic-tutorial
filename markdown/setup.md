@@ -72,15 +72,15 @@ then
   pyenv install --list
   ```
 
-2. Choose a version and install it (e.g., Python 3.9.5)
+2. Choose a version and install it (e.g., Python 3.12)
   ```bash
-  pyenv install 3.9.5
+  pyenv install 3.12
   ```
 * It will take some time ...
 
 3. Set Global Python Version
   ```bash
-  pyenv global 3.9.5
+  pyenv global 3.12
   ```
 
 4. Verify Installation

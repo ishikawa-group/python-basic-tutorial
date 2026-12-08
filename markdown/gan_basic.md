@@ -245,10 +245,11 @@ for epoch in range(epochs):
 * To run it, download the repository and execute the script in the `gan` directory.
   ```bash
   git clone https://github.com/ishikawa-group/python-basic-tutorial.git
-  cd python-basic-tutorial/gan
-  pip install torch torchvision matplotlib
+  cd python-basic-tutorial
+  pip install -r requirements.txt
+  cd gan
   python mnist_gan.py
   ```
-* The MNIST dataset is included in `gan/data` (it is downloaded automatically when not found).
+* The MNIST dataset is downloaded automatically to `gan/data` at the first run.
 * After the training of 30 epochs, 16 generated images are displayed.
 * The training is much faster with GPU; you can use it with Google Colab.

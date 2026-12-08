@@ -1,5 +1,18 @@
+# Files that should not be copied to the webpage (docs/)
+
 # Chapters not listed in SUMMARY.md (kept as drafts, not published)
 markdown/pandas.md
 markdown/machine_learning.md
 markdown/try_except.md
+
+# Datasets
+data
+gan/data
+
+# Build settings
 .bookignore
+.gitignore
+package.json
+package-lock.json
+requirements.txt
+BUILD.md
