@@ -10,7 +10,7 @@
   print(f"Hello my name is {name:s}. My age is {age:d}.")
   ```
 * By using `format`, you can make a detailed print.
-* `f"..."` is the simplified way for `"...".fomat`.
+* `f"..."` is the simplified way for `"...".format`.
 
 | symbol | type        |
 | ------ | ----------- |
@@ -33,8 +33,7 @@ print(f"a = {a}, b={b}")
 ```
 
 ## Exercise
-1. Write a program that checks if x is greater than y.
-If x is greater, print "x is greater than y"; otherwise, print "y is greater than or equal to x".
-2. Create a list containing at least five elements (numbers or strings). Use a for loop to iterate through the list and print each element.
+1. Define the variables `name` (string) and `age` (integer), and print them in one sentence like "My name is John and I am 20 years old." using the f-string.
+2. Define `pi = 3.14159265`, and print it (a) as a float with 2 decimal points and (b) in the exponential format with 3 decimal points.
 
-<a href="./answer.md#control">answer</a>
+<a href="./answer.md#print">answer</a>

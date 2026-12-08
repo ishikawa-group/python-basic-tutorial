@@ -3,7 +3,7 @@
 <html lang="" >
     <head>
         <meta charset="UTF-8">
-        <title>Answers · Python Introductino</title>
+        <title>Answers · Python Introduction</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 6.0.2">
@@ -467,6 +467,19 @@ person = {
 <span class="hljs-built_in">print</span>(<span class="hljs-string">"Age:"</span>,  person[<span class="hljs-string">"age"</span>])
 <span class="hljs-built_in">print</span>(<span class="hljs-string">"City:"</span>, person[<span class="hljs-string">"city"</span>])
 </code></pre>
+<h2 id="print">print</h2>
+<p id="print"></p>
+
+<p>1.</p>
+<pre><code class="lang-python">name = <span class="hljs-string">"John"</span>
+age = <span class="hljs-number">20</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"My name is <span class="hljs-subst">{name}</span> and I am <span class="hljs-subst">{age}</span> years old."</span>)
+</code></pre>
+<p>2.</p>
+<pre><code class="lang-python">pi = <span class="hljs-number">3.14159265</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"pi = <span class="hljs-subst">{pi:<span class="hljs-number">.2</span>f}</span>"</span>)  <span class="hljs-comment"># =&gt; pi = 3.14</span>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">f"pi = <span class="hljs-subst">{pi:<span class="hljs-number">.3</span>e}</span>"</span>)  <span class="hljs-comment"># =&gt; pi = 3.142e+00</span>
+</code></pre>
 <h2 id="file">file</h2>
 <p id="file"></p>
 
@@ -519,13 +532,13 @@ new_list = double(old_list)
 <p id="class"></p>
 
 <pre><code class="lang-python"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Car</span>:
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, make, model, year</span>):
-        <span class="hljs-variable language_">self</span>.make = make
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, maker, model, year</span>):
+        <span class="hljs-variable language_">self</span>.maker = maker
         <span class="hljs-variable language_">self</span>.model = model
         <span class="hljs-variable language_">self</span>.year = year
 
     <span class="hljs-keyword">def</span> <span class="hljs-title function_">display_info</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-built_in">print</span>(<span class="hljs-string">f"Car: <span class="hljs-subst">{self.year}</span> <span class="hljs-subst">{self.make}</span> <span class="hljs-subst">{self.model}</span>"</span>)
+        <span class="hljs-built_in">print</span>(<span class="hljs-string">f"Car: <span class="hljs-subst">{self.year}</span> <span class="hljs-subst">{self.maker}</span> <span class="hljs-subst">{self.model}</span>"</span>)
 
 <span class="hljs-comment"># Creating an instance of the Car class</span>
 my_car = Car(<span class="hljs-string">"Toyota"</span>, <span class="hljs-string">"Corolla"</span>, <span class="hljs-number">2020</span>)
@@ -574,7 +587,7 @@ import pandas as pd</li>
 data = pd.read_csv(file_path)</p>
 <h1 id="display-the-first-few-rows-of-the-dataframe">Display the first few rows of the DataFrame</h1>
 <p>print("First few rows of the data:")
-print(dat)</p>
+print(data.head())</p>
 <h1 id="calculate-basic-statistics">Calculate basic statistics</h1>
 <p>total_sales = data["Sales"].sum()
 average_sales = data["Sales"].mean()
@@ -701,7 +714,7 @@ plt.show()
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Answers","level":"1.5","depth":1,"previous":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"path":"markdown/gan_advanced.md","ref":"./markdown/gan_advanced.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introductino","gitbook":"*","description":"Description"},"file":{"path":"markdown/answer.md","mtime":"2023-12-17T05:30:20.704Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2025-12-24T01:33:28.307Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Answers","level":"1.5","depth":1,"previous":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"path":"markdown/gan_advanced.md","ref":"./markdown/gan_advanced.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/answer.md","mtime":"2026-12-08T12:46:46.371Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T12:47:06.062Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

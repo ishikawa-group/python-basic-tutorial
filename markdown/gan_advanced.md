@@ -231,15 +231,15 @@ class Discriminator(nn.Module):
         self.model = nn.Sequential(
             # Input: 4 channels (1 gray + 3 color for conditional GAN)
             nn.Conv2d(4, 64, kernel_size=4, stride=2, padding=1),   # 64->32
-            nn.ReLU(0.2),
+            nn.LeakyReLU(0.2),
 
             nn.Conv2d(64, 128, kernel_size=4, stride=2, padding=1), # 32->16
             nn.BatchNorm2d(128),
-            nn.ReLU(0.2),
+            nn.LeakyReLU(0.2),
 
             nn.Conv2d(128, 256, kernel_size=4, stride=2, padding=1), # 16->8
             nn.BatchNorm2d(256),
-            nn.ReLU(0.2),
+            nn.LeakyReLU(0.2),
 
             nn.Conv2d(256, 1, kernel_size=4, stride=2, padding=1),  # 8->4
             nn.Sigmoid(),
@@ -300,7 +300,7 @@ loss = bce_loss(prediction, target)  # Real (1) or Fake (0)?
 | **Formula** | mean(\|fake - real\|) | -[y·log(p) + (1-y)·log(1-p)] |
 | **Used by** | Generator only | Generator + Discriminator |
 | **Encourages** | Similarity to target | Fooling the discriminator |
-| **Without it** | Unrealistic output | Wrong colors/structure |
+| **Without it** | Wrong colors/structure | Blurry, unrealistic output |
 
 ### Why Use Both?
 

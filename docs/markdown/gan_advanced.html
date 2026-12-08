@@ -3,7 +3,7 @@
 <html lang="" >
     <head>
         <meta charset="UTF-8">
-        <title>Generative adversarial network (advanced) · Python Introductino</title>
+        <title>Generative adversarial network (advanced) · Python Introduction</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 6.0.2">
@@ -660,15 +660,15 @@ y = up(x)
         <span class="hljs-variable language_">self</span>.model = nn.Sequential(
             <span class="hljs-comment"># Input: 4 channels (1 gray + 3 color for conditional GAN)</span>
             nn.Conv2d(<span class="hljs-number">4</span>, <span class="hljs-number">64</span>, kernel_size=<span class="hljs-number">4</span>, stride=<span class="hljs-number">2</span>, padding=<span class="hljs-number">1</span>),   <span class="hljs-comment"># 64-&gt;32</span>
-            nn.ReLU(<span class="hljs-number">0.2</span>),
+            nn.LeakyReLU(<span class="hljs-number">0.2</span>),
 
             nn.Conv2d(<span class="hljs-number">64</span>, <span class="hljs-number">128</span>, kernel_size=<span class="hljs-number">4</span>, stride=<span class="hljs-number">2</span>, padding=<span class="hljs-number">1</span>), <span class="hljs-comment"># 32-&gt;16</span>
             nn.BatchNorm2d(<span class="hljs-number">128</span>),
-            nn.ReLU(<span class="hljs-number">0.2</span>),
+            nn.LeakyReLU(<span class="hljs-number">0.2</span>),
 
             nn.Conv2d(<span class="hljs-number">128</span>, <span class="hljs-number">256</span>, kernel_size=<span class="hljs-number">4</span>, stride=<span class="hljs-number">2</span>, padding=<span class="hljs-number">1</span>), <span class="hljs-comment"># 16-&gt;8</span>
             nn.BatchNorm2d(<span class="hljs-number">256</span>),
-            nn.ReLU(<span class="hljs-number">0.2</span>),
+            nn.LeakyReLU(<span class="hljs-number">0.2</span>),
 
             nn.Conv2d(<span class="hljs-number">256</span>, <span class="hljs-number">1</span>, kernel_size=<span class="hljs-number">4</span>, stride=<span class="hljs-number">2</span>, padding=<span class="hljs-number">1</span>),  <span class="hljs-comment"># 8-&gt;4</span>
             nn.Sigmoid(),
@@ -741,8 +741,8 @@ loss = bce_loss(prediction, target)  <span class="hljs-comment"># Real (1) or Fa
 </tr>
 <tr>
 <td><strong>Without it</strong></td>
-<td>Unrealistic output</td>
 <td>Wrong colors/structure</td>
+<td>Blurry, unrealistic output</td>
 </tr>
 </tbody>
 </table>
@@ -803,7 +803,7 @@ loss_d = (loss_real + loss_fake) / <span class="hljs-number">2</span>
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"next":{"title":"Answers","level":"1.5","depth":1,"path":"markdown/answer.md","ref":"./markdown/answer.md","articles":[]},"previous":{"title":"PyTorch","level":"1.4.5","depth":2,"path":"markdown/pytorch.md","ref":"./markdown/pytorch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introductino","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_advanced.md","mtime":"2025-12-23T23:38:27.906Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2025-12-24T01:33:28.307Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network (advanced)","level":"1.4.6","depth":2,"next":{"title":"Answers","level":"1.5","depth":1,"path":"markdown/answer.md","ref":"./markdown/answer.md","articles":[]},"previous":{"title":"PyTorch","level":"1.4.5","depth":2,"path":"markdown/pytorch.md","ref":"./markdown/pytorch.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_advanced.md","mtime":"2026-12-08T12:46:46.376Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T12:47:06.062Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

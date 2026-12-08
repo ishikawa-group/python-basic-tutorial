@@ -13,7 +13,7 @@
   ```bash
   python test.py
   ```
-* In the following, we recommend executing commands in the interactive mode. That is, do `python` in the terminal then execute the command after `>>>``.
+* In the following, we recommend executing commands in the interactive mode. That is, do `python` in the terminal then execute the command after `>>>`.
 
 ### The difference between C++ and Python
 * C++: compiled, statically typed, and requires manual memory management, providing high performance and control, suited for performance-critical applications.
@@ -27,8 +27,8 @@
 | int     | integer                  | 1, 2, 3              |
 | float   | floating point number    | 1.2, 1.3e10, 1.4e-10 |
 | str     | string                   | "hello world"        |
-| bool    | boolian logical variable | True, False          |
-| complex | complex number           | (1, 2) (=1 + 2j)     |
+| bool    | boolean logical variable | True, False          |
+| complex | complex number           | 1 + 2j               |
 
 * So let's define some variables and print them with `print` function.
   ```python
@@ -49,7 +49,7 @@
 
 ## comment
 * You can put comments, by starting `#`. This is a single line comment.
-* Comments with multiple lines can be defined by sandwitching with `"""`.
+* Comments with multiple lines can be defined by sandwiching with `"""`.
   ```python
   # this is a comment.
 
@@ -68,11 +68,11 @@
 | **Arithmetic operators** | -                            | -                                  |
 | +                        | add                          | 1 + 2, "hello" + "world"           |
 | -                        | subtract                     | 2 - 1                              |
-| *                        | multiplicate                 | 10 * 10                            |
+| *                        | multiply                     | 10 * 10                            |
 | **                       | power                        | 10 ** 2 (becomes 100)              |
 | /                        | divide                       | 10/2                               |
 | //                       | floor division (truncation)  | 10//3 (becomes 3, not 3.3)         |
-| %                        | modulus                      | 10/3                               |
+| %                        | modulus                      | 10 % 3 (becomes 1)                 |
 | **Comparison operators** | -                            | -                                  |
 | ==                       | identical                    | a == 1 (returns True or False)     |
 | $\gt$                    | greater than                 | a > 1                              |

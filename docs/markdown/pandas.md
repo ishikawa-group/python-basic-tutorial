@@ -45,7 +45,7 @@
   print(df)
   ```
 
-#### Statictics
+#### Statistics
 * Using simple functions
   ```python
   df["Price"].min()
@@ -87,7 +87,7 @@ print(df.head())
 * Suppose you have sales data in a CSV file (sales_data.csv) containing a column named "Sales".
 1. Load this data into a Pandas DataFrame and see the DataFrame with `df.head()` function.
 2. Calculate the total, average, max, min sales with `.sum()`, `mean()`, `max()`, and `min()` functions.
-<a href="./answer.md#pandas">answer</a>
+<a href="./answer.md#pandas1">answer</a>
 
 ---
 
@@ -168,7 +168,7 @@ df = pd.read_excel("water-spectra.xls")
 ---
 
 ## Exercise 2
-* Let's analyze the emplyee information stored in "employee.csv", as follows.
+* Let's analyze the employee information stored in "employee.csv", as follows.
 1. Import a csv file to a Pandas DataFrame.
 2. Extract the high-saraly group, whose "Salary" is higher than "55000".
 3. Calculate and print the mean age of high-salary group and all the employee.

@@ -6,7 +6,7 @@
 
 # Installing pyenv
 ### Windows
-1. Install WSL2 (Windows service for linux ver.2); following is an example in Windows 10
+1. Install WSL2 (Windows Subsystem for Linux ver.2); following is an example in Windows 10
   1. Open "Windows Power Shell" or "Terminal" as Administrator.
   2. Type `wsl --set-default-version 2` (for safe)
   3. Type `wsl --install -d Ubuntu`.
@@ -91,17 +91,17 @@ then
 # Installing pip
 * `pip` is the Python package manager.
 * If pyenv is installed, pip is automatically installed.
-* To not installed, do the following commands to install (both Windows WSL2 and MacOS).
+* If not installed, do the following commands to install (both Windows WSL2 and MacOS).
   1. `curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py`
   2. `python get-pip.py`
 * After installing pip, you can download the library like: `pip install numpy`.
 
 ## Python install from source
-* When you don't have permission or OS is old, installing Python via pyenv does'nt work.
-* In that case, you need to insall Python from source code.
+* When you don't have permission or OS is old, installing Python via pyenv doesn't work.
+* In that case, you need to install Python from source code.
 1. Make some directory and go there: `mkdir python`, `cd python`.
 2. Get the tar.xz file from web, using `wget`.
-3. `tar jxvf Python.x.x.x.tar.xz`
+3. `tar xvf Python-x.x.x.tar.xz`
 4. `./configure --prefix=/your_home/python`.
 5. `make` then `make install`.
 * `pip` is also install. Do not forget to set PATH, and alias to map `python` -> `python3` and `pip` -> `pip3`.
@@ -120,7 +120,7 @@ then
   + "Japanese Language Pack" (if you want).
   + "Python"
 
-## Wrirting Python script
+## Writing Python script
 1. Open a folder where Python script exists
 2. After writing the code, save file
 3. The "run" command (">" button) to run the script
@@ -129,7 +129,7 @@ then
 
 # Google Colaboratory
 * Google Colab is a free, cloud-based platform where you can write and run Python code using Jupyter notebooks
-* You can use expensive GPUs (graphical proceccing unit) with Google Cloab for free (with some limitations)
+* You can use expensive GPUs (graphical processing unit) with Google Colab for free (with some limitations)
 
 ### Setup
 1. Sign in with your Google Account (if exists).
@@ -142,7 +142,7 @@ then
 4. Use the Notebook
     * "+Code(コード)" will insert the code cell in your notebook.
     * In a code cell, you can input Python code.
-    * With ">" button, the code will be execured.
+    * With ">" button, the code will be executed.
 5. Saving and Sharing
     * "File" --> "Save" will save your notebook to Google Drive.
     * Click the folder button in left panel then folders are open.

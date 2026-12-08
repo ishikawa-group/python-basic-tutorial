@@ -40,8 +40,8 @@ Usually, objected-oriented programming has some merits, for example, it is easie
   ```
 * You can access the variables belonging to the object by `.` (dot). This is called an *instance variable*.
   ```python
-  a1 = SimpleData.a
-  b1 = SimpleData.b
+  a1 = data1.a
+  b1 = data1.b
   ```
 
 ## special methods
@@ -123,7 +123,7 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 
 2. Methods:
 * `__init__`: Constructor method to initialize the attributes.
-* display_info: Method that prints out the make, model, and year of the car.
+* display_info: Method that prints out the maker, model, and year of the car.
 * Create an instance of the Car class, set some values for its attributes, and display its information.
 
 <a href="./answer.md#class">answer</a>

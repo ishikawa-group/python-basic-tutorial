@@ -3,7 +3,7 @@
 <html lang="" >
     <head>
         <meta charset="UTF-8">
-        <title>Environment setup · Python Introductino</title>
+        <title>Environment setup · Python Introduction</title>
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="description" content="">
         <meta name="generator" content="HonKit 6.0.2">
@@ -429,7 +429,7 @@
 <h1 id="installing-pyenv">Installing pyenv</h1>
 <h3 id="windows">Windows</h3>
 <ol>
-<li><p>Install WSL2 (Windows service for linux ver.2); following is an example in Windows 10</p>
+<li><p>Install WSL2 (Windows Subsystem for Linux ver.2); following is an example in Windows 10</p>
 <ol>
 <li>Open "Windows Power Shell" or "Terminal" as Administrator.</li>
 <li>Type <code>wsl --set-default-version 2</code> (for safe)</li>
@@ -515,7 +515,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 <ul>
 <li><code>pip</code> is the Python package manager.</li>
 <li>If pyenv is installed, pip is automatically installed.</li>
-<li>To not installed, do the following commands to install (both Windows WSL2 and MacOS).<ol>
+<li>If not installed, do the following commands to install (both Windows WSL2 and MacOS).<ol>
 <li><code>curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py</code></li>
 <li><code>python get-pip.py</code></li>
 </ol>
@@ -524,11 +524,11 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 </ul>
 <h2 id="python-install-from-source">Python install from source</h2>
 <ul>
-<li>When you don't have permission or OS is old, installing Python via pyenv does'nt work.</li>
-<li>In that case, you need to insall Python from source code.</li>
+<li>When you don't have permission or OS is old, installing Python via pyenv doesn't work.</li>
+<li>In that case, you need to install Python from source code.</li>
 <li>Make some directory and go there: <code>mkdir python</code>, <code>cd python</code>.</li>
 <li>Get the tar.xz file from web, using <code>wget</code>.</li>
-<li><code>tar jxvf Python.x.x.x.tar.xz</code></li>
+<li><code>tar xvf Python-x.x.x.tar.xz</code></li>
 <li><code>./configure --prefix=/your_home/python</code>.</li>
 <li><code>make</code> then <code>make install</code>.</li>
 <li><code>pip</code> is also install. Do not forget to set PATH, and alias to map <code>python</code> -&gt; <code>python3</code> and <code>pip</code> -&gt; <code>pip3</code>.</li>
@@ -554,7 +554,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 </ul>
 </li>
 </ol>
-<h2 id="wrirting-python-script">Wrirting Python script</h2>
+<h2 id="writing-python-script">Writing Python script</h2>
 <ol>
 <li>Open a folder where Python script exists</li>
 <li>After writing the code, save file</li>
@@ -566,7 +566,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 <h1 id="google-colaboratory">Google Colaboratory</h1>
 <ul>
 <li>Google Colab is a free, cloud-based platform where you can write and run Python code using Jupyter notebooks</li>
-<li>You can use expensive GPUs (graphical proceccing unit) with Google Cloab for free (with some limitations)</li>
+<li>You can use expensive GPUs (graphical processing unit) with Google Colab for free (with some limitations)</li>
 </ul>
 <h3 id="setup">Setup</h3>
 <ol>
@@ -586,7 +586,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
 <li>Use the Notebook<ul>
 <li>"+Code(コード)" will insert the code cell in your notebook.</li>
 <li>In a code cell, you can input Python code.</li>
-<li>With "&gt;" button, the code will be execured.</li>
+<li>With "&gt;" button, the code will be executed.</li>
 </ul>
 </li>
 <li>Saving and Sharing<ul>
@@ -650,7 +650,7 @@ libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-d
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Environment setup","level":"1.2.1","depth":2,"next":{"title":"Variables and operators","level":"1.2.2","depth":2,"path":"markdown/variables.md","ref":"./markdown/variables.md","articles":[]},"previous":{"title":"Setup and Basics","level":"1.2","depth":1,"ref":"","articles":[{"title":"Environment setup","level":"1.2.1","depth":2,"path":"markdown/setup.md","ref":"./markdown/setup.md","articles":[]},{"title":"Variables and operators","level":"1.2.2","depth":2,"path":"markdown/variables.md","ref":"./markdown/variables.md","articles":[]},{"title":"List, tuple and dict","level":"1.2.3","depth":2,"path":"markdown/list_dict.md","ref":"./markdown/list_dict.md","articles":[]},{"title":"If, for and while statement","level":"1.2.4","depth":2,"path":"markdown/if_for.md","ref":"./markdown/if_for.md","articles":[]},{"title":"Print function","level":"1.2.5","depth":2,"path":"markdown/print.md","ref":"./markdown/print.md","articles":[]},{"title":"File usage in Python","level":"1.2.6","depth":2,"path":"markdown/file.md","ref":"./markdown/file.md","articles":[]},{"title":"Using libraries","level":"1.2.7","depth":2,"path":"markdown/library.md","ref":"./markdown/library.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introductino","gitbook":"*","description":"Description"},"file":{"path":"markdown/setup.md","mtime":"2025-12-02T10:02:21.847Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2025-12-24T01:33:28.307Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Environment setup","level":"1.2.1","depth":2,"next":{"title":"Variables and operators","level":"1.2.2","depth":2,"path":"markdown/variables.md","ref":"./markdown/variables.md","articles":[]},"previous":{"title":"Setup and Basics","level":"1.2","depth":1,"ref":"","articles":[{"title":"Environment setup","level":"1.2.1","depth":2,"path":"markdown/setup.md","ref":"./markdown/setup.md","articles":[]},{"title":"Variables and operators","level":"1.2.2","depth":2,"path":"markdown/variables.md","ref":"./markdown/variables.md","articles":[]},{"title":"List, tuple and dict","level":"1.2.3","depth":2,"path":"markdown/list_dict.md","ref":"./markdown/list_dict.md","articles":[]},{"title":"If, for and while statement","level":"1.2.4","depth":2,"path":"markdown/if_for.md","ref":"./markdown/if_for.md","articles":[]},{"title":"Print function","level":"1.2.5","depth":2,"path":"markdown/print.md","ref":"./markdown/print.md","articles":[]},{"title":"File usage in Python","level":"1.2.6","depth":2,"path":"markdown/file.md","ref":"./markdown/file.md","articles":[]},{"title":"Using libraries","level":"1.2.7","depth":2,"path":"markdown/library.md","ref":"./markdown/library.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/setup.md","mtime":"2026-12-08T12:46:46.382Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T12:47:06.062Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

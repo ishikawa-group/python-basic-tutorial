@@ -55,6 +55,22 @@ print("Age:",  person["age"])
 print("City:", person["city"])
 ```
 
+## print
+<p id="print"></p>
+
+1.
+```python
+name = "John"
+age = 20
+print(f"My name is {name} and I am {age} years old.")
+```
+2.
+```python
+pi = 3.14159265
+print(f"pi = {pi:.2f}")  # => pi = 3.14
+print(f"pi = {pi:.3e}")  # => pi = 3.142e+00
+```
+
 ## file
 <p id="file"></p>
 
@@ -117,13 +133,13 @@ print(new_list)
 
 ```python
 class Car:
-    def __init__(self, make, model, year):
-        self.make = make
+    def __init__(self, maker, model, year):
+        self.maker = maker
         self.model = model
         self.year = year
 
     def display_info(self):
-        print(f"Car: {self.year} {self.make} {self.model}")
+        print(f"Car: {self.year} {self.maker} {self.model}")
 
 # Creating an instance of the Car class
 my_car = Car("Toyota", "Corolla", 2020)
@@ -178,7 +194,7 @@ data = pd.read_csv(file_path)
 
 # Display the first few rows of the DataFrame
 print("First few rows of the data:")
-print(dat)
+print(data.head())
 
 # Calculate basic statistics
 total_sales = data["Sales"].sum()
