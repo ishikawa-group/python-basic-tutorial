@@ -25,7 +25,9 @@ exclude_patterns = [
 myst_enable_extensions = [
     "dollarmath",   # $...$ and $$...$$
     "amsmath",      # \begin{align} etc.
+    "linkify",      # URLs written as they are (https://...) become links
 ]
+myst_linkify_fuzzy_links = False   # only URLs starting with http(s)://, not names like test.py
 myst_heading_anchors = 3   # make anchors for headings (used by the links to the answers)
 
 # Code blocks without a language (outputs, diagrams) are not highlighted

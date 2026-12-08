@@ -1,1 +1,10 @@
 article img.align-center { margin-top: 1em; margin-bottom: 1em; }
+
+/* The copy button of a code block is shown only when the mouse is on the block;
+   show it also when it is reached with the Tab key */
+.highlight button.copybtn:focus-visible {
+    opacity: 1;
+    color: var(--color-code-foreground);
+    outline: 2px solid var(--color-brand-content);
+    outline-offset: 2px;
+}
