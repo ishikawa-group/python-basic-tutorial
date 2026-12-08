@@ -5,4 +5,4 @@
   npm run build
   ```
 * Commit the updated `docs/` to publish it with GitHub Pages.
-* Files listed in `.bookignore` (datasets, unpublished chapters, build settings) are not copied to `docs/`.
+* Files listed in `.bookignore` (datasets, build settings) are not copied to `docs/`.

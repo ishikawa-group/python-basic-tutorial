@@ -1,8 +1,6 @@
 # Making a plot in Python
-* In this lecture, we will learn how to make a plot with Python. *Matplotlib*, *seaborn*, and *plotly* libraries are introduced.
+* In this lecture, we will learn how to make a plot with Python, using the *Matplotlib* library.
 * *Matplotlib* is the scientific plotting library in Python. It provides functions for making visualizations such as line charts, histograms, scatter plots, and so on.
-* *Seaborn* is also widely used plotting library, which makes cooler plot.
-* Plotly is gives interactive plot, which is more fancy for presentation purposes.
 
 ## matplotlib
 * loading the library
@@ -182,29 +180,4 @@ fig, ax = plt.subplots()
 ax.plot(x, y)
 plt.savefig("sin.png")
 plt.close()
-```
-
-# Seaborn
-* `Seaborn` is another visualization library, which is based on matplotlib. This makes cooler plots than matplotlib.
-
-```python
-import seaborn as sns
-import matplotlib.pyplot as plt
-
-sns.set(style="darkgrid")
-
-# loading dataset
-iris = sns.load_dataset("iris")
-
-# scatter plot
-sns.scatterplot(data=iris)
-plt.show()
-
-# histogram
-sns.histplot(iris.petal_length)
-plt.show()
-
-# pair plot -- showing all the combination
-sns.pairplot(data=iris)
-plt.show()
 ```

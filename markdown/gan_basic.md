@@ -78,161 +78,22 @@ handwritten digits (0-9).
 └─────────────────────────────────────────────────────────┘
 ```
 
-## Loss Functions in GAN
+## Loss Function in GAN
+* Both the Generator and the Discriminator use the **adversarial loss**, i.e. the binary cross entropy (BCE) loss for the real/fake classification.
+* For image-to-image tasks, the L1 loss is also used for the Generator. This is explained in [the advanced page](./gan_advanced.md).
 
-| Loss                                     | Purpose | Used By |
-|------------------------------------------|---------|---------|
-| **Adversarial loss (BCE/BCEwithLogits)** | Real vs fake classification | Both G and D |
-| **L1 loss**                              | Pixel-wise difference from target | Generator only |
-
-* For image-to-image tasks, the Generator's total loss often combines both:
-  - **Adversarial loss**: Encourages realistic-looking outputs
-  - **L1 loss**: Encourages outputs close to ground truth
-
-* The L1 loss is typically weighted heavily (e.g., ×100) to ensure the output matches the target while adversarial 
-loss adds realistic details.
-
-
-# Train-Test Split
-* Before training any machine learning model, we split the data into two parts:
-
-| Dataset | Purpose | Typical Ratio |
-|---------|---------|---------------|
-| **Training set** | Used to train the model (update weights) | 80% |
-| **Test set** | Used to evaluate performance on unseen data | 20% |
-
-## Why Split?
-* **Prevent overfitting**: If we evaluate on the same data we trained on, the model might just "memorize" the training data instead of learning general patterns.
-* **Measure generalization**: The test set simulates real-world usage where the model sees new, unseen data.
-
-```
-All Data (100 images)
-        │
-        ├──▶ Training Set (80 images) ──▶ Used during training
-        │
-        └──▶ Test Set (20 images) ──▶ Never seen during training
-                                        Used only for evaluation
-```
 
 # Summary
 
-## Simple MNIST GAN Pseudo-code
-
-Below is a simplified pseudo-code showing the structure and flow of a GAN for generating MNIST digits:
-
-```python
-# ============================================
-# 1. Define Hyperparameters
-# ============================================
-latent_dim = 64      # Size of random noise input to Generator
-hidden_dim = 256     # Number of neurons in hidden layers
-image_dim = 28 * 28  # MNIST image size (784 pixels)
-batch_size = 64
-epochs = 30
-learning_rate = 0.0002
-
-# ============================================
-# 2. Define Generator Network
-# ============================================
-class Generator:
-    # Architecture: noise → hidden layers → image
-    # Input:  random noise vector (size: latent_dim)
-    # Output: fake image (size: image_dim)
-
-    def __init__(self):
-        # Layer 1: latent_dim → hidden_dim, then ReLU activation
-        # Layer 2: hidden_dim → hidden_dim, then ReLU activation
-        # Layer 3: hidden_dim → image_dim, then Sigmoid activation
-        # Sigmoid outputs values in range [0, 1]
-        pass
-
-    def forward(self, z):
-        # z: random noise
-        # returns: generated fake image
-        pass
-
-# ============================================
-# 3. Define Discriminator Network
-# ============================================
-class Discriminator:
-    # Architecture: image → hidden layers → real/fake score
-    # Input:  image (size: image_dim)
-    # Output: single value (probability of being real)
-
-    def __init__(self):
-        # Layer 1: image_dim → hidden_dim, then ReLU activation
-        # Layer 2: hidden_dim → hidden_dim, then ReLU activation
-        # Layer 3: hidden_dim → 1 (single output), then Sigmoid activation
-        # Sigmoid outputs values in range [0, 1] (probability)
-        pass
-
-    def forward(self, x):
-        # x: input image (real or fake)
-        # returns: score indicating real (1) or fake (0)
-        pass
-
-# ============================================
-# 4. Initialize Models and Optimizers
-# ============================================
-generator = Generator()
-discriminator = Discriminator()
-
-# Loss function: Binary Cross Entropy (BCE)
-# Optimizers: Adam optimizer for both G and D
-
-# ============================================
-# 5. Load MNIST Dataset
-# ============================================
-# Load 60,000 training images of handwritten digits
-# Pixel values are in range [0, 1]
-# Create batches of size batch_size
-
-# ============================================
-# 6. Training Loop
-# ============================================
-for epoch in range(epochs):
-    for real_images in dataloader:
-
-        # ----- Step A: Train Discriminator -----
-        # Goal: D should output 1 for real, 0 for fake
-
-        # A1. Feed real images to D
-        d_output_real = discriminator(real_images)
-        loss_real = BCE(d_output_real, labels=1)  # Should be 1
-
-        # A2. Generate fake images and feed to D
-        noise = random_normal(size=latent_dim)
-        fake_images = generator(noise)
-        d_output_fake = discriminator(fake_images)
-        loss_fake = BCE(d_output_fake, labels=0)  # Should be 0
-
-        # A3. Update D weights
-        loss_d = loss_real + loss_fake
-        update_weights(discriminator, loss_d)
-
-        # ----- Step B: Train Generator -----
-        # Goal: G should fool D into outputting 1 for fake images
-
-        # B1. Generate new fake images
-        noise = random_normal(size=latent_dim)
-        fake_images = generator(noise)
-
-        # B2. Feed fake images to D
-        d_output = discriminator(fake_images)
-        loss_g = BCE(d_output, labels=1)  # G wants D to say 1 (real)
-
-        # B3. Update G weights
-        update_weights(generator, loss_g)
-
-    print(f"Epoch {epoch}: D_loss={loss_d}, G_loss={loss_g}")
-
-# ============================================
-# 7. Generate New Images (After Training)
-# ============================================
-# noise = random_normal(size=latent_dim)
-# new_image = generator(noise)
-# The generated image should look like a handwritten digit!
-```
+## Structure of the script
+* The script for generating the MNIST digits, [gan/mnist_gan.py](https://github.com/ishikawa-group/python-basic-tutorial/blob/main/gan/mnist_gan.py), has the following structure.
+  1. **Define hyperparameters**: size of the random noise (`latent_dim = 64`), number of neurons in the hidden layers (`hidden_dim = 256`), batch size, number of epochs, and learning rate
+  2. **Define Generator**: random noise (64) → hidden layers with ReLU → image (28x28 = 784 pixels) with Sigmoid
+  3. **Define Discriminator**: image (784 pixels) → hidden layers with ReLU → one value with Sigmoid (probability of being real)
+  4. **Initialize models and optimizers**: BCE loss, and Adam optimizer for each of the Generator and the Discriminator
+  5. **Load MNIST dataset**: 60,000 images with pixel values in [0, 1], divided into batches
+  6. **Training loop**: for each batch, train the Discriminator (real → 1, fake → 0), then train the Generator (make the Discriminator say 1 for the fake images)
+  7. **Generate new images**: give random noise to the trained Generator
 
 **Key points:**
 - **Generator**: Transforms random noise into fake images
@@ -241,7 +102,6 @@ for epoch in range(epochs):
 - **Result**: After training, G can generate realistic digit images from any random noise input
 
 ## Running the script
-* The actual script of the above pseudo-code is [gan/mnist_gan.py](https://github.com/ishikawa-group/python-basic-tutorial/blob/main/gan/mnist_gan.py) in the repository of this tutorial.
 * To run it in Google Colab, download the repository and execute the script in the `gan` directory. Do the following in a code cell.
   ```
   !git clone https://github.com/ishikawa-group/python-basic-tutorial.git

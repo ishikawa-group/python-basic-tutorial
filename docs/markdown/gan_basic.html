@@ -361,21 +361,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" >
-            
-                <span>
-            
-                    
-                    Transformer
-            
-                </span>
-            
-
-            
-            <ul class="articles">
-                
-    
-        <li class="chapter " data-level="1.5.1" data-path="transformer.html">
+        <li class="chapter " data-level="1.5" data-path="transformer.html">
             
                 <a href="transformer.html">
             
@@ -385,11 +371,6 @@
                 </a>
             
 
-            
-        </li>
-    
-
-            </ul>
             
         </li>
     
@@ -559,190 +540,25 @@ handwritten digits (0-9).</li>
 │       - Fake images → D → want it to be 1                │
 │       - Update G to fool D better                        │
 └─────────────────────────────────────────────────────────┘
-</code></pre><h2 id="loss-functions-in-gan">Loss Functions in GAN</h2>
-<table>
-<thead>
-<tr>
-<th>Loss</th>
-<th>Purpose</th>
-<th>Used By</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Adversarial loss (BCE/BCEwithLogits)</strong></td>
-<td>Real vs fake classification</td>
-<td>Both G and D</td>
-</tr>
-<tr>
-<td><strong>L1 loss</strong></td>
-<td>Pixel-wise difference from target</td>
-<td>Generator only</td>
-</tr>
-</tbody>
-</table>
+</code></pre><h2 id="loss-function-in-gan">Loss Function in GAN</h2>
 <ul>
-<li><p>For image-to-image tasks, the Generator's total loss often combines both:</p>
-<ul>
-<li><strong>Adversarial loss</strong>: Encourages realistic-looking outputs</li>
-<li><strong>L1 loss</strong>: Encourages outputs close to ground truth</li>
+<li>Both the Generator and the Discriminator use the <strong>adversarial loss</strong>, i.e. the binary cross entropy (BCE) loss for the real/fake classification.</li>
+<li>For image-to-image tasks, the L1 loss is also used for the Generator. This is explained in <a href="gan_advanced.html">the advanced page</a>.</li>
 </ul>
-</li>
-<li><p>The L1 loss is typically weighted heavily (e.g., ×100) to ensure the output matches the target while adversarial 
-loss adds realistic details.</p>
+<h1 id="summary">Summary</h1>
+<h2 id="structure-of-the-script">Structure of the script</h2>
+<ul>
+<li>The script for generating the MNIST digits, <a href="https://github.com/ishikawa-group/python-basic-tutorial/blob/main/gan/mnist_gan.py" target="_blank">gan/mnist_gan.py</a>, has the following structure.<ol>
+<li><strong>Define hyperparameters</strong>: size of the random noise (<code>latent_dim = 64</code>), number of neurons in the hidden layers (<code>hidden_dim = 256</code>), batch size, number of epochs, and learning rate</li>
+<li><strong>Define Generator</strong>: random noise (64) → hidden layers with ReLU → image (28x28 = 784 pixels) with Sigmoid</li>
+<li><strong>Define Discriminator</strong>: image (784 pixels) → hidden layers with ReLU → one value with Sigmoid (probability of being real)</li>
+<li><strong>Initialize models and optimizers</strong>: BCE loss, and Adam optimizer for each of the Generator and the Discriminator</li>
+<li><strong>Load MNIST dataset</strong>: 60,000 images with pixel values in [0, 1], divided into batches</li>
+<li><strong>Training loop</strong>: for each batch, train the Discriminator (real → 1, fake → 0), then train the Generator (make the Discriminator say 1 for the fake images)</li>
+<li><strong>Generate new images</strong>: give random noise to the trained Generator</li>
+</ol>
 </li>
 </ul>
-<h1 id="train-test-split">Train-Test Split</h1>
-<ul>
-<li>Before training any machine learning model, we split the data into two parts:</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>Dataset</th>
-<th>Purpose</th>
-<th>Typical Ratio</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Training set</strong></td>
-<td>Used to train the model (update weights)</td>
-<td>80%</td>
-</tr>
-<tr>
-<td><strong>Test set</strong></td>
-<td>Used to evaluate performance on unseen data</td>
-<td>20%</td>
-</tr>
-</tbody>
-</table>
-<h2 id="why-split">Why Split?</h2>
-<ul>
-<li><strong>Prevent overfitting</strong>: If we evaluate on the same data we trained on, the model might just "memorize" the training data instead of learning general patterns.</li>
-<li><strong>Measure generalization</strong>: The test set simulates real-world usage where the model sees new, unseen data.</li>
-</ul>
-<pre><code>All Data (100 images)
-        │
-        ├──▶ Training Set (80 images) ──▶ Used during training
-        │
-        └──▶ Test Set (20 images) ──▶ Never seen during training
-                                        Used only for evaluation
-</code></pre><h1 id="summary">Summary</h1>
-<h2 id="simple-mnist-gan-pseudo-code">Simple MNIST GAN Pseudo-code</h2>
-<p>Below is a simplified pseudo-code showing the structure and flow of a GAN for generating MNIST digits:</p>
-<pre><code class="lang-python"><span class="hljs-comment"># ============================================</span>
-<span class="hljs-comment"># 1. Define Hyperparameters</span>
-<span class="hljs-comment"># ============================================</span>
-latent_dim = <span class="hljs-number">64</span>      <span class="hljs-comment"># Size of random noise input to Generator</span>
-hidden_dim = <span class="hljs-number">256</span>     <span class="hljs-comment"># Number of neurons in hidden layers</span>
-image_dim = <span class="hljs-number">28</span> * <span class="hljs-number">28</span>  <span class="hljs-comment"># MNIST image size (784 pixels)</span>
-batch_size = <span class="hljs-number">64</span>
-epochs = <span class="hljs-number">30</span>
-learning_rate = <span class="hljs-number">0.0002</span>
-
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-comment"># 2. Define Generator Network</span>
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Generator</span>:
-    <span class="hljs-comment"># Architecture: noise → hidden layers → image</span>
-    <span class="hljs-comment"># Input:  random noise vector (size: latent_dim)</span>
-    <span class="hljs-comment"># Output: fake image (size: image_dim)</span>
-
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-comment"># Layer 1: latent_dim → hidden_dim, then ReLU activation</span>
-        <span class="hljs-comment"># Layer 2: hidden_dim → hidden_dim, then ReLU activation</span>
-        <span class="hljs-comment"># Layer 3: hidden_dim → image_dim, then Sigmoid activation</span>
-        <span class="hljs-comment"># Sigmoid outputs values in range [0, 1]</span>
-        <span class="hljs-keyword">pass</span>
-
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">forward</span>(<span class="hljs-params">self, z</span>):
-        <span class="hljs-comment"># z: random noise</span>
-        <span class="hljs-comment"># returns: generated fake image</span>
-        <span class="hljs-keyword">pass</span>
-
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-comment"># 3. Define Discriminator Network</span>
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-keyword">class</span> <span class="hljs-title class_">Discriminator</span>:
-    <span class="hljs-comment"># Architecture: image → hidden layers → real/fake score</span>
-    <span class="hljs-comment"># Input:  image (size: image_dim)</span>
-    <span class="hljs-comment"># Output: single value (probability of being real)</span>
-
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):
-        <span class="hljs-comment"># Layer 1: image_dim → hidden_dim, then ReLU activation</span>
-        <span class="hljs-comment"># Layer 2: hidden_dim → hidden_dim, then ReLU activation</span>
-        <span class="hljs-comment"># Layer 3: hidden_dim → 1 (single output), then Sigmoid activation</span>
-        <span class="hljs-comment"># Sigmoid outputs values in range [0, 1] (probability)</span>
-        <span class="hljs-keyword">pass</span>
-
-    <span class="hljs-keyword">def</span> <span class="hljs-title function_">forward</span>(<span class="hljs-params">self, x</span>):
-        <span class="hljs-comment"># x: input image (real or fake)</span>
-        <span class="hljs-comment"># returns: score indicating real (1) or fake (0)</span>
-        <span class="hljs-keyword">pass</span>
-
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-comment"># 4. Initialize Models and Optimizers</span>
-<span class="hljs-comment"># ============================================</span>
-generator = Generator()
-discriminator = Discriminator()
-
-<span class="hljs-comment"># Loss function: Binary Cross Entropy (BCE)</span>
-<span class="hljs-comment"># Optimizers: Adam optimizer for both G and D</span>
-
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-comment"># 5. Load MNIST Dataset</span>
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-comment"># Load 60,000 training images of handwritten digits</span>
-<span class="hljs-comment"># Pixel values are in range [0, 1]</span>
-<span class="hljs-comment"># Create batches of size batch_size</span>
-
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-comment"># 6. Training Loop</span>
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-keyword">for</span> epoch <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(epochs):
-    <span class="hljs-keyword">for</span> real_images <span class="hljs-keyword">in</span> dataloader:
-
-        <span class="hljs-comment"># ----- Step A: Train Discriminator -----</span>
-        <span class="hljs-comment"># Goal: D should output 1 for real, 0 for fake</span>
-
-        <span class="hljs-comment"># A1. Feed real images to D</span>
-        d_output_real = discriminator(real_images)
-        loss_real = BCE(d_output_real, labels=<span class="hljs-number">1</span>)  <span class="hljs-comment"># Should be 1</span>
-
-        <span class="hljs-comment"># A2. Generate fake images and feed to D</span>
-        noise = random_normal(size=latent_dim)
-        fake_images = generator(noise)
-        d_output_fake = discriminator(fake_images)
-        loss_fake = BCE(d_output_fake, labels=<span class="hljs-number">0</span>)  <span class="hljs-comment"># Should be 0</span>
-
-        <span class="hljs-comment"># A3. Update D weights</span>
-        loss_d = loss_real + loss_fake
-        update_weights(discriminator, loss_d)
-
-        <span class="hljs-comment"># ----- Step B: Train Generator -----</span>
-        <span class="hljs-comment"># Goal: G should fool D into outputting 1 for fake images</span>
-
-        <span class="hljs-comment"># B1. Generate new fake images</span>
-        noise = random_normal(size=latent_dim)
-        fake_images = generator(noise)
-
-        <span class="hljs-comment"># B2. Feed fake images to D</span>
-        d_output = discriminator(fake_images)
-        loss_g = BCE(d_output, labels=<span class="hljs-number">1</span>)  <span class="hljs-comment"># G wants D to say 1 (real)</span>
-
-        <span class="hljs-comment"># B3. Update G weights</span>
-        update_weights(generator, loss_g)
-
-    <span class="hljs-built_in">print</span>(<span class="hljs-string">f"Epoch <span class="hljs-subst">{epoch}</span>: D_loss=<span class="hljs-subst">{loss_d}</span>, G_loss=<span class="hljs-subst">{loss_g}</span>"</span>)
-
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-comment"># 7. Generate New Images (After Training)</span>
-<span class="hljs-comment"># ============================================</span>
-<span class="hljs-comment"># noise = random_normal(size=latent_dim)</span>
-<span class="hljs-comment"># new_image = generator(noise)</span>
-<span class="hljs-comment"># The generated image should look like a handwritten digit!</span>
-</code></pre>
 <p><strong>Key points:</strong></p>
 <ul>
 <li><strong>Generator</strong>: Transforms random noise into fake images</li>
@@ -752,7 +568,6 @@ discriminator = Discriminator()
 </ul>
 <h2 id="running-the-script">Running the script</h2>
 <ul>
-<li>The actual script of the above pseudo-code is <a href="https://github.com/ishikawa-group/python-basic-tutorial/blob/main/gan/mnist_gan.py" target="_blank">gan/mnist_gan.py</a> in the repository of this tutorial.</li>
 <li>To run it in Google Colab, download the repository and execute the script in the <code>gan</code> directory. Do the following in a code cell.<pre><code>!git clone https://github.com/ishikawa-group/python-basic-tutorial.git
 %cd python-basic-tutorial/gan
 %run mnist_gan.py
@@ -811,7 +626,7 @@ python mnist_gan.py
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network","level":"1.4.2","depth":2,"next":{"title":"Plot","level":"1.4.3","depth":2,"path":"markdown/plot.md","ref":"./markdown/plot.md","articles":[]},"previous":{"title":"Neural network","level":"1.4.1","depth":2,"path":"markdown/neural_network.md","ref":"./markdown/neural_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_basic.md","mtime":"2026-12-08T13:11:51.531Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T13:32:20.046Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"Generative adversarial network","level":"1.4.2","depth":2,"next":{"title":"Plot","level":"1.4.3","depth":2,"path":"markdown/plot.md","ref":"./markdown/plot.md","articles":[]},"previous":{"title":"Neural network","level":"1.4.1","depth":2,"path":"markdown/neural_network.md","ref":"./markdown/neural_network.md","articles":[]},"dir":"ltr"},"config":{"plugins":["katex","back-to-top-button","hide-published-with"],"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"katex":{},"back-to-top-button":{},"hide-published-with":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"fontsettings":{"theme":"white","family":"sans","size":2},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"Python Introduction","gitbook":"*","description":"Description"},"file":{"path":"markdown/gan_basic.md","mtime":"2026-12-08T20:35:52.902Z","type":"markdown"},"gitbook":{"version":"6.0.2","time":"2026-12-08T20:36:52.183Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
