@@ -8,3 +8,23 @@ article img.align-center { margin-top: 1em; margin-bottom: 1em; }
     outline: 2px solid var(--color-brand-content);
     outline-offset: 2px;
 }
+
+/* Slightly larger text in the pages (the default of the theme is 16px) */
+article {
+    font-size: 1.0625rem;  /* 17px */
+}
+
+/* Slightly wider line spacing of the text (the default of the theme is 1.5).
+   The code blocks keep the default, so that the diagrams drawn with characters are not broken */
+article {
+    line-height: 1.65;
+}
+article pre {
+    line-height: 1.5;
+}
+
+/* Slightly smaller headings (the defaults of the theme are 2.5em, 2em, 1.5em, and 1.25em) */
+article h1 { font-size: 2.15em; }
+article h2 { font-size: 1.7em; }
+article h3 { font-size: 1.35em; }
+article h4 { font-size: 1.15em; }
