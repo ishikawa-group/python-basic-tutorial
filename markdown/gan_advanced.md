@@ -2,7 +2,7 @@
 * Here some advanced topics about the GAN are explained
 * As an example, we use the GAN that colorizes grayscale images of anime faces.
 
-# Example scripts
+## Example scripts
 * The scripts are in the [gan](https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan) directory of the repository of this tutorial.
 * They become more advanced step by step:
 
@@ -25,7 +25,7 @@
 * The images in `gan/data/HFAF-small` are used. This is a subset of the [HFAF dataset](https://github.com/VickkiMars/HFAF-dataset), made with `data/download_hfaf.py` and `data/hfaf_subset.py`.
 * After the training, the grayscale inputs (top), colorized images (middle), and original images (bottom) are displayed.
 
-# Train-Test Split
+## Train-Test Split
 * In the scripts, the images are split into two parts with `random_split` of PyTorch:
 
 | Dataset | Purpose | Ratio |
@@ -38,7 +38,7 @@
 * The colorized images displayed after the training are those of the test set.
 
 
-# Conv2d in PyTorch
+## Conv2d in PyTorch
 * The convolution is explained in [Neural network](./neural_network.md). In PyTorch, `nn.Conv2d` applies 2D convolution to images:
 
 ```python
@@ -74,7 +74,7 @@ nn.Conv2d(16, 32, kernel_size=4, stride=2, padding=1)  # 64x64 → 32x32
 ```
 
 
-# Transposed Convolution (Deconvolution)
+## Transposed Convolution (Deconvolution)
 * Standard convolution often reduces spatial dimensions.
 * *Transposed convolution* increases spatial dimensions.
 * This is essential for image generation, where we upsample from a small feature map to a full-size image.
@@ -113,7 +113,7 @@ print("output:", y.shape)  # torch.Size([1, 8, 16, 16])
 ```
 
 
-# U-Net Architecture
+## U-Net Architecture
 * U-Net is a popular neural network architecture for image-to-image tasks
 
 ### Encoder-Decoder Structure
@@ -174,7 +174,7 @@ Input (64x64)                                  Output (64x64)
 3. **Sharp Output**: Fine details from encoder help decoder create crisp results
 
 
-# PatchGAN Discriminator
+## PatchGAN Discriminator
 * PatchGAN is a discriminator architecture commonly used in image-to-image GANs like pix2pix.
 * Instead of outputting a single "real/fake" score, it outputs a grid of scores.
 
@@ -253,7 +253,7 @@ loss_fake = bce_loss(pred_fake, torch.zeros_like(pred_fake))
 ```
 
 
-# Loss Functions: L1 Loss vs BCE Loss
+## Loss Functions: L1 Loss vs BCE Loss
 
 * GANs use different loss functions for different purposes
 * Understanding when to use each is key to training GANs effectively

@@ -80,7 +80,7 @@ model = nn.Sequential(
 )
 ```
 
-# Common Layers
+## Common Layers
 
 | Layer | Example | Role |
 |-------|---------|------|
@@ -91,7 +91,7 @@ model = nn.Sequential(
 | `nn.BatchNorm2d` | `nn.BatchNorm2d(64)` | Normalize feature maps (stabilize training) |
 
 
-# Activation Functions
+## Activation Functions
 
 | Function | Example | Output Range | Use Case |
 |----------|---------|--------------|----------|
@@ -101,7 +101,7 @@ model = nn.Sequential(
 | `nn.Sigmoid` | `nn.Sigmoid()` | [0, 1] | Binary classification |
 
 
-# Loss Functions
+## Loss Functions
 
 ```python
 # For binary classification (real/fake)
@@ -120,7 +120,7 @@ loss = criterion(prediction, target)
 ```
 
 
-# Optimizer
+## Optimizer
 * An optimizer updates weights to reduce the loss.
 * Typical steps:
     1. `zero_grad()`: clear old gradients from the previous step
@@ -151,7 +151,7 @@ optimizer.step()
 print(float(loss))
 ```
 
-# DataLoader
+## DataLoader
 * `DataLoader` turns a `Dataset` into an iterator of **mini-batches**.
 * Use `batch_size` to control batch size and `shuffle=True` for training.
 
@@ -174,7 +174,7 @@ for batch_x, batch_y in loader:
 * Common options: `batch_size`, `shuffle`, `num_workers`, `drop_last`.
 
 
-# torch.no_grad()
+## torch.no_grad()
 * Disable gradient computation during inference (saves memory).
 
 ```python
@@ -184,7 +184,7 @@ with torch.no_grad():
     output = model(input)
 ```
 
-# torchvision.transforms
+## torchvision.transforms
 * `torchvision.transforms` helps you preprocess images before feeding them to a model.
 * `Compose([...])` applies transforms in order.
 
@@ -215,7 +215,7 @@ print(tensor.shape, float(tensor.min()), float(tensor.max()))
 | `Compose` | `transforms.Compose([...])` | Chain multiple transforms |
 
 
-# Custom Dataset
+## Custom Dataset
 
 * Create a custom `Dataset` when your data is not already in a built-in dataset class.
 * You must implement `__len__()` and `__getitem__()`.

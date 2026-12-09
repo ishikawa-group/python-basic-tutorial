@@ -1,9 +1,0 @@
-{
-  "title":"Python Introduction",
-  "description":"Description",
-  "plugins": [
-    "katex",
-    "back-to-top-button",
-    "hide-published-with"
-  ]
-}
