@@ -1,19 +1,19 @@
-"""Step 1: prepare the text data (no training).
-
-Run this to understand what a character-level language model learns:
-1. load_text() - Read the text file
-2. Tokenizer   - Convert characters <-> integers (IDs)
-3. get_batch() - Make (input, target) pairs: the target is the next character
-"""
-
+# Text generation, step 1: data (text -> integers -> batches)
 import torch
 
+torch.manual_seed(0)
 
-def load_text(path):
-    """Read the whole text file as one string."""
-    with open(path, "r", encoding="utf-8") as f:
-        text = f.read()
-    return text
+# ----- 1. Hyperparameters -----
+batch_size = 64        # Number of texts in one batch
+block_size = 64        # Length of each text (number of characters)
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print(f"Using device: {device}")
+
+# ----- 2. Data -----
+# Plays of Shakespeare (about 1.1 million characters)
+with open("data/shakespeare.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
+    text = f.read()
 
 
 class Tokenizer:
@@ -33,7 +33,16 @@ class Tokenizer:
         return "".join([self.chars[i] for i in ids])
 
 
-def get_batch(data, batch_size, block_size):
+tokenizer = Tokenizer(text)
+vocab_size = tokenizer.vocab_size  # Number of kinds of the characters
+
+# The whole text as integers: the first 90% is for the training, the last 10% is for the test
+data = torch.tensor(tokenizer.encode(text))
+n = int(0.9 * len(data))
+train_data, test_data = data[:n], data[n:]
+
+
+def get_batch(data):
     """Pick up random parts of the text.
 
     x: block_size characters
@@ -42,40 +51,31 @@ def get_batch(data, batch_size, block_size):
     starts = torch.randint(len(data) - block_size, (batch_size,))
     x = torch.stack([data[i:i + block_size] for i in starts])
     y = torch.stack([data[i + 1:i + block_size + 1] for i in starts])
-    return x, y
+    return x.to(device), y.to(device)
 
 
-if __name__ == "__main__":
-    torch.manual_seed(0)
+# ----- Check: look at the data -----
+print(f"Number of characters: {len(text)}")
+print("First 100 characters:")
+print(text[:100])
+print("-" * 50)
 
-    # Step 1: load the text
-    text = load_text("data/shakespeare.txt")  # path from the "transformer" directory
-    print(f"Number of characters: {len(text)}")
-    print("First 100 characters:")
-    print(text[:100])
-    print("-" * 50)
+# Characters <-> integers
+print(f"Number of kinds of the characters (vocab_size): {vocab_size}")
+print(f"Characters: {tokenizer.chars}")
+ids = tokenizer.encode("Hello")
+print(f"encode('Hello') -> {ids}")
+print(f"decode({ids}) -> {tokenizer.decode(ids)}")
+print("-" * 50)
 
-    # Step 2: characters <-> integers
-    tokenizer = Tokenizer(text)
-    print(f"Vocabulary size: {tokenizer.vocab_size}")
-    print(f"Characters: {tokenizer.chars}")
+# One batch: pairs of the input and the target
+x, y = get_batch(train_data)
+print(f"Shape of x: {x.shape}, shape of y: {y.shape}")
+print(f"x[0] (first 8): {x[0, :8].tolist()} = {repr(tokenizer.decode(x[0, :8].tolist()))}")
+print(f"y[0] (first 8): {y[0, :8].tolist()} = {repr(tokenizer.decode(y[0, :8].tolist()))}")
 
-    ids = tokenizer.encode("Hello")
-    print(f"encode('Hello') -> {ids}")
-    print(f"decode({ids}) -> {tokenizer.decode(ids)}")
-    print("-" * 50)
-
-    # Step 3: make the pairs of input and target
-    data = torch.tensor(tokenizer.encode(text))
-    x, y = get_batch(data, batch_size=2, block_size=8)
-    print(f"x shape: {tuple(x.shape)}, y shape: {tuple(y.shape)}")
-    for i in range(2):
-        print(f"input : {repr(tokenizer.decode(x[i].tolist()))}")
-        print(f"target: {repr(tokenizer.decode(y[i].tolist()))}")
-
-    # The model learns to predict the next character at every position
-    print("-" * 50)
-    for t in range(8):
-        context = tokenizer.decode(x[0, :t + 1].tolist())
-        target = tokenizer.decode([y[0, t].item()])
-        print(f"when the input is {repr(context)}, the next character is {repr(target)}")
+# The model learns to predict the next character at every position
+for t in range(8):
+    context = tokenizer.decode(x[0, :t + 1].tolist())
+    target = tokenizer.decode([y[0, t].item()])
+    print(f"when the input is {repr(context)}, the next character is {repr(target)}")

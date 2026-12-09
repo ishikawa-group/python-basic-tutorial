@@ -1,28 +1,20 @@
-"""Step 2: text generation with the simplest model (bigram model).
-
-The model predicts the next character from the current character only.
-It does not look at the earlier characters, so the generated text is poor.
-Compare the result with the Transformer in textgen03.py.
-Works in Google Colab.
-"""
-
+# Text generation, step 2: step 1 + minimal model and generation (no training yet)
 import torch
 from torch import nn
-from torch.optim import Adam
 
-# Device configuration (works in both local and Colab)
+torch.manual_seed(0)
+
+# ----- 1. Hyperparameters -----
+batch_size = 64        # Number of texts in one batch
+block_size = 64        # Length of each text (number of characters)
+
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print(f"Using device: {device}")
 
-
-# =============================================================================
-# Data
-# =============================================================================
-
-def load_text(path):
-    """Read the whole text file as one string."""
-    with open(path, "r", encoding="utf-8") as f:
-        text = f.read()
-    return text
+# ----- 2. Data -----
+# Plays of Shakespeare (about 1.1 million characters)
+with open("data/shakespeare.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
+    text = f.read()
 
 
 class Tokenizer:
@@ -42,18 +34,28 @@ class Tokenizer:
         return "".join([self.chars[i] for i in ids])
 
 
-def get_batch(data, batch_size, block_size):
-    """Pick up random parts of the text: x is the input, y is the next characters."""
+tokenizer = Tokenizer(text)
+vocab_size = tokenizer.vocab_size  # Number of kinds of the characters
+
+# The whole text as integers: the first 90% is for the training, the last 10% is for the test
+data = torch.tensor(tokenizer.encode(text))
+n = int(0.9 * len(data))
+train_data, test_data = data[:n], data[n:]
+
+
+def get_batch(data):
+    """Pick up random parts of the text.
+
+    x: block_size characters
+    y: the same part shifted by one character (= the next characters)
+    """
     starts = torch.randint(len(data) - block_size, (batch_size,))
     x = torch.stack([data[i:i + block_size] for i in starts])
     y = torch.stack([data[i + 1:i + block_size + 1] for i in starts])
     return x.to(device), y.to(device)
 
 
-# =============================================================================
-# Model
-# =============================================================================
-
+# ----- 3. Model -----
 class BigramModel(nn.Module):
     """Predict the next character from the current character only.
 
@@ -61,7 +63,7 @@ class BigramModel(nn.Module):
     the row of the current character gives the scores (logits) of the next character.
     """
 
-    def __init__(self, vocab_size):
+    def __init__(self):
         super().__init__()
         self.table = nn.Embedding(vocab_size, vocab_size)
 
@@ -70,54 +72,10 @@ class BigramModel(nn.Module):
         return self.table(idx)
 
 
-# =============================================================================
-# Training
-# =============================================================================
+model = BigramModel().to(device)
 
-def evaluate(model, data, batch_size, block_size, num_batches=20):
-    """Average loss over several random batches."""
-    criterion = nn.CrossEntropyLoss()
-    model.eval()
-    total = 0.0
-    with torch.no_grad():
-        for _ in range(num_batches):
-            x, y = get_batch(data, batch_size, block_size)
-            logits = model(x)
-            loss = criterion(logits.view(-1, logits.size(-1)), y.view(-1))
-            total += loss.item()
-    return total / num_batches
-
-
-def train(model, train_data, test_data, steps, batch_size, block_size, learning_rate):
-    """Train the model to predict the next character."""
-    optimizer = Adam(model.parameters(), lr=learning_rate)
-    criterion = nn.CrossEntropyLoss()
-
-    for step in range(1, steps + 1):
-        model.train()
-        x, y = get_batch(train_data, batch_size, block_size)
-
-        # logits: [B, T, vocab_size] -> [B*T, vocab_size], y: [B, T] -> [B*T]
-        logits = model(x)
-        loss = criterion(logits.view(-1, logits.size(-1)), y.view(-1))
-
-        optimizer.zero_grad()
-        loss.backward()
-        optimizer.step()
-
-        if step == 1 or step % 500 == 0:
-            train_loss = evaluate(model, train_data, batch_size, block_size)
-            test_loss = evaluate(model, test_data, batch_size, block_size)
-            print(f"Step {step}/{steps}: train loss = {train_loss:.3f}, test loss = {test_loss:.3f}")
-
-    return model
-
-
-# =============================================================================
-# Generation
-# =============================================================================
-
-def generate(model, tokenizer, prompt, length, block_size):
+# ----- 5. Generation -----
+def generate(prompt, length):
     """Generate text by predicting the next character again and again."""
     model.eval()
     idx = torch.tensor([tokenizer.encode(prompt)], device=device)  # [1, T]
@@ -133,30 +91,10 @@ def generate(model, tokenizer, prompt, length, block_size):
     return tokenizer.decode(idx[0].tolist())
 
 
-# =============================================================================
-# Main
-# =============================================================================
-
-if __name__ == "__main__":
-    torch.manual_seed(0)
-    print(f"Device: {device}")
-
-    data_path = "data/shakespeare.txt"  # path from the "transformer" directory
-    steps = 3000
-    batch_size = 64
-    block_size = 64       # length of the text given to the model
-    learning_rate = 1e-2
-
-    # Data: the first 90% for training, the last 10% for test
-    text = load_text(data_path)
-    tokenizer = Tokenizer(text)
-    data = torch.tensor(tokenizer.encode(text))
-    n = int(0.9 * len(data))
-    train_data, test_data = data[:n], data[n:]
-
-    # Run
-    model = BigramModel(tokenizer.vocab_size).to(device)
-    model = train(model, train_data, test_data, steps, batch_size, block_size, learning_rate)
-
-    print("-" * 50)
-    print(generate(model, tokenizer, prompt="\n", length=300, block_size=block_size))
+# ----- Check: output of the model, and text generated before the training -----
+x, y = get_batch(train_data)
+logits = model(x)
+print(f"Shape of the input: {x.shape}")
+print(f"Shape of the output: {logits.shape}")
+print("-" * 50)
+print(generate(prompt="\n", length=300))

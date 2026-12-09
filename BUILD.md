@@ -20,3 +20,11 @@
   ````
 * Equations with `\begin{align*}` or `\begin{gather*}` are written without `$$`, with blank lines before and after.
 * Links to the answers are Markdown links to the headings of `answer.md`, like `[answer](./answer.md#function-1)`.
+* Code of the example scripts is shown with the `literalinclude` directive, which reads a part of the script (so the page always shows the same code as the script). The part is chosen by the name of a function or class (`:pyobject:`), or by the first and last lines (`:start-at:`, `:end-before:`).
+  ````
+  ```{literalinclude} ../gan/mnist_gan02.py
+  :language: python
+  :start-at: "# ----- 3. Generator -----"
+  :end-before: "# ----- Check"
+  ```
+  ````
