@@ -65,7 +65,7 @@
 * Plot these two data in one figure for $-2\pi \le x \le 2\pi$.
 1. $y = \cos(x)$
 2. $y = \cos(x) + 0.5(r - 0.5)$ where $r$ is the random number of $r \in [0, 1]$.
-<a href="./answer.md#plot">answer</a>
+[answer](./answer.md#plot)
 
 ---
 

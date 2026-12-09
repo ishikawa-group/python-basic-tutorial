@@ -1,6 +1,6 @@
-## variable
-<p id="variable"></p>
+# Answers
 
+## variable
 ```python
 x = 4
 y = 7
@@ -17,8 +17,6 @@ print(division)
 ```
 
 ## control
-<p id="control"></p>
-
 1.
 ```python
 x = 2
@@ -39,8 +37,6 @@ for i in b:
 ```
 
 ## dict
-<p id="dict"></p>
-
 ```python
 # Create a dictionary representing a person
 person = {
@@ -56,8 +52,6 @@ print("City:", person["city"])
 ```
 
 ## print
-<p id="print"></p>
-
 1.
 ```python
 name = "John"
@@ -72,8 +66,6 @@ print(f"pi = {pi:.3e}")  # => pi = 3.142e+00
 ```
 
 ## file
-<p id="file"></p>
-
 1.
 ```python
 # Open a file in write mode ("w")
@@ -91,8 +83,6 @@ with open("example.txt", "r") as file:
 ```
 
 ## function 1
-<p id="function1"></p>
-
 ```python
 def say_twice(string):
     return string + string
@@ -102,8 +92,6 @@ print(s)
 ```
 
 ## function 2
-<p id="function2"></p>
-
 1.
 ```python
 # define a function
@@ -129,8 +117,6 @@ print(new_list)
 ```
 
 ## class
-<p id="class"></p>
-
 ```python
 class Car:
     def __init__(self, maker, model, year):
@@ -149,8 +135,6 @@ my_car.display_info()
 ```
 
 ## numpy
-<p id="numpy"></p>
-
 ```python
 import numpy as np
 
@@ -164,8 +148,6 @@ print("Total sales for the week: ", total_sales)
 ```
 
 ## Plot
-
-<p id="plot"></p>
 
 ```python
 import matplotlib.pyplot as plt

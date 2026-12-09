@@ -1,7 +1,7 @@
 # If, for, and while
 * There are some control statements in Python.
 
-### if statement
+## if statement
 * `if` statement can be written as follows
   ```python
   if a > 0:
@@ -19,7 +19,7 @@
       print("a is negative")
   ```
 
-### for statement
+## for statement
 * In Python, the code block is expressed by *indent*.
 * Either `tab` or `spaces` are OK for indent but **do not mix them**.
 * `for` statement can be written as follows:
@@ -39,7 +39,7 @@
       print(i, val)
   ```
 
-### continue, break; the loop control
+## continue, break; the loop control
 * If you want to skip the loop at some condition, you can use `continue` statement.
   ```python
   for i in range(10):
@@ -64,4 +64,4 @@
 If x is greater, print "x is greater than y"; otherwise, print "y is greater than or equal to x".
 2. Create a list containing at least five elements (numbers or strings). Use a for loop to iterate through the list and print each element.
 
-<a href="./answer.md#control">answer</a>
+[answer](./answer.md#control)
