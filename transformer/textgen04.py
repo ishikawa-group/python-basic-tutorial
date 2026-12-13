@@ -17,8 +17,8 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 # ----- 2. Data -----
-# Plays of Shakespeare (about 1.1 million characters)
-with open("data/shakespeare.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
+# Short stories for small children, from TinyStories (about 1.1 million characters)
+with open("data/stories.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
     text = f.read()
 
 

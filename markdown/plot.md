@@ -129,6 +129,8 @@ plt.show()
 ```
 
 ### Displaying image
+* Put an image file named `image.jpg` in the current directory first. In Google Colab, upload it by drag and drop to the file panel (see [Environment setup](./setup.md)).
+
 ```python
 import matplotlib.pyplot as plt
 

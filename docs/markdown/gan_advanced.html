@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="search" title="Search" href="../search.html"><link rel="next" title="Transformer" href="transformer.html"><link rel="prev" title="PyTorch Basics" href="pytorch.html">
+<link rel="search" title="Search" href="../search.html"><link rel="next" title="Transformer" href="transformer.html"><link rel="prev" title="Generative Adversarial Networks (GAN) - Basics" href="gan_basic.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>GAN advanced topics - Python Introduction</title>
@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9c0bdbca" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=92b02464" />
     
     
 
@@ -210,10 +210,10 @@
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Generative adversarial network (advanced)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Transformer</span></p>
@@ -260,68 +260,172 @@
           <section class="tex2jax_ignore mathjax_ignore" id="gan-advanced-topics">
 <h1>GAN advanced topics<a class="headerlink" href="#gan-advanced-topics" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>Here some advanced topics about the GAN are explained</p></li>
+<li><p>Here some advanced topics about the GAN are explained. Read <a class="reference internal" href="gan_basic.html"><span class="std std-doc">the GAN basics page</span></a> first.</p></li>
 <li><p>As an example, we use the GAN that colorizes grayscale images of anime faces.</p></li>
+<li><p>Compared with the GAN in <a class="reference internal" href="gan_basic.html"><span class="std std-doc">the GAN basics page</span></a>, the input and the output are different:</p>
+<ul>
+<li><p>The Generator makes a color image <strong>from a grayscale image</strong>, not from random noise. This kind of task is called the <em>image-to-image</em> task.</p></li>
+<li><p>The Discriminator looks at <strong>the pair</strong> of a grayscale image and a color image, and judges if the color image is real or made by the Generator.</p></li>
 </ul>
-<section id="example-scripts">
-<h2>Example scripts<a class="headerlink" href="#example-scripts" title="Link to this heading">¶</a></h2>
+</li>
+</ul>
+<section id="building-the-program-step-by-step">
+<h2>Building the program step by step<a class="headerlink" href="#building-the-program-step-by-step" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>The scripts are in the <a class="reference external" href="https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan">gan</a> directory of the repository of this tutorial.</p></li>
-<li><p>They become more advanced step by step:</p></li>
+<li><p>As in the GAN basics page, we make the program <strong>little by little</strong>, in seven steps.</p></li>
+<li><p>The script of each step can be executed by itself, so you can see what each part does before going to the next step.</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Script</p></th>
-<th class="head"><p>Generator</p></th>
-<th class="head"><p>Discriminator</p></th>
-<th class="head"><p>Generator loss</p></th>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Script</p></th>
+<th class="head"><p>What is added or changed</p></th>
+<th class="head"><p>What you see</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coloring01.py</span></code></p></td>
-<td><p>-</p></td>
-<td><p>-</p></td>
-<td><p>- (dummy script that only prints the flow)</p></td>
+<tr class="row-even"><td><p>1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring01.py</span></code></p></td>
+<td><p>Dataset</p></td>
+<td><p>Pairs of grayscale and color images</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coloring02.py</span></code></p></td>
-<td><p>Simple encoder-decoder</p></td>
-<td><p>Fully connected</p></td>
-<td><p>BCE</p></td>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring02.py</span></code></p></td>
+<td><p>Generator (simple)</p></td>
+<td><p>Images colorized before training</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coloring03.py</span></code></p></td>
-<td><p>U-Net</p></td>
-<td><p>Fully connected</p></td>
-<td><p>BCE + L1</p></td>
+<tr class="row-even"><td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring03.py</span></code></p></td>
+<td><p>Discriminator (simple)</p></td>
+<td><p>Real/fake judgement (before training)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coloring04.py</span></code></p></td>
-<td><p>U-Net</p></td>
-<td><p>PatchGAN</p></td>
-<td><p>BCE + L1</p></td>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring04.py</span></code></p></td>
+<td><p>Training</p></td>
+<td><p>Images colorized after the training</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring05.py</span></code></p></td>
+<td><p>L1 loss (in the loss)</p></td>
+<td><p>More natural colors</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring06.py</span></code></p></td>
+<td><p>U-Net (in the Generator)</p></td>
+<td><p>Sharper images, different colors for each image</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring07.py</span></code></p></td>
+<td><p>PatchGAN (in the Discriminator)</p></td>
+<td><p>More vivid colors</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<ul class="simple">
+<li><p>The program has the following seven parts, the same as in the GAN basics page.</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1. Hyperparameters                  &lt;- each step adds what it needs
+2. Dataset                          &lt;- Step 1
+3. Generator                        &lt;- Step 2 (simple), replaced in Step 6 (U-Net)
+4. Discriminator                    &lt;- Step 3 (simple), replaced in Step 7 (PatchGAN)
+5. Loss functions and optimizers    &lt;- Step 4, L1 loss is added in Step 5
+6. Training loop                    &lt;- Step 4, L1 loss is added in Step 5
+7. Colorize the test images         &lt;- Step 4
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>In steps 1-4, we make a complete program with simple networks. It already colorizes images, but not well.</p></li>
+<li><p>In steps 5-7, <strong>one part is improved in each step</strong>, so you can see the effect of each technique.</p></li>
+<li><p>The scripts of steps 1-3 end with a short part named <code class="docutils literal notranslate"><span class="pre">Check</span></code>, which shows the result of that step. It is replaced in the next step.</p></li>
+<li><p>Only the new part of each script is shown in this page. The whole scripts are in the <a class="reference external" href="https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan">gan</a> directory of the repository.</p></li>
+<li><p>The code from the scripts does not work when only it is pasted into a code cell. Execute the whole script with <code class="docutils literal notranslate"><span class="pre">%run</span></code> as shown below. (The small examples, such as that of <code class="docutils literal notranslate"><span class="pre">Conv2d</span></code>, can be executed by themselves.)</p></li>
+</ul>
+<section id="preparation">
+<h3>Preparation<a class="headerlink" href="#preparation" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>To run them in Google Colab, execute the script in the <code class="docutils literal notranslate"><span class="pre">gan</span></code> directory (see <a class="reference internal" href="gan_basic.html"><span class="std std-doc">the GAN basics page</span></a> for downloading the repository and moving to the <code class="docutils literal notranslate"><span class="pre">gan</span></code> directory).</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run coloring04.py
-</pre></div>
-</div>
-</li>
-<li><p>On your own computer, do the following in the terminal.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>python-basic-tutorial/gan
-python<span class="w"> </span>coloring04.py
-</pre></div>
-</div>
-</li>
 <li><p>The images in <code class="docutils literal notranslate"><span class="pre">gan/data/HFAF-small</span></code> are used. This is a subset of the <a class="reference external" href="https://github.com/VickkiMars/HFAF-dataset">HFAF dataset</a>, made with <code class="docutils literal notranslate"><span class="pre">data/download_hfaf.py</span></code> and <code class="docutils literal notranslate"><span class="pre">data/hfaf_subset.py</span></code>.</p></li>
-<li><p>After the training, the grayscale inputs (top), colorized images (middle), and original images (bottom) are displayed.</p></li>
+<li><p>To run the scripts in Google Colab, execute them in the <code class="docutils literal notranslate"><span class="pre">gan</span></code> directory (see <a class="reference internal" href="gan_basic.html"><span class="std std-doc">the GAN basics page</span></a> for downloading the repository and moving to the <code class="docutils literal notranslate"><span class="pre">gan</span></code> directory).</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run coloring01.py
+</pre></div>
+</div>
+</li>
+<li><p>The training in steps 4-7 is much faster with GPU, so choose the GPU runtime beforehand (see <a class="reference internal" href="setup.html"><span class="std std-doc">Environment setup</span></a>).</p></li>
+<li><p>The times written in this page were measured with a CPU of 4 cores. The CPU of Google Colab may be slower.</p></li>
+<li><p>On your own computer, do the following in the terminal. The images are shown in a window; close the window to continue.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>python-basic-tutorial/gan
+python<span class="w"> </span>coloring01.py
+</pre></div>
+</div>
+</li>
 </ul>
 </section>
-<section id="train-test-split">
-<h2>Train-Test Split<a class="headerlink" href="#train-test-split" title="Link to this heading">¶</a></h2>
+</section>
+<section id="step-1-dataset">
+<h2>Step 1: Dataset<a class="headerlink" href="#step-1-dataset" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>In the scripts, the images are split into two parts with <code class="docutils literal notranslate"><span class="pre">random_split</span></code> of PyTorch:</p></li>
+<li><p>First, we only prepare the dataset: pairs of a grayscale image (input of the Generator) and a color image (the answer).</p></li>
+<li><p>Both are made from the same image file. The images are resized to 64x64 pixels, and the pixel values are converted to [-1, 1] as in the GAN basics page.</p></li>
+<li><p>A color image has 3 channels (red, green, blue), and a grayscale image has 1 channel.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span><span class="p">,</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">random_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torchvision</span><span class="w"> </span><span class="kn">import</span> <span class="n">transforms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torchvision.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_grid</span>
+
+<span class="c1"># ----- 1. Hyperparameters -----</span>
+<span class="n">batch_size</span> <span class="o">=</span> <span class="mi">16</span>      <span class="c1"># Number of images in one batch</span>
+<span class="n">image_size</span> <span class="o">=</span> <span class="mi">64</span>      <span class="c1"># The images are resized to image_size x image_size pixels</span>
+
+<span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># ----- 2. Dataset -----</span>
+<span class="c1"># Color image: 3 channels (RGB), pixel values in [-1, 1]</span>
+<span class="n">color_transform</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">Resize</span><span class="p">((</span><span class="n">image_size</span><span class="p">,</span> <span class="n">image_size</span><span class="p">)),</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">Normalize</span><span class="p">((</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)),</span>
+<span class="p">])</span>
+<span class="c1"># Grayscale image: 1 channel, pixel values in [-1, 1]</span>
+<span class="n">gray_transform</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">Resize</span><span class="p">((</span><span class="n">image_size</span><span class="p">,</span> <span class="n">image_size</span><span class="p">)),</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">Grayscale</span><span class="p">(</span><span class="n">num_output_channels</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">Normalize</span><span class="p">((</span><span class="mf">0.5</span><span class="p">,),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,)),</span>
+<span class="p">])</span>
+
+
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>To use our own images, we make a class that inherits <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> of PyTorch. It needs two methods: <code class="docutils literal notranslate"><span class="pre">__len__</span></code> returns the number of data, and <code class="docutils literal notranslate"><span class="pre">__getitem__</span></code> returns the data of the given index.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">ColoringDataset</span><span class="p">(</span><span class="n">Dataset</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Pairs of (grayscale image, color image) made from the images in a directory."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">root</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">paths</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">root</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">".jpg"</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">name</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">paths</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+        <span class="n">image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">paths</span><span class="p">[</span><span class="n">idx</span><span class="p">])</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"RGB"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">gray_transform</span><span class="p">(</span><span class="n">image</span><span class="p">),</span> <span class="n">color_transform</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="train-test-split">
+<h3>Train-Test Split<a class="headerlink" href="#train-test-split" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The images are split into two parts with <code class="docutils literal notranslate"><span class="pre">random_split</span></code> of PyTorch:</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -347,10 +451,102 @@ python<span class="w"> </span>coloring04.py
 <li><p><strong>Prevent overfitting</strong>: If we evaluate on the same data we trained on, the model might just “memorize” the training data instead of learning general patterns.</p></li>
 <li><p><strong>Measure generalization</strong>: The test set simulates real-world usage where the model sees new, unseen data.</p></li>
 <li><p>The colorized images displayed after the training are those of the test set.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">generator=torch.Generator().manual_seed(42)</span></code> fixes the random split, so that it is the same every time. <code class="docutils literal notranslate"><span class="pre">torch.Generator</span></code> here makes random numbers; it is not the Generator of GAN.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="n">ColoringDataset</span><span class="p">(</span><span class="s2">"data/HFAF-small"</span><span class="p">)</span>  <span class="c1"># path from the "gan" directory</span>
+
+<span class="c1"># 80% of the images are used for the training, and 20% for the test.</span>
+<span class="c1"># The seed is fixed, so that the split is the same every time.</span>
+<span class="c1"># (torch.Generator makes random numbers. It is not the Generator of GAN.)</span>
+<span class="n">test_size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">0.2</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="p">))</span>
+<span class="n">train_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span> <span class="o">-</span> <span class="n">test_size</span>
+<span class="n">train_dataset</span><span class="p">,</span> <span class="n">test_dataset</span> <span class="o">=</span> <span class="n">random_split</span><span class="p">(</span>
+    <span class="n">dataset</span><span class="p">,</span> <span class="p">[</span><span class="n">train_size</span><span class="p">,</span> <span class="n">test_size</span><span class="p">],</span> <span class="n">generator</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">train_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">train_dataset</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">test_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">test_dataset</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># The first batch of the test set is used to show the results</span>
+<span class="n">test_gray</span><span class="p">,</span> <span class="n">test_real</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">iter</span><span class="p">(</span><span class="n">test_loader</span><span class="p">))</span>
+<span class="n">test_gray</span><span class="p">,</span> <span class="n">test_real</span> <span class="o">=</span> <span class="n">test_gray</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">),</span> <span class="n">test_real</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+
+</pre></div>
+</div>
+</section>
+<section id="showing-the-images">
+<h3>Showing the images<a class="headerlink" href="#showing-the-images" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>We also make a function to show the images, which is used in all the steps. Each batch of images is shown in one row.</p>
+<ul>
+<li><p>You don’t need to understand the details. It converts the pixel values from [-1, 1] to [0, 1], arranges the images in a grid (<code class="docutils literal notranslate"><span class="pre">make_grid</span></code>), and changes the shape from [Channels, Height, Width] to [Height, Width, Channels] (<code class="docutils literal notranslate"><span class="pre">permute</span></code>), which matplotlib needs.</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_images</span><span class="p">(</span><span class="n">image_rows</span><span class="p">,</span> <span class="n">title</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Show the first 8 images of each batch in image_rows (one batch in one row)."""</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">images</span> <span class="ow">in</span> <span class="n">image_rows</span><span class="p">:</span>
+        <span class="n">images</span> <span class="o">=</span> <span class="n">images</span><span class="p">[:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span> <span class="o">*</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.5</span>  <span class="c1"># [-1, 1] -&gt; [0, 1]</span>
+        <span class="k">if</span> <span class="n">images</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">images</span> <span class="o">=</span> <span class="n">images</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>          <span class="c1"># grayscale -&gt; 3 channels</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">images</span><span class="p">)</span>
+    <span class="n">grid</span> <span class="o">=</span> <span class="n">make_grid</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">(</span><span class="n">rows</span><span class="p">),</span> <span class="n">nrow</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mf">1.6</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)))</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">clamp</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+    <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>To check the dataset, we print the number of images and the shapes of one batch, and show the images.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- Check: look at the dataset -----</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of images: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">train_dataset</span><span class="p">)</span><span class="si">}</span><span class="s2"> (training), </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">test_dataset</span><span class="p">)</span><span class="si">}</span><span class="s2"> (test)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of the grayscale images:"</span><span class="p">,</span> <span class="n">test_gray</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of the color images:"</span><span class="p">,</span> <span class="n">test_real</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Range of the pixel values: </span><span class="si">{</span><span class="n">test_real</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">test_real</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">show_images</span><span class="p">([</span><span class="n">test_gray</span><span class="p">,</span> <span class="n">test_real</span><span class="p">],</span> <span class="s2">"Top: grayscale  |  Bottom: color (original)"</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul>
+<li><p>Execute the script.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run coloring01.py
+</pre></div>
+</div>
+</li>
+<li><p>The following is printed (<code class="docutils literal notranslate"><span class="pre">cuda</span></code> is printed instead of <code class="docutils literal notranslate"><span class="pre">cpu</span></code> when GPU is used), and the grayscale images and the color images are shown.</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
+Number of images: 5085 (training), 1271 (test)
+Shape of the grayscale images: torch.Size([16, 1, 64, 64])
+Shape of the color images: torch.Size([16, 3, 64, 64])
+Range of the pixel values: -1.0 to 1.0
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>One batch has 16 images. The shape is [Batch, Channels, Height, Width].</p></li>
 </ul>
 </section>
+</section>
+<section id="step-2-generator">
+<h2>Step 2: Generator<a class="headerlink" href="#step-2-generator" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Next, we add the Generator, which makes a color image (3 channels) from a grayscale image (1 channel).</p></li>
+<li><p>In the GAN basics page, the images were treated as 784 numbers in a row. Here we use the <strong>convolution</strong>, which is suitable for images.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">torch.nn</span> <span class="pre">as</span> <span class="pre">nn</span></code> is added at the top.</p></li>
+<li><p>We start from a very simple Generator with only two layers:</p>
+<ul>
+<li><p><strong>Encoder</strong>: <code class="docutils literal notranslate"><span class="pre">Conv2d</span></code> makes the image smaller (64x64 → 32x32)</p></li>
+<li><p><strong>Decoder</strong>: <code class="docutils literal notranslate"><span class="pre">ConvTranspose2d</span></code> makes it larger again (32x32 → 64x64)</p></li>
+</ul>
+</li>
+</ul>
 <section id="conv2d-in-pytorch">
-<h2>Conv2d in PyTorch<a class="headerlink" href="#conv2d-in-pytorch" title="Link to this heading">¶</a></h2>
+<h3>Conv2d in PyTorch<a class="headerlink" href="#conv2d-in-pytorch" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>The convolution is explained in <a class="reference internal" href="neural_network.html"><span class="std std-doc">Neural network</span></a>. In PyTorch, <code class="docutils literal notranslate"><span class="pre">nn.Conv2d</span></code> applies 2D convolution to images:</p></li>
 </ul>
@@ -374,7 +570,7 @@ python<span class="w"> </span>coloring04.py
 </pre></div>
 </div>
 <section id="common-patterns">
-<h3>Common Patterns<a class="headerlink" href="#common-patterns" title="Link to this heading">¶</a></h3>
+<h4>Common Patterns<a class="headerlink" href="#common-patterns" title="Link to this heading">¶</a></h4>
 <p><strong>Same size</strong> (stride=1, padding matches kernel):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># 64x64 → 64x64</span>
 </pre></div>
@@ -386,30 +582,29 @@ python<span class="w"> </span>coloring04.py
 </section>
 </section>
 <section id="transposed-convolution-deconvolution">
-<h2>Transposed Convolution (Deconvolution)<a class="headerlink" href="#transposed-convolution-deconvolution" title="Link to this heading">¶</a></h2>
+<h3>Transposed Convolution (Deconvolution)<a class="headerlink" href="#transposed-convolution-deconvolution" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Standard convolution often reduces spatial dimensions.</p></li>
 <li><p><em>Transposed convolution</em> increases spatial dimensions.</p></li>
 <li><p>This is essential for image generation, where we upsample from a small feature map to a full-size image.</p></li>
 </ul>
 <section id="what-is-it-in-plain-words">
-<h3>What is it (in plain words)?<a class="headerlink" href="#what-is-it-in-plain-words" title="Link to this heading">¶</a></h3>
+<h4>What is it (in plain words)?<a class="headerlink" href="#what-is-it-in-plain-words" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Conv2d</span></code> takes an image/feature-map and usually makes it <strong>smaller</strong> (downsampling).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ConvTranspose2d</span></code> does the opposite: it makes a feature-map <strong>bigger</strong> (upsampling).</p></li>
 <li><p>It is not a true “inverse” of convolution (so “deconvolution” is a confusing nickname).</p></li>
 </ul>
 </section>
-<section id="why-gan-generators-use-it">
-<h3>Why GAN generators use it<a class="headerlink" href="#why-gan-generators-use-it" title="Link to this heading">¶</a></h3>
+<section id="why-the-generator-uses-it">
+<h4>Why the Generator uses it<a class="headerlink" href="#why-the-generator-uses-it" title="Link to this heading">¶</a></h4>
 <ul class="simple">
-<li><p>A generator often starts from a small tensor (like <code class="docutils literal notranslate"><span class="pre">4x4</span></code> or <code class="docutils literal notranslate"><span class="pre">7x7</span></code>).</p></li>
-<li><p>Then it repeatedly upsamples until it reaches the final image size.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ConvTranspose2d</span></code> learns how to upsample in a trainable way (not just copying pixels).</p></li>
+<li><p>In this page, the Generator first makes the image smaller with <code class="docutils literal notranslate"><span class="pre">Conv2d</span></code>, and then makes it larger again with <code class="docutils literal notranslate"><span class="pre">ConvTranspose2d</span></code> (64x64 → 32x32 → 64x64 in step 2).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ConvTranspose2d</span></code> learns how to make it larger (not just copying pixels).</p></li>
 </ul>
 </section>
 <section id="primitive-example-just-shapes">
-<h3>Primitive example (just shapes)<a class="headerlink" href="#primitive-example-just-shapes" title="Link to this heading">¶</a></h3>
+<h4>Primitive example (just shapes)<a class="headerlink" href="#primitive-example-just-shapes" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p>This example shows a common GAN setting: <code class="docutils literal notranslate"><span class="pre">kernel_size=4,</span> <span class="pre">stride=2,</span> <span class="pre">padding=1</span></code> doubles H and W.</p></li>
 </ul>
@@ -434,10 +629,404 @@ python<span class="w"> </span>coloring04.py
 </div>
 </section>
 </section>
-<section id="u-net-architecture">
-<h2>U-Net Architecture<a class="headerlink" href="#u-net-architecture" title="Link to this heading">¶</a></h2>
+<section id="code">
+<h3>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 3. Generator -----</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Generator</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Grayscale image (1 channel) -&gt; color image (3 channels). Simple encoder-decoder."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="c1"># Encoder: 64x64 -&gt; 32x32</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+
+            <span class="c1"># Decoder: 32x32 -&gt; 64x64</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ConvTranspose2d</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Tanh</span><span class="p">(),</span>  <span class="c1"># Pixel values in [-1, 1]</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gray</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">(</span><span class="n">gray</span><span class="p">)</span>
+
+
+<span class="n">generator</span> <span class="o">=</span> <span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+</pre></div>
+</div>
 <ul class="simple">
-<li><p>U-Net is a popular neural network architecture for image-to-image tasks</p></li>
+<li><p>To check it, we give the grayscale images of the test set to the Generator.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- Check: colorize the test images (before training) -----</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">fake</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">test_gray</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of the input (grayscale):"</span><span class="p">,</span> <span class="n">test_gray</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of the output (colorized):"</span><span class="p">,</span> <span class="n">fake</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="n">show_images</span><span class="p">([</span><span class="n">test_gray</span><span class="p">,</span> <span class="n">fake</span><span class="p">,</span> <span class="n">test_real</span><span class="p">],</span>
+            <span class="s2">"Top: grayscale input  |  Middle: colorized (before training)  |  Bottom: original"</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul>
+<li><p>Execute the script.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run coloring02.py
+</pre></div>
+</div>
+</li>
+<li><p>The following is printed.</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
+Shape of the input (grayscale): torch.Size([16, 1, 64, 64])
+Shape of the output (colorized): torch.Size([16, 3, 64, 64])
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The Generator converts the images of 1 channel to the images of 3 channels of the same size.</p></li>
+<li><p>The Generator is <strong>not trained yet</strong>, so the output images (middle row) have meaningless colors.</p></li>
+</ul>
+</section>
+</section>
+<section id="step-3-discriminator">
+<h2>Step 3: Discriminator<a class="headerlink" href="#step-3-discriminator" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Then we add the Discriminator.</p></li>
+<li><p>It takes <strong>two images</strong>: the grayscale image and the color image. They are put together with <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> to make an image of 4 channels (1 + 3).</p>
+<ul>
+<li><p>By looking at both, the Discriminator can judge if the colors are suitable <em>for that grayscale image</em>. This is called the <em>conditional GAN</em>.</p></li>
+</ul>
+</li>
+<li><p>The rest is the same as the Discriminator in the GAN basics page: the image is flattened to numbers in a row (<code class="docutils literal notranslate"><span class="pre">nn.Flatten</span></code>), and passed to the fully connected layers.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 4. Discriminator -----</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Discriminator</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Pair of (grayscale image, color image) -&gt; probability that the color image is real."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="n">input_dim</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="n">image_size</span> <span class="o">*</span> <span class="n">image_size</span>  <span class="c1"># grayscale (1 channel) + color (3 channels)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Flatten</span><span class="p">(),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">input_dim</span><span class="p">,</span> <span class="mi">256</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">LeakyReLU</span><span class="p">(</span><span class="mf">0.2</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">256</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">LeakyReLU</span><span class="p">(</span><span class="mf">0.2</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">(),</span>  <span class="c1"># Probability in [0, 1]</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gray</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">gray</span><span class="p">,</span> <span class="n">color</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># [B, 4, 64, 64]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                 <span class="c1"># [B, 1]</span>
+
+
+<span class="n">discriminator</span> <span class="o">=</span> <span class="n">Discriminator</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>To check it, we give the pairs with the real color images, and the pairs with the images made by the Generator.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- Check: give real and fake pairs to the Discriminator (before training) -----</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">fake</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">test_gray</span><span class="p">)</span>
+    <span class="n">pred_real</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">test_gray</span><span class="p">,</span> <span class="n">test_real</span><span class="p">)</span>
+    <span class="n">pred_fake</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">test_gray</span><span class="p">,</span> <span class="n">fake</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of the output:"</span><span class="p">,</span> <span class="n">pred_real</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Output for the real images (average): </span><span class="si">{</span><span class="n">pred_real</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Output for the fake images (average): </span><span class="si">{</span><span class="n">pred_fake</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul>
+<li><p>Execute the script.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run coloring03.py
+</pre></div>
+</div>
+</li>
+<li><p>The following is printed (the values change every time).</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
+Shape of the output: torch.Size([16, 1])
+Output for the real images (average): 0.497
+Output for the fake images (average): 0.500
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The Discriminator is <strong>not trained yet</strong>, so the outputs are about 0.5 for both.</p></li>
+</ul>
+</section>
+<section id="step-4-training">
+<h2>Step 4: Training<a class="headerlink" href="#step-4-training" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Now we train the two networks. With this step, the program has all the seven parts.</p></li>
+</ul>
+<section id="bce-loss-adversarial-loss">
+<h3>BCE Loss (Adversarial Loss)<a class="headerlink" href="#bce-loss-adversarial-loss" title="Link to this heading">¶</a></h3>
+<p>BCE (Binary Cross Entropy) loss measures how far the output of the Discriminator (the probability of “real”) is from the label (1: real, 0: fake):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="n">bce_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
+<span class="n">prediction</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])</span>  <span class="c1"># outputs of the Discriminator</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>      <span class="c1"># labels: 1 (real), 0 (fake)</span>
+<span class="c1"># The loss is small when the prediction is close to the label</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bce_loss</span><span class="p">(</span><span class="n">prediction</span><span class="p">,</span> <span class="n">target</span><span class="p">))</span>    <span class="c1"># tensor(0.1643)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Purpose</strong>: Make the output look realistic</p></li>
+<li><p><strong>Used for</strong>: Both Generator and Discriminator</p></li>
+</ul>
+</section>
+<section id="id1">
+<span id="code-1"></span><h3>Code<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">torch.optim</span> <span class="pre">as</span> <span class="pre">optim</span></code> is added at the top.</p></li>
+<li><p>Two hyperparameters for the training are added.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">epochs</span> <span class="o">=</span> <span class="mi">10</span>          <span class="c1"># Number of times the whole training set is used</span>
+<span class="n">learning_rate</span> <span class="o">=</span> <span class="mf">2e-4</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The loss function and the optimizers are the same as in the GAN basics page.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 5. Loss functions and optimizers -----</span>
+<span class="c1"># Binary Cross Entropy (BCE) loss: how far the output of D is from the label (1: real, 0: fake)</span>
+<span class="n">bce_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
+<span class="n">optimizer_g</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">generator</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">))</span>
+<span class="n">optimizer_d</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">discriminator</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">))</span>
+
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The training loop is also similar: for each batch, the Discriminator is trained (Step A), then the Generator is trained (Step B).</p>
+<ul>
+<li><p>The input of the Generator is the grayscale image, not random noise.</p></li>
+<li><p>The Discriminator takes the grayscale image together with the color image.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">torch.ones_like(pred_real)</span></code> makes the labels of 1 with the same shape as the output of the Discriminator.</p></li>
+<li><p>The loss of the Discriminator is the average of the losses for the real and fake images (divided by 2).</p></li>
+<li><p>In Step B, the fake images made in Step A are used again. (In the GAN basics page, new fake images were made. Both ways work.)</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 6. Training loop -----</span>
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">gray</span><span class="p">,</span> <span class="n">real</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
+        <span class="n">gray</span> <span class="o">=</span> <span class="n">gray</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">real</span> <span class="o">=</span> <span class="n">real</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">fake</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">gray</span><span class="p">)</span>
+
+        <span class="c1"># --- Step A: train the Discriminator ---</span>
+        <span class="n">pred_real</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">real</span><span class="p">)</span>
+        <span class="n">pred_fake</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">fake</span><span class="o">.</span><span class="n">detach</span><span class="p">())</span>
+        <span class="n">loss_real</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">pred_real</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">pred_real</span><span class="p">))</span>   <span class="c1"># real -&gt; 1</span>
+        <span class="n">loss_fake</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">))</span>  <span class="c1"># fake -&gt; 0</span>
+        <span class="n">loss_d</span> <span class="o">=</span> <span class="p">(</span><span class="n">loss_real</span> <span class="o">+</span> <span class="n">loss_fake</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+
+        <span class="n">optimizer_d</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+        <span class="n">loss_d</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+        <span class="n">optimizer_d</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+        <span class="c1"># --- Step B: train the Generator ---</span>
+        <span class="n">pred_fake</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">fake</span><span class="p">)</span>
+        <span class="n">loss_gan</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">))</span>    <span class="c1"># want D to say "real"</span>
+        <span class="n">loss_g</span> <span class="o">=</span> <span class="n">loss_gan</span>
+
+        <span class="n">optimizer_g</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+        <span class="n">loss_g</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+        <span class="n">optimizer_g</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Epoch </span><span class="si">{</span><span class="n">epoch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">epochs</span><span class="si">}</span><span class="s2">: loss_d = </span><span class="si">{</span><span class="n">loss_d</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, loss_g = </span><span class="si">{</span><span class="n">loss_g</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>After the training, the grayscale images of the test set are colorized. These images were not used for the training.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">generator.eval()</span></code> switches the Generator to the evaluation mode (see <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>). It matters from step 6, where the Generator has the batch normalization.</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 7. Colorize the test images -----</span>
+<span class="n">generator</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+    <span class="n">fake</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">test_gray</span><span class="p">)</span>
+
+<span class="n">show_images</span><span class="p">([</span><span class="n">test_gray</span><span class="p">,</span> <span class="n">fake</span><span class="p">,</span> <span class="n">test_real</span><span class="p">],</span>
+            <span class="s2">"Top: grayscale input  |  Middle: colorized  |  Bottom: original"</span><span class="p">)</span>
+</pre></div>
+</div>
+<ul>
+<li><p>Execute the script. It takes about 3 minutes with CPU.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run coloring04.py
+</pre></div>
+</div>
+</li>
+<li><p>The losses are printed after each epoch (the values change every time).</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
+Epoch 1/10: loss_d = 0.168, loss_g = 4.632
+Epoch 2/10: loss_d = 0.021, loss_g = 4.822
+Epoch 3/10: loss_d = 0.088, loss_g = 3.633
+Epoch 4/10: loss_d = 0.339, loss_g = 4.308
+Epoch 5/10: loss_d = 0.152, loss_g = 2.743
+Epoch 6/10: loss_d = 0.069, loss_g = 3.756
+Epoch 7/10: loss_d = 0.123, loss_g = 4.739
+Epoch 8/10: loss_d = 0.212, loss_g = 4.692
+Epoch 9/10: loss_d = 0.168, loss_g = 4.195
+Epoch 10/10: loss_d = 0.385, loss_g = 5.391
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>As in the GAN basics page, the losses do not simply decrease, because the two networks compete. Judge the training by the images.</p></li>
+<li><p>After the training, the grayscale inputs (top), colorized images (middle), and original images (bottom) are shown.</p></li>
+</ul>
+<a class="reference internal image-reference" href="../_images/coloring_step4.png"><img alt="../_images/coloring_step4.png" class="align-center" src="../_images/coloring_step4.png" style="width: 100%;" />
+</a>
+<ul class="simple">
+<li><p>The images are colorized, but the colors are wrong: in this run all the images became pink or red, and fine noise-like patterns appear. (The result is different every time.)</p></li>
+<li><p>With the BCE loss only, the Generator is only told to fool the Discriminator. Nothing tells it to make the colors close to those of the original image.</p></li>
+<li><p>Now we have a complete program. In the following steps, we improve it one part at a time.</p></li>
+</ul>
+</section>
+</section>
+<section id="step-5-l1-loss">
+<h2>Step 5: L1 loss<a class="headerlink" href="#step-5-l1-loss" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>In this step, the <strong>L1 loss</strong> is added to the loss of the Generator, to make the colors close to those of the original images.</p></li>
+<li><p>GANs use different loss functions for different purposes</p></li>
+<li><p>Understanding when to use each is key to training GANs effectively</p></li>
+</ul>
+<section id="l1-loss-reconstruction-loss">
+<h3>L1 Loss (Reconstruction Loss)<a class="headerlink" href="#l1-loss-reconstruction-loss" title="Link to this heading">¶</a></h3>
+<p>L1 loss measures pixel-wise difference between generated and target images:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="n">l1_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">L1Loss</span><span class="p">()</span>
+<span class="n">fake</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">])</span>  <span class="c1"># pixel values of the generated image</span>
+<span class="n">real</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">])</span>  <span class="c1"># pixel values of the original image</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">l1_loss</span><span class="p">(</span><span class="n">fake</span><span class="p">,</span> <span class="n">real</span><span class="p">))</span>             <span class="c1"># tensor(0.1000) = (0.1 + 0.2 + 0.0) / 3</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Purpose</strong>: Make the output look like the target</p></li>
+<li><p><strong>Used for</strong>: Generator (reconstruction quality)</p></li>
+</ul>
+</section>
+<section id="comparison">
+<h3>Comparison<a class="headerlink" href="#comparison" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aspect</p></th>
+<th class="head"><p>L1 Loss</p></th>
+<th class="head"><p>BCE Loss</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>What it measures</strong></p></td>
+<td><p>Pixel difference</p></td>
+<td><p>Real vs Fake probability</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Formula</strong></p></td>
+<td><p>mean(|fake - real|)</p></td>
+<td><p>-[y·log(p) + (1-y)·log(1-p)]</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Used by</strong></p></td>
+<td><p>Generator only</p></td>
+<td><p>Generator + Discriminator</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Encourages</strong></p></td>
+<td><p>Similarity to target</p></td>
+<td><p>Fooling the discriminator</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Without it</strong></p></td>
+<td><p>Wrong colors/structure</p></td>
+<td><p>Blurry, unrealistic output</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="why-use-both">
+<h3>Why Use Both?<a class="headerlink" href="#why-use-both" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>BCE alone</strong>: Generator might create realistic but wrong images</p></li>
+<li><p><strong>L1 alone</strong>: Generator creates correct but blurry images</p></li>
+<li><p><strong>Combined</strong>: Correct AND realistic images</p></li>
+</ul>
+</section>
+<section id="id2">
+<span id="code-2"></span><h3>Code<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The weight of the L1 loss is added to the hyperparameters. The L1 loss is multiplied by this value, because it is much smaller than the BCE loss.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lambda_l1</span> <span class="o">=</span> <span class="mi">100</span>      <span class="c1"># Weight of the L1 loss</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The L1 loss is added to the loss functions.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 5. Loss functions and optimizers -----</span>
+<span class="c1"># Binary Cross Entropy (BCE) loss: how far the output of D is from the label (1: real, 0: fake)</span>
+<span class="n">bce_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
+<span class="c1"># L1 loss: average difference between the pixels of two images</span>
+<span class="n">l1_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">L1Loss</span><span class="p">()</span>
+<span class="n">optimizer_g</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">generator</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">))</span>
+<span class="n">optimizer_d</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">discriminator</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">))</span>
+
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>In the training loop, only Step B is changed: the Generator uses both losses. The Discriminator uses only the BCE loss as before.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># --- Step B: train the Generator ---</span>
+<span class="n">pred_fake</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">fake</span><span class="p">)</span>
+<span class="n">loss_gan</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">))</span>    <span class="c1"># want D to say "real"</span>
+<span class="n">loss_l1</span> <span class="o">=</span> <span class="n">l1_loss</span><span class="p">(</span><span class="n">fake</span><span class="p">,</span> <span class="n">real</span><span class="p">)</span>                                 <span class="c1"># want the image close to the original</span>
+<span class="n">loss_g</span> <span class="o">=</span> <span class="n">loss_gan</span> <span class="o">+</span> <span class="n">lambda_l1</span> <span class="o">*</span> <span class="n">loss_l1</span>
+
+<span class="n">optimizer_g</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+<span class="n">loss_g</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+<span class="n">optimizer_g</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul>
+<li><p>The other parts are the same as step 4. Execute the script.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run coloring05.py
+</pre></div>
+</div>
+</li>
+<li><p>The following is printed.</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
+Epoch 1/10: loss_d = 0.068, loss_g = 20.701
+Epoch 2/10: loss_d = 0.049, loss_g = 20.249
+Epoch 3/10: loss_d = 0.066, loss_g = 18.740
+Epoch 4/10: loss_d = 0.122, loss_g = 15.479
+Epoch 5/10: loss_d = 0.152, loss_g = 18.067
+Epoch 6/10: loss_d = 0.091, loss_g = 17.405
+Epoch 7/10: loss_d = 0.042, loss_g = 18.350
+Epoch 8/10: loss_d = 0.075, loss_g = 16.642
+Epoch 9/10: loss_d = 0.285, loss_g = 16.308
+Epoch 10/10: loss_d = 0.138, loss_g = 17.648
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../_images/coloring_step5.png"><img alt="../_images/coloring_step5.png" class="align-center" src="../_images/coloring_step5.png" style="width: 100%;" />
+</a>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">loss_g</span></code> is larger than that of step 4, because the L1 loss multiplied by 100 is added.</p></li>
+<li><p>The colors become natural colors of skin and hair, so the L1 loss works.</p></li>
+<li><p>However, all the images are colorized with similar brownish colors, and the images are a little rough. The Generator has only two layers and each output pixel is made from a small area of the input, so it cannot know which part of the face it is coloring.</p></li>
+</ul>
+</section>
+</section>
+<section id="step-6-u-net">
+<h2>Step 6: U-Net<a class="headerlink" href="#step-6-u-net" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>In this step, the Generator is replaced with the <strong>U-Net</strong>, which is a popular neural network architecture for image-to-image tasks.</p></li>
 </ul>
 <section id="encoder-decoder-structure">
 <h3>Encoder-Decoder Structure<a class="headerlink" href="#encoder-decoder-structure" title="Link to this heading">¶</a></h3>
@@ -508,10 +1097,107 @@ python<span class="w"> </span>coloring04.py
 <li><p><strong>Sharp Output</strong>: Fine details from encoder help decoder create crisp results</p></li>
 </ol>
 </section>
-</section>
-<section id="patchgan-discriminator">
-<h2>PatchGAN Discriminator<a class="headerlink" href="#patchgan-discriminator" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<span id="code-3"></span><h3>Code<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Generator</span></code> part is replaced with the following. The skip connections are made with <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code>, which puts the output of the decoder and the output of the encoder together along the channels.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nn.BatchNorm2d</span></code> is the batch normalization (see <a class="reference internal" href="neural_network.html"><span class="std std-doc">Neural networks</span></a>), which makes the training of the deep network stable.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 3. Generator -----</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Generator</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Grayscale image (1 channel) -&gt; color image (3 channels). U-Net.</span>
+
+<span class="sd">    - Encoder: makes the image smaller step by step</span>
+<span class="sd">    - Decoder: makes it larger again</span>
+<span class="sd">    - Skip connections: the outputs of the encoder are also given to the decoder</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="c1"># Encoder</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">enc1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># 64x64 -&gt; 32x32</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">enc2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># 32x32 -&gt; 16x16</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">128</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">enc3</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>  <span class="c1"># Bottleneck</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># 16x16 -&gt; 8x8</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">256</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+        <span class="p">)</span>
+
+        <span class="c1"># Decoder</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dec3</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ConvTranspose2d</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># 8x8 -&gt; 16x16</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">128</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+        <span class="p">)</span>
+        <span class="c1"># Input: 128 (from dec3) + 128 (skip connection from enc2) = 256 channels</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dec2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ConvTranspose2d</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># 16x16 -&gt; 32x32</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">64</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+        <span class="p">)</span>
+        <span class="c1"># Input: 64 (from dec2) + 64 (skip connection from enc1) = 128 channels</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dec1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">ConvTranspose2d</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># 32x32 -&gt; 64x64</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Tanh</span><span class="p">(),</span>  <span class="c1"># Pixel values in [-1, 1]</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gray</span><span class="p">):</span>
+        <span class="c1"># Encoder</span>
+        <span class="n">e1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">enc1</span><span class="p">(</span><span class="n">gray</span><span class="p">)</span>  <span class="c1"># [B, 64, 32, 32]</span>
+        <span class="n">e2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">enc2</span><span class="p">(</span><span class="n">e1</span><span class="p">)</span>    <span class="c1"># [B, 128, 16, 16]</span>
+        <span class="n">e3</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">enc3</span><span class="p">(</span><span class="n">e2</span><span class="p">)</span>    <span class="c1"># [B, 256, 8, 8]</span>
+
+        <span class="c1"># Decoder with skip connections</span>
+        <span class="n">d3</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dec3</span><span class="p">(</span><span class="n">e3</span><span class="p">)</span>                          <span class="c1"># [B, 128, 16, 16]</span>
+        <span class="n">d2</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dec2</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">d3</span><span class="p">,</span> <span class="n">e2</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># [B, 64, 32, 32]</span>
+        <span class="n">d1</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dec1</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">d2</span><span class="p">,</span> <span class="n">e1</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># [B, 3, 64, 64]</span>
+        <span class="k">return</span> <span class="n">d1</span>
+
+
+<span class="n">generator</span> <span class="o">=</span> <span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+</pre></div>
+</div>
+<ul>
+<li><p>The other parts are the same as step 5. Execute the script. It takes about 10 minutes with CPU.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run coloring06.py
+</pre></div>
+</div>
+</li>
+<li><p>The following is printed.</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
+Epoch 1/10: loss_d = 0.418, loss_g = 13.898
+Epoch 2/10: loss_d = 0.722, loss_g = 11.778
+Epoch 3/10: loss_d = 0.388, loss_g = 13.509
+Epoch 4/10: loss_d = 0.358, loss_g = 13.570
+Epoch 5/10: loss_d = 0.546, loss_g = 13.123
+Epoch 6/10: loss_d = 0.535, loss_g = 13.725
+Epoch 7/10: loss_d = 0.456, loss_g = 12.374
+Epoch 8/10: loss_d = 0.631, loss_g = 11.310
+Epoch 9/10: loss_d = 0.420, loss_g = 10.709
+Epoch 10/10: loss_d = 0.410, loss_g = 12.375
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../_images/coloring_step6.png"><img alt="../_images/coloring_step6.png" class="align-center" src="../_images/coloring_step6.png" style="width: 100%;" />
+</a>
+<ul class="simple">
+<li><p>The images become sharper, and the colors are different for each image and each part: blond, brown, and black hair, and the skin with a natural color.</p></li>
+<li><p>However, the colors are still plain. For example, the eyes are hardly colored, and the red or purple hair of the original images becomes brown. When the answer is not clear from the grayscale image, a “safe” color near the average makes the L1 loss small.</p></li>
+</ul>
+</section>
+</section>
+<section id="step-7-patchgan">
+<h2>Step 7: PatchGAN<a class="headerlink" href="#step-7-patchgan" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>In the last step, the Discriminator is replaced with the <strong>PatchGAN</strong>.</p></li>
 <li><p>PatchGAN is a discriminator architecture commonly used in image-to-image GANs like pix2pix.</p></li>
 <li><p>Instead of outputting a single “real/fake” score, it outputs a grid of scores.</p></li>
 </ul>
@@ -539,7 +1225,7 @@ python<span class="w"> </span>coloring04.py
 │                    │       ├─────┼─────┼─────┼─────┤
 │                    │       │0.83 │0.87 │0.79 │0.90 │
 └────────────────────┘       └─────┴─────┴─────┴─────┘
-                              Each cell judges a 16x16 patch
+                        Each cell judges a part (patch) of the image
 </pre></div>
 </div>
 </section>
@@ -552,127 +1238,143 @@ python<span class="w"> </span>coloring04.py
 <li><p><strong>Better for Style/Texture</strong>: Particularly good at enforcing realistic textures</p></li>
 </ol>
 </section>
-<section id="example-architecture">
-<h3>Example Architecture<a class="headerlink" href="#example-architecture" title="Link to this heading">¶</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Discriminator</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<section id="id4">
+<span id="code-4"></span><h3>Code<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">4.</span> <span class="pre">Discriminator</span></code> part is replaced with the following. It has only the convolutional layers, and the output is a 4x4 grid for each image.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 4. Discriminator -----</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Discriminator</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Pair of (grayscale image, color image) -&gt; grid of probabilities (PatchGAN).</span>
+
+<span class="sd">    Each value of the 4x4 grid is the probability that a part (patch) of the color image is real.</span>
+<span class="sd">    """</span>
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
-            <span class="c1"># Input: 4 channels (1 gray + 3 color for conditional GAN)</span>
-            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>   <span class="c1"># 64-&gt;32</span>
+            <span class="c1"># Input: 4 channels (grayscale 1 + color 3), 64x64 -&gt; 32x32</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
             <span class="n">nn</span><span class="o">.</span><span class="n">LeakyReLU</span><span class="p">(</span><span class="mf">0.2</span><span class="p">),</span>
 
-            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="c1"># 32-&gt;16</span>
+            <span class="c1"># 32x32 -&gt; 16x16</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">128</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
             <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">128</span><span class="p">),</span>
             <span class="n">nn</span><span class="o">.</span><span class="n">LeakyReLU</span><span class="p">(</span><span class="mf">0.2</span><span class="p">),</span>
 
-            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="c1"># 16-&gt;8</span>
+            <span class="c1"># 16x16 -&gt; 8x8</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">256</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
             <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm2d</span><span class="p">(</span><span class="mi">256</span><span class="p">),</span>
             <span class="n">nn</span><span class="o">.</span><span class="n">LeakyReLU</span><span class="p">(</span><span class="mf">0.2</span><span class="p">),</span>
 
-            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># 8-&gt;4</span>
-            <span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">(),</span>
+            <span class="c1"># 8x8 -&gt; 4x4 (grid of patches)</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+            <span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">(),</span>  <span class="c1"># Probability in [0, 1]</span>
         <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gray</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
         <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">gray</span><span class="p">,</span> <span class="n">color</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># [B, 4, 64, 64]</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>  <span class="c1"># [B, 1, 4, 4] patch grid</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                 <span class="c1"># [B, 1, 4, 4]</span>
+
+
+<span class="n">discriminator</span> <span class="o">=</span> <span class="n">Discriminator</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
 </pre></div>
 </div>
-</section>
-<section id="training-with-patchgan">
-<h3>Training with PatchGAN<a class="headerlink" href="#training-with-patchgan" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>The training loop is not changed at all, because the labels are made with <code class="docutils literal notranslate"><span class="pre">torch.ones_like</span></code> and <code class="docutils literal notranslate"><span class="pre">torch.zeros_like</span></code>:</p>
 <ul class="simple">
 <li><p>The loss function (BCELoss) works the same way</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">torch.ones_like(pred_fake)</span></code> creates a grid of 1s (all patches should be “real”)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">torch.zeros_like(pred_fake)</span></code> creates a grid of 0s (all patches should be “fake”)</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Loss is computed over all patches</span>
-<span class="n">pred_fake</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">fake</span><span class="o">.</span><span class="n">detach</span><span class="p">())</span>  <span class="c1"># [B, 1, 4, 4]</span>
-<span class="n">loss_real</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">discriminator</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">real</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">))</span>
-<span class="n">loss_fake</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">))</span>
+</li>
+<li><p>Execute the script. It takes about 10 minutes with CPU.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run coloring07.py
 </pre></div>
 </div>
-</section>
-</section>
-<section id="loss-functions-l1-loss-vs-bce-loss">
-<h2>Loss Functions: L1 Loss vs BCE Loss<a class="headerlink" href="#loss-functions-l1-loss-vs-bce-loss" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>GANs use different loss functions for different purposes</p></li>
-<li><p>Understanding when to use each is key to training GANs effectively</p></li>
+</li>
+<li><p>The following is printed.</p></li>
 </ul>
-<section id="l1-loss-reconstruction-loss">
-<h3>L1 Loss (Reconstruction Loss)<a class="headerlink" href="#l1-loss-reconstruction-loss" title="Link to this heading">¶</a></h3>
-<p>L1 loss measures pixel-wise difference between generated and target images:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">l1_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">L1Loss</span><span class="p">()</span>
-<span class="n">loss</span> <span class="o">=</span> <span class="n">l1_loss</span><span class="p">(</span><span class="n">fake</span><span class="p">,</span> <span class="n">real</span><span class="p">)</span>  <span class="c1"># How different are the pixels?</span>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
+Epoch 1/10: loss_d = 0.271, loss_g = 14.025
+Epoch 2/10: loss_d = 0.492, loss_g = 14.987
+Epoch 3/10: loss_d = 0.156, loss_g = 16.813
+Epoch 4/10: loss_d = 0.529, loss_g = 16.282
+Epoch 5/10: loss_d = 0.074, loss_g = 16.783
+Epoch 6/10: loss_d = 0.454, loss_g = 18.990
+Epoch 7/10: loss_d = 0.060, loss_g = 15.379
+Epoch 8/10: loss_d = 0.044, loss_g = 16.646
+Epoch 9/10: loss_d = 0.209, loss_g = 15.557
+Epoch 10/10: loss_d = 0.019, loss_g = 19.035
 </pre></div>
 </div>
-<p><strong>Purpose</strong>: Make the output look like the target
-<strong>Used for</strong>: Generator (reconstruction quality)</p>
+<a class="reference internal image-reference" href="../_images/coloring_step7.png"><img alt="../_images/coloring_step7.png" class="align-center" src="../_images/coloring_step7.png" style="width: 100%;" />
+</a>
+<ul class="simple">
+<li><p>The colors become more vivid and varied: the eyes are colored, and bright hair colors appear. The PatchGAN judges each part of the image, so the Generator has to make every part look real, which is probably the reason.</p></li>
+<li><p>On the other hand, the colors are not always the same as those of the original images, and some parts have unnatural colors. The hair color cannot be known from a grayscale image, so there are many possible answers.</p></li>
+<li><p>The results in this page were obtained with CPU, with one run of each script. The result is different every time.</p></li>
+</ul>
 </section>
-<section id="bce-loss-adversarial-loss">
-<h3>BCE Loss (Adversarial Loss)<a class="headerlink" href="#bce-loss-adversarial-loss" title="Link to this heading">¶</a></h3>
-<p>BCE (Binary Cross Entropy) loss measures how well the discriminator is fooled:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bce_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
-<span class="n">loss</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">prediction</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>  <span class="c1"># Real (1) or Fake (0)?</span>
-</pre></div>
-</div>
-<p><strong>Purpose</strong>: Make the output look realistic
-<strong>Used for</strong>: Both Generator and Discriminator</p>
 </section>
-<section id="comparison">
-<h3>Comparison<a class="headerlink" href="#comparison" title="Link to this heading">¶</a></h3>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>We made the program in seven steps. The four programs with the training are different in one part each.</p></li>
+</ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Aspect</p></th>
-<th class="head"><p>L1 Loss</p></th>
-<th class="head"><p>BCE Loss</p></th>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>Script</p></th>
+<th class="head"><p>Generator</p></th>
+<th class="head"><p>Discriminator</p></th>
+<th class="head"><p>Generator loss</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><strong>What it measures</strong></p></td>
-<td><p>Pixel difference</p></td>
-<td><p>Real vs Fake probability</p></td>
+<tr class="row-even"><td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring04.py</span></code></p></td>
+<td><p>Simple encoder-decoder</p></td>
+<td><p>Fully connected</p></td>
+<td><p>BCE</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Formula</strong></p></td>
-<td><p>mean(|fake - real|)</p></td>
-<td><p>-[y·log(p) + (1-y)·log(1-p)]</p></td>
+<tr class="row-odd"><td><p>5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring05.py</span></code></p></td>
+<td><p>Simple encoder-decoder</p></td>
+<td><p>Fully connected</p></td>
+<td><p>BCE + L1</p></td>
 </tr>
-<tr class="row-even"><td><p><strong>Used by</strong></p></td>
-<td><p>Generator only</p></td>
-<td><p>Generator + Discriminator</p></td>
+<tr class="row-even"><td><p>6</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring06.py</span></code></p></td>
+<td><p>U-Net</p></td>
+<td><p>Fully connected</p></td>
+<td><p>BCE + L1</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Encourages</strong></p></td>
-<td><p>Similarity to target</p></td>
-<td><p>Fooling the discriminator</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Without it</strong></p></td>
-<td><p>Wrong colors/structure</p></td>
-<td><p>Blurry, unrealistic output</p></td>
+<tr class="row-odd"><td><p>7</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">coloring07.py</span></code></p></td>
+<td><p>U-Net</p></td>
+<td><p>PatchGAN</p></td>
+<td><p>BCE + L1</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-</section>
-<section id="why-use-both">
-<h3>Why Use Both?<a class="headerlink" href="#why-use-both" title="Link to this heading">¶</a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Generator uses BOTH losses</span>
-<span class="n">pred_fake</span> <span class="o">=</span> <span class="n">discriminator</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">fake</span><span class="p">)</span>
-<span class="n">loss_gan</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">))</span>  <span class="c1"># Fool D</span>
-<span class="n">loss_l1</span> <span class="o">=</span> <span class="n">l1_loss</span><span class="p">(</span><span class="n">fake</span><span class="p">,</span> <span class="n">real</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>  <span class="c1"># Match target pixels</span>
-<span class="n">loss_g</span> <span class="o">=</span> <span class="n">loss_gan</span> <span class="o">+</span> <span class="n">loss_l1</span>  <span class="c1"># Combined</span>
-
-<span class="c1"># Discriminator uses only BCE</span>
-<span class="n">loss_real</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">discriminator</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">real</span><span class="p">),</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">))</span>            <span class="c1"># Real→1</span>
-<span class="n">loss_fake</span> <span class="o">=</span> <span class="n">bce_loss</span><span class="p">(</span><span class="n">discriminator</span><span class="p">(</span><span class="n">gray</span><span class="p">,</span> <span class="n">fake</span><span class="o">.</span><span class="n">detach</span><span class="p">()),</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">pred_fake</span><span class="p">))</span>  <span class="c1"># Fake→0</span>
-<span class="n">loss_d</span> <span class="o">=</span> <span class="p">(</span><span class="n">loss_real</span> <span class="o">+</span> <span class="n">loss_fake</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
-</pre></div>
-</div>
-<p><strong>BCE alone</strong>: Generator might create realistic but wrong images
-<strong>L1 alone</strong>: Generator creates correct but blurry images
-<strong>Combined</strong>: Correct AND realistic images</p>
+<p><strong>Key points:</strong></p>
+<ul class="simple">
+<li><p><strong>Image-to-image GAN</strong>: the Generator converts an image to another image, and the Discriminator looks at the pair of the input and the output</p></li>
+<li><p><strong>L1 loss</strong>: makes the output close to the answer; used together with the BCE loss</p></li>
+<li><p><strong>U-Net</strong>: encoder and decoder with skip connections, which keep the details of the input image</p></li>
+<li><p><strong>PatchGAN</strong>: the Discriminator judges each part of the image</p></li>
+</ul>
+<section id="things-to-try">
+<h3>Things to try<a class="headerlink" href="#things-to-try" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">epochs</span></code> in <code class="docutils literal notranslate"><span class="pre">coloring07.py</span></code> (e.g. 1, 10, 30) and compare the colorized images.</p></li>
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">lambda_l1</span></code> (e.g. 1, 10, 100) and see how the images change.</p></li>
+<li><p>Compare the images of steps 5 and 6, and see how the U-Net changes the details of the images.</p></li>
+</ul>
 </section>
 </section>
 </section>
@@ -691,14 +1393,14 @@ python<span class="w"> </span>coloring04.py
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="pytorch.html">
+          <a class="prev-page" href="gan_basic.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">PyTorch Basics</div>
+                <div class="title">Generative Adversarial Networks (GAN) - Basics</div>
                 
               </div>
             </a>
@@ -740,36 +1442,57 @@ python<span class="w"> </span>coloring04.py
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">GAN advanced topics</a><ul>
-<li><a class="reference internal" href="#example-scripts">Example scripts</a></li>
+<li><a class="reference internal" href="#building-the-program-step-by-step">Building the program step by step</a><ul>
+<li><a class="reference internal" href="#preparation">Preparation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#step-1-dataset">Step 1: Dataset</a><ul>
 <li><a class="reference internal" href="#train-test-split">Train-Test Split</a></li>
+<li><a class="reference internal" href="#showing-the-images">Showing the images</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#step-2-generator">Step 2: Generator</a><ul>
 <li><a class="reference internal" href="#conv2d-in-pytorch">Conv2d in PyTorch</a><ul>
 <li><a class="reference internal" href="#common-patterns">Common Patterns</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#transposed-convolution-deconvolution">Transposed Convolution (Deconvolution)</a><ul>
 <li><a class="reference internal" href="#what-is-it-in-plain-words">What is it (in plain words)?</a></li>
-<li><a class="reference internal" href="#why-gan-generators-use-it">Why GAN generators use it</a></li>
+<li><a class="reference internal" href="#why-the-generator-uses-it">Why the Generator uses it</a></li>
 <li><a class="reference internal" href="#primitive-example-just-shapes">Primitive example (just shapes)</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#u-net-architecture">U-Net Architecture</a><ul>
+<li><a class="reference internal" href="#code">Code</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#step-3-discriminator">Step 3: Discriminator</a></li>
+<li><a class="reference internal" href="#step-4-training">Step 4: Training</a><ul>
+<li><a class="reference internal" href="#bce-loss-adversarial-loss">BCE Loss (Adversarial Loss)</a></li>
+<li><a class="reference internal" href="#id1">Code</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#step-5-l1-loss">Step 5: L1 loss</a><ul>
+<li><a class="reference internal" href="#l1-loss-reconstruction-loss">L1 Loss (Reconstruction Loss)</a></li>
+<li><a class="reference internal" href="#comparison">Comparison</a></li>
+<li><a class="reference internal" href="#why-use-both">Why Use Both?</a></li>
+<li><a class="reference internal" href="#id2">Code</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#step-6-u-net">Step 6: U-Net</a><ul>
 <li><a class="reference internal" href="#encoder-decoder-structure">Encoder-Decoder Structure</a></li>
 <li><a class="reference internal" href="#skip-connections">Skip Connections</a></li>
 <li><a class="reference internal" href="#why-u-net-works-well-for-image-to-image-tasks">Why U-Net Works Well for Image-to-Image Tasks</a></li>
+<li><a class="reference internal" href="#id3">Code</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#patchgan-discriminator">PatchGAN Discriminator</a><ul>
+<li><a class="reference internal" href="#step-7-patchgan">Step 7: PatchGAN</a><ul>
 <li><a class="reference internal" href="#standard-discriminator-vs-patchgan">Standard Discriminator vs PatchGAN</a></li>
 <li><a class="reference internal" href="#why-patchgan-works-well">Why PatchGAN Works Well</a></li>
-<li><a class="reference internal" href="#example-architecture">Example Architecture</a></li>
-<li><a class="reference internal" href="#training-with-patchgan">Training with PatchGAN</a></li>
+<li><a class="reference internal" href="#id4">Code</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#loss-functions-l1-loss-vs-bce-loss">Loss Functions: L1 Loss vs BCE Loss</a><ul>
-<li><a class="reference internal" href="#l1-loss-reconstruction-loss">L1 Loss (Reconstruction Loss)</a></li>
-<li><a class="reference internal" href="#bce-loss-adversarial-loss">BCE Loss (Adversarial Loss)</a></li>
-<li><a class="reference internal" href="#comparison">Comparison</a></li>
-<li><a class="reference internal" href="#why-use-both">Why Use Both?</a></li>
+<li><a class="reference internal" href="#summary">Summary</a><ul>
+<li><a class="reference internal" href="#things-to-try">Things to try</a></li>
 </ul>
 </li>
 </ul>

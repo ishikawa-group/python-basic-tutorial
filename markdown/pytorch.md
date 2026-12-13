@@ -30,6 +30,9 @@ print(x + 10)    # add 10 to every element
 * PyTorch can run on CPU or GPU. GPU is much faster for training.
 
 ```python
+import torch
+from torch import nn
+
 # Check available device
 if torch.cuda.is_available():
     device = "cuda"           # NVIDIA GPU
@@ -37,10 +40,19 @@ elif torch.backends.mps.is_available():
     device = "mps"            # Apple Silicon GPU
 else:
     device = "cpu"
+print(device)
 
 # Move tensor/model to device
+x = torch.tensor([1.0, 2.0])
+model = nn.Linear(2, 1)       # a small model, as an example
 x = x.to(device)
 model = model.to(device)
+```
+
+* In the scripts of this tutorial, the following short form is used. It means `"cuda"` when GPU is available, and `"cpu"` otherwise.
+
+```python
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 ```
 
 ## nn.Module (defining models)
@@ -104,19 +116,26 @@ model = nn.Sequential(
 ## Loss Functions
 
 ```python
+import torch
+from torch import nn
+
 # For binary classification (real/fake)
 # The input is the probability, i.e. the output of Sigmoid
-criterion = nn.BCELoss()
+bce_loss = nn.BCELoss()
+prediction = torch.tensor([0.9, 0.2])  # probabilities of "real" given by the model
+target = torch.tensor([1.0, 0.0])      # labels: 1 (real), 0 (fake)
+# The loss is small when the prediction is close to the label
+print(bce_loss(prediction, target))    # tensor(0.1643)
 
 # The same loss including Sigmoid inside
 # The input is the raw output (logit) without Sigmoid
-criterion = nn.BCEWithLogitsLoss()
+bce_logits_loss = nn.BCEWithLogitsLoss()
 
 # For regression (pixel-wise difference)
 l1_loss = nn.L1Loss()
-
-# Usage
-loss = criterion(prediction, target)
+fake = torch.tensor([0.5, 0.0, -0.5])
+real = torch.tensor([0.4, 0.2, -0.5])
+print(l1_loss(fake, real))             # tensor(0.1000) = (0.1 + 0.2 + 0.0) / 3
 ```
 
 
@@ -148,7 +167,7 @@ optimizer.zero_grad()
 loss.backward()
 optimizer.step()
 
-print(float(loss))
+print(loss.item())
 ```
 
 ## DataLoader
@@ -178,11 +197,22 @@ for batch_x, batch_y in loader:
 * Disable gradient computation during inference (saves memory).
 
 ```python
+import torch
+from torch import nn
+
+model = nn.Linear(2, 1)          # a small model, as an example
+x = torch.tensor([[1.0, 2.0]])
+
 model.eval()  # Set model to evaluation mode
 
 with torch.no_grad():
-    output = model(input)
+    output = model(x)
+print(output)
+
+model.train()  # Set model back to training mode
 ```
+
+* Some layers work differently in the training and in the evaluation: `nn.Dropout` is turned off, and `nn.BatchNorm2d` uses the values stored during the training. `model.eval()` and `model.train()` switch between them.
 
 ## torchvision.transforms
 * `torchvision.transforms` helps you preprocess images before feeding them to a model.

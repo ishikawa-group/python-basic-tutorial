@@ -1,297 +1,139 @@
-"""Training script for grayscale-to-color GAN (v02b).
-
-This version uses a simple UNet generator with skip connections.
-Works in Google Colab.
-"""
-
+# GAN for colorization, step 3: step 2 + Discriminator
 import os
 import matplotlib.pyplot as plt
 from PIL import Image
 import torch
-from torch import nn
-from torch.optim import Adam
+import torch.nn as nn
 from torch.utils.data import Dataset, DataLoader, random_split
 from torchvision import transforms
-from torchvision.transforms.functional import to_pil_image
 from torchvision.utils import make_grid
 
-# Device configuration (works in both local and Colab)
+# ----- 1. Hyperparameters -----
+batch_size = 16      # Number of images in one batch
+image_size = 64      # The images are resized to image_size x image_size pixels
+
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print(f"Using device: {device}")
+
+# ----- 2. Dataset -----
+# Color image: 3 channels (RGB), pixel values in [-1, 1]
+color_transform = transforms.Compose([
+    transforms.Resize((image_size, image_size)),
+    transforms.ToTensor(),
+    transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
+])
+# Grayscale image: 1 channel, pixel values in [-1, 1]
+gray_transform = transforms.Compose([
+    transforms.Resize((image_size, image_size)),
+    transforms.Grayscale(num_output_channels=1),
+    transforms.ToTensor(),
+    transforms.Normalize((0.5,), (0.5,)),
+])
 
 
-# =============================================================================
-# Dataset
-# =============================================================================
+class ColoringDataset(Dataset):
+    """Pairs of (grayscale image, color image) made from the images in a directory."""
 
-
-def basic_transforms(image_size=96):
-    """Create transforms for color and grayscale images."""
-    color = transforms.Compose([
-        transforms.Resize((image_size, image_size)),
-        transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
-    ])
-    gray = transforms.Compose([
-        transforms.Resize((image_size, image_size)),
-        transforms.Grayscale(num_output_channels=1),
-        transforms.Normalize((0.5,), (0.5,)),
-    ])
-    return color, gray
-
-
-class HFAFPairDataset(Dataset):
-    """Dataset that returns (grayscale, color) image pairs."""
-
-    def __init__(self, root, transform=None, grayscale_transform=None, image_size=96):
-        self.root = os.path.abspath(root)
-        if transform is None or grayscale_transform is None:
-            color_tf, gray_tf = basic_transforms(image_size=image_size)
-            self.transform = transform or color_tf
-            self.grayscale_transform = grayscale_transform or gray_tf
-        else:
-            self.transform = transform
-            self.grayscale_transform = grayscale_transform
-
-        # Find all images
-        self.images = []
-        for dirpath, _, filenames in os.walk(self.root):
-            for name in filenames:
-                ext = os.path.splitext(name)[1].lower()
-                if ext in {".png", ".jpg", ".jpeg"}:
-                    self.images.append(os.path.join(dirpath, name))
-        self.images.sort()
+    def __init__(self, root):
+        self.paths = []
+        for name in sorted(os.listdir(root)):
+            if name.endswith(".jpg"):
+                self.paths.append(os.path.join(root, name))
 
     def __len__(self):
-        return len(self.images)
+        return len(self.paths)
 
     def __getitem__(self, idx):
-        image = Image.open(self.images[idx]).convert("RGB")
-        image = transforms.functional.to_tensor(image)
-        return self.grayscale_transform(image), self.transform(image)
+        image = Image.open(self.paths[idx]).convert("RGB")
+        return gray_transform(image), color_transform(image)
 
 
-# =============================================================================
-# Models
-# =============================================================================
+dataset = ColoringDataset("data/HFAF-small")  # path from the "gan" directory
 
-class Generator(nn.Module):
-    """Simple UNet for grayscale-to-color conversion.
+# 80% of the images are used for the training, and 20% for the test.
+# The seed is fixed, so that the split is the same every time.
+# (torch.Generator makes random numbers. It is not the Generator of GAN.)
+test_size = int(0.2 * len(dataset))
+train_size = len(dataset) - test_size
+train_dataset, test_dataset = random_split(
+    dataset, [train_size, test_size], generator=torch.Generator().manual_seed(42)
+)
+train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
 
-    UNet architecture with skip connections:
-    - Encoder: downsamples the input
-    - Decoder: upsamples and concatenates with encoder features (skip connections)
-    - Skip connections help preserve spatial details during colorization
-    """
-
-    def __init__(self):
-        super().__init__()
-        # Encoder (downsampling path)
-        self.enc1 = nn.Sequential(
-            nn.Conv2d(1, 64, kernel_size=4, stride=2, padding=1),  # 64->32
-            nn.ReLU(),
-        )
-        self.enc2 = nn.Sequential(
-            nn.Conv2d(64, 128, kernel_size=4, stride=2, padding=1),  # 32->16
-            nn.BatchNorm2d(128),
-            nn.ReLU(),
-        )
-        self.enc3 = nn.Sequential(  # Bottleneck
-            nn.Conv2d(128, 256, kernel_size=4, stride=2, padding=1),  # 16->8
-            nn.BatchNorm2d(256),
-            nn.ReLU(),
-        )
-
-        # Decoder (upsampling path with skip connections)
-        self.dec3 = nn.Sequential(
-            nn.ConvTranspose2d(256, 128, kernel_size=4, stride=2, padding=1),  # 8->16
-            nn.BatchNorm2d(128),
-            nn.ReLU(),
-        )
-        # Input: 128 (from dec3) + 128 (skip from enc2) = 256 channels
-        self.dec2 = nn.Sequential(
-            nn.ConvTranspose2d(256, 64, kernel_size=4, stride=2, padding=1),  # 16->32
-            nn.BatchNorm2d(64),
-            nn.ReLU(),
-        )
-        # Input: 64 (from dec2) + 64 (skip from enc1) = 128 channels
-        self.dec1 = nn.Sequential(
-            nn.ConvTranspose2d(128, 3, kernel_size=4, stride=2, padding=1),  # 32->64
-            nn.Tanh(),
-        )
-
-    def forward(self, x):
-        # Encoder
-        e1 = self.enc1(x)   # [B, 64, 32, 32]
-        e2 = self.enc2(e1)  # [B, 128, 16, 16]
-        e3 = self.enc3(e2)  # [B, 256, 8, 8]
-
-        # Decoder with skip connections
-        d3 = self.dec3(e3)                          # [B, 128, 16, 16]
-        d2 = self.dec2(torch.cat([d3, e2], dim=1))  # [B, 64, 32, 32]
-        d1 = self.dec1(torch.cat([d2, e1], dim=1))  # [B, 3, 64, 64]
-
-        return d1
+# The first batch of the test set is used to show the results
+test_gray, test_real = next(iter(test_loader))
+test_gray, test_real = test_gray.to(device), test_real.to(device)
 
 
-class Discriminator(nn.Module):
-    """Judge whether the image pair is real or generated."""
-
-    def __init__(self, image_size=64, hidden_dim=256):
-        super().__init__()
-        input_dim = (1 + 3) * image_size * image_size  # gray (1ch) + color (3ch)
-        self.model = nn.Sequential(
-            nn.Flatten(),
-            nn.Linear(input_dim, hidden_dim),
-            nn.LeakyReLU(0.2),
-            nn.Linear(hidden_dim, hidden_dim),
-            nn.LeakyReLU(0.2),
-            nn.Linear(hidden_dim, 1),
-            nn.Sigmoid(),
-        )
-
-    def forward(self, gray, color):
-        x = torch.cat([gray, color], dim=1)
-        return self.model(x)
-
-
-# =============================================================================
-# Data preparation
-# =============================================================================
-
-def make_dataloaders(data_dir, batch_size, image_size=96, test_ratio=0.2):
-    """Load dataset and create train/test dataloaders."""
-    color_transform, gray_transform = basic_transforms(image_size)
-
-    dataset = HFAFPairDataset(
-        data_dir,
-        transform=color_transform,
-        grayscale_transform=gray_transform,
-        image_size=image_size
-    )
-
-    # Split into train/test
-    total = len(dataset)
-    test_size = max(1, int(total * test_ratio))
-    train_size = total - test_size
-
-    train_dataset, test_dataset = random_split(
-        dataset,
-        [train_size, test_size],
-        generator=torch.Generator().manual_seed(42)
-    )
-
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
-    test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
-
-    return train_loader, test_loader
-
-
-# =============================================================================
-# Training
-# =============================================================================
-
-def train(train_loader, image_size, epochs=1, learning_rate=2e-4):
-    """Train the colorization GAN."""
-
-    # Build models
-    generator = Generator()
-    discriminator = Discriminator(image_size=image_size)
-    generator.to(device)
-    discriminator.to(device)
-
-    # Loss functions
-    bce_loss = nn.BCELoss()
-    l1_loss = nn.L1Loss()
-    lambda_l1 = 100  # Weight for L1 loss (pix2pix uses 100)
-
-    # Optimizers
-    optim_g = Adam(generator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
-    optim_d = Adam(discriminator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
-
-    # Training loop
-    for epoch in range(epochs):
-        for step, (gray, real) in enumerate(train_loader):
-            gray = gray.to(device)
-            real = real.to(device)
-
-            # Train generator
-            optim_g.zero_grad()
-            fake = generator(gray)
-            pred_fake = discriminator(gray, fake)
-            loss_gan = bce_loss(pred_fake, torch.ones_like(pred_fake))
-            loss_l1 = l1_loss(fake, real) * lambda_l1
-            loss_g = loss_gan + loss_l1
-            loss_g.backward()
-            optim_g.step()
-
-            # Train discriminator
-            optim_d.zero_grad()
-            loss_real = bce_loss(discriminator(gray, real), torch.ones_like(pred_fake))
-            loss_fake = bce_loss(discriminator(gray, fake.detach()), torch.zeros_like(pred_fake))
-            loss_d = (loss_real + loss_fake) / 2
-            loss_d.backward()
-            optim_d.step()
-
-        print(f"Epoch {epoch+1}/{epochs} done")
-
-    return generator
-
-
-# =============================================================================
-# Visualization
-# =============================================================================
-
-def generate(generator, test_loader):
-    """Colorize test images and save a grid."""
-    max_samples = 10
-    gray_images, fake_images, real_images = [], [], []
-
-    generator.eval()
-    for gray, real in test_loader:
-        if len(gray_images) >= max_samples:
-            break
-
-        gray = gray.to(device)
-        real = real.to(device)
-
-        with torch.no_grad():
-            fake = generator(gray)
-
-        n = min(max_samples - len(gray_images), gray.size(0))
-        for i in range(n):
-            gray_images.append((gray[i].repeat(3, 1, 1).cpu() * 0.5 + 0.5))
-            fake_images.append((fake[i].cpu() * 0.5 + 0.5))
-            real_images.append((real[i].cpu() * 0.5 + 0.5))
-
-    # Beginner-friendly display using torchvision:
-    # Put images into a 3 x N grid (rows: gray / fake / real) and show it once.
-
-    num_cols = len(gray_images)
-    grid_images = gray_images + fake_images + real_images  # first row, second row, third row
-    grid = make_grid(grid_images, nrow=num_cols, padding=2)
-
-    plt.figure(figsize=(2.2 * num_cols, 6))
-    plt.title("Top: grayscale input  |  Middle: colorized  |  Bottom: original")
-    plt.imshow(to_pil_image(grid.clamp(0, 1)))
+def show_images(image_rows, title):
+    """Show the first 8 images of each batch in image_rows (one batch in one row)."""
+    rows = []
+    for images in image_rows:
+        images = images[:8].detach().cpu() * 0.5 + 0.5  # [-1, 1] -> [0, 1]
+        if images.size(1) == 1:
+            images = images.repeat(1, 3, 1, 1)          # grayscale -> 3 channels
+        rows.append(images)
+    grid = make_grid(torch.cat(rows), nrow=8, padding=2)
+    plt.figure(figsize=(12, 1.6 * len(rows)))
+    plt.imshow(grid.permute(1, 2, 0).clamp(0, 1))
+    plt.title(title)
     plt.axis("off")
     plt.tight_layout()
     plt.show()
-    return None
 
 
-# =============================================================================
-# Main
-# =============================================================================
+# ----- 3. Generator -----
+class Generator(nn.Module):
+    """Grayscale image (1 channel) -> color image (3 channels). Simple encoder-decoder."""
 
-if __name__ == "__main__":
-    print(f"Device: {device}")
+    def __init__(self):
+        super().__init__()
+        self.model = nn.Sequential(
+            # Encoder: 64x64 -> 32x32
+            nn.Conv2d(1, 32, kernel_size=4, stride=2, padding=1),
+            nn.ReLU(),
 
-    data_dir = "data/HFAF-small"  # path from the "gan" directory
-    epochs = 10
-    batch_size = 16
-    learning_rate = 2e-4
-    image_size = 64
+            # Decoder: 32x32 -> 64x64
+            nn.ConvTranspose2d(32, 3, kernel_size=4, stride=2, padding=1),
+            nn.Tanh(),  # Pixel values in [-1, 1]
+        )
 
-    # Run
-    train_loader, test_loader = make_dataloaders(data_dir, batch_size, image_size)
-    generator = train(train_loader, image_size=image_size, epochs=epochs, learning_rate=learning_rate)
-    generate(generator, test_loader)
+    def forward(self, gray):
+        return self.model(gray)
+
+
+generator = Generator().to(device)
+
+# ----- 4. Discriminator -----
+class Discriminator(nn.Module):
+    """Pair of (grayscale image, color image) -> probability that the color image is real."""
+
+    def __init__(self):
+        super().__init__()
+        input_dim = (1 + 3) * image_size * image_size  # grayscale (1 channel) + color (3 channels)
+        self.model = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(input_dim, 256),
+            nn.LeakyReLU(0.2),
+            nn.Linear(256, 256),
+            nn.LeakyReLU(0.2),
+            nn.Linear(256, 1),
+            nn.Sigmoid(),  # Probability in [0, 1]
+        )
+
+    def forward(self, gray, color):
+        x = torch.cat([gray, color], dim=1)  # [B, 4, 64, 64]
+        return self.model(x)                 # [B, 1]
+
+
+discriminator = Discriminator().to(device)
+
+# ----- Check: give real and fake pairs to the Discriminator (before training) -----
+with torch.no_grad():
+    fake = generator(test_gray)
+    pred_real = discriminator(test_gray, test_real)
+    pred_fake = discriminator(test_gray, fake)
+print("Shape of the output:", pred_real.shape)
+print(f"Output for the real images (average): {pred_real.mean().item():.3f}")
+print(f"Output for the fake images (average): {pred_fake.mean().item():.3f}")

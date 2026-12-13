@@ -97,7 +97,7 @@ show_images(generator(fixed_noise), "Generated images (before training)")
 # ----- 6. Training loop -----
 for epoch in range(epochs):
     for real_images, _ in dataloader:
-        batch_size_current = real_images.size(0)
+        batch_size_current = real_images.size(0)  # 64 (32 in the last batch)
         real_images = real_images.view(batch_size_current, -1).to(device)
         labels_real = torch.ones(batch_size_current, 1).to(device)   # 1: real
         labels_fake = torch.zeros(batch_size_current, 1).to(device)  # 0: fake

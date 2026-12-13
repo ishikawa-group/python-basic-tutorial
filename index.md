@@ -27,10 +27,10 @@ Class <markdown/class>
 :hidden:
 
 Neural network <markdown/neural_network>
-Generative adversarial network <markdown/gan_basic>
 Plot <markdown/plot>
 Numpy <markdown/numpy>
 PyTorch <markdown/pytorch>
+Generative adversarial network <markdown/gan_basic>
 Generative adversarial network (advanced) <markdown/gan_advanced>
 ```
 

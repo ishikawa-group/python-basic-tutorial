@@ -1,4 +1,5 @@
 # Generative Adversarial Networks (GAN) - Basics
+* **Before this page**, read [Neural networks](./neural_network.md) and [PyTorch](./pytorch.md). This page uses the functions of PyTorch explained there (`nn.Module`, `DataLoader`, the optimizer, etc.).
 
 ## What is GAN?
 * GAN (Generative Adversarial Network) is a type of neural network that can **generate new images**. Unlike normal neural networks that classify or predict, GANs create something new.
@@ -58,6 +59,7 @@ handwritten digits (0-9).
 
 * The scripts of steps 1-3 end with a short part named `Check`, which shows the result of that step. It is replaced in the next step.
 * Each script is the previous one plus the new part, so only the new part is shown in this page. The whole scripts are in the [gan](https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan) directory of the repository.
+* The code shown in this page is a part of a script, so it does not work when only it is pasted into a code cell. Execute the whole script with `%run` as shown below.
 
 ### Preparation
 * To run the scripts in Google Colab, download the repository and move to the `gan` directory. Do the following in a code cell.
@@ -65,7 +67,9 @@ handwritten digits (0-9).
   !git clone https://github.com/ishikawa-group/python-basic-tutorial.git
   %cd python-basic-tutorial/gan
   ```
+* When you have already downloaded the repository, move to the directory by `%cd /content/python-basic-tutorial/gan`.
 * The training in step 4 is much faster with GPU, so choose the GPU runtime beforehand (see [Environment setup](./setup.md)).
+* The times written in this page were measured with a CPU of 4 cores. The CPU of Google Colab may be slower.
 * The MNIST dataset is downloaded automatically to `gan/data` at the first run.
 * On your own computer, do the following in the terminal, and execute the scripts like `python mnist_gan01.py`. The images are shown in a window; close the window to continue.
   ```bash
@@ -83,9 +87,11 @@ handwritten digits (0-9).
 
 ```{literalinclude} ../gan/mnist_gan01.py
 :language: python
-:start-at: "# ----- 1. Hyperparameters -----"
+:start-at: "import torch"
 :end-before: "def show_images"
 ```
+
+* The libraries are imported at the top. In the following steps, the new imports are mentioned in the text.
 
 * We also make a function to show 16 images, which is used in all the steps.
 
@@ -94,7 +100,14 @@ handwritten digits (0-9).
 :pyobject: show_images
 ```
 
+* You don't need to understand all the details of this function. The main points are:
+  - `detach().cpu()`: takes the images out of the calculation of PyTorch and moves them to the CPU, so that matplotlib can use them.
+  - `view(-1, 28, 28)`: changes the shape to images of 28x28 pixels. `-1` means "calculate this size automatically" (here, the number of images).
+  - `plt.subplot(4, 4, i + 1)`: draws in the (i+1)-th place of a 4x4 grid.
+
 * Then we take one batch from the dataloader and show it.
+  - `next(iter(dataloader))` takes the first batch. Each batch has the images and the labels (which digit it is). The labels are not used in GAN, so they are received by `_`.
+  - `.item()` converts a tensor of one value to a Python number.
 
 ```{literalinclude} ../gan/mnist_gan01.py
 :language: python
@@ -115,7 +128,8 @@ handwritten digits (0-9).
 ## Step 2: Generator
 * Next, we add the Generator, which makes an image from random noise.
   - random noise (`latent_dim = 64`) → hidden layers with LeakyReLU → image (28x28 = 784 pixels) with Tanh
-* The hyperparameters for the networks are added. `device` is GPU when it is available.
+* `import torch.nn as nn` is added at the top.
+* The hyperparameters for the networks are added. `device` is GPU (`"cuda"`) when it is available, and CPU otherwise.
 
 ```{literalinclude} ../gan/mnist_gan02.py
 :language: python
@@ -175,7 +189,7 @@ handwritten digits (0-9).
 ```
 
 * To check it, we give one batch of real images, and fake images made by the Generator, to the Discriminator.
-* The Discriminator takes each image as 784 numbers in a row, so the real images are reshaped with `view`.
+* The Discriminator takes each image as 784 numbers in a row, so the real images are reshaped with `view` ([64, 1, 28, 28] → [64, 784]).
 
 ```{literalinclude} ../gan/mnist_gan03.py
 :language: python
@@ -233,6 +247,7 @@ handwritten digits (0-9).
 * For image-to-image tasks, the L1 loss is also used for the Generator. This is explained in [the advanced page](./gan_advanced.md).
 - **BCELoss**: Binary Cross Entropy loss for real/fake classification. Since the Discriminator already applies Sigmoid, `BCELoss` is used (not `BCEWithLogitsLoss`, which includes Sigmoid inside)
 - **Adam optimizer**: Adapts learning rate automatically, works well for GANs. `betas=(0.5, 0.999)` is a setting commonly used for GANs (the default is `(0.9, 0.999)`)
+* `import torch.optim as optim` is added at the top. `optim.Adam` is the same as `Adam` in the [PyTorch](./pytorch.md) page.
 * Two hyperparameters for the training are added.
 
 ```{literalinclude} ../gan/mnist_gan04.py
@@ -252,7 +267,8 @@ handwritten digits (0-9).
 
 ### Training loop
 * For each batch, the Discriminator is trained (Step A), then the Generator is trained (Step B).
-* In Step A, `fake_images.detach()` is used so that only the Discriminator is updated.
+* `batch_size_current` is the number of images in the batch. It is usually 64, but the last batch has only 32 images.
+* In Step A, `fake_images.detach()` is used. It cuts the connection to the Generator, so `loss_d.backward()` does not calculate the gradients of the Generator (the Generator is trained in Step B).
 * In Step B, the label for the fake images is 1 (real), because the Generator wants the Discriminator to say "real".
 
 ```{literalinclude} ../gan/mnist_gan04.py
@@ -260,7 +276,7 @@ handwritten digits (0-9).
 :start-at: "# ----- 6. Training loop -----"
 ```
 
-* Execute the script.
+* Execute the script. It takes about 5 minutes with CPU.
   ```
   %run mnist_gan04.py
   ```
@@ -274,6 +290,8 @@ handwritten digits (0-9).
   Epoch 29/30: loss_d = 0.878, loss_g = 2.506
   Epoch 30/30: loss_d = 0.833, loss_g = 1.051
   ```
+* Unlike the usual neural networks, the losses do not simply decrease. The Generator and the Discriminator compete: when one becomes better, the loss of the other becomes larger.
+* Also, the printed values are those of the last batch only, so they change a lot. Judge the training by the generated images, not by the losses.
 * After the training of 30 epochs, the images generated from the same noise look like handwritten digits.
 
 ```{image} ../fig/mnist_gan_result.png

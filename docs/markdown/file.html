@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9c0bdbca" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=92b02464" />
     
     
 
@@ -210,10 +210,10 @@
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gan_advanced.html">Generative adversarial network (advanced)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Transformer</span></p>
@@ -290,31 +290,12 @@
 <h2>open<a class="headerlink" href="#open" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>You need to open the file anyway.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"filename.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>  <span class="c1"># read</span>
-<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"filename.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>  <span class="c1"># write</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"filename.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>  <span class="c1"># write (the file is made when it does not exist)</span>
 <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"filename.txt"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">)</span>  <span class="c1"># append</span>
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"filename.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>  <span class="c1"># read (the file must exist)</span>
 </pre></div>
 </div>
 </li>
-</ul>
-</section>
-<section id="read">
-<h2>read<a class="headerlink" href="#read" title="Link to this heading">¶</a></h2>
-<ul>
-<li><p>To read the file, <code class="docutils literal notranslate"><span class="pre">read</span></code> function can be used.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
-<span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-</pre></div>
-</div>
-</li>
-<li><p>However, <code class="docutils literal notranslate"><span class="pre">read</span></code> gives the whole file in one string, so not very useful for the file with multiple lines (which is usual).</p></li>
-<li><p>Instead, use <code class="docutils literal notranslate"><span class="pre">readlines</span></code></p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
-<span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
-</pre></div>
-</div>
-</li>
-<li><p>This will give the <em>list of strings</em> contained in the file.</p></li>
 </ul>
 </section>
 <section id="write">
@@ -322,12 +303,35 @@
 <ul>
 <li><p>You can write to file with <code class="docutils literal notranslate"><span class="pre">write</span></code> function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
-<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"The first comment.</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"The first line.</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"The second line.</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
 </li>
+<li><p><code class="docutils literal notranslate"><span class="pre">\n</span></code> means the end of the line (line break).</p></li>
 <li><p>Note that <code class="docutils literal notranslate"><span class="pre">w</span></code> mode will <strong>overwrite</strong> the file. If you want append to a file, use the append mode <code class="docutils literal notranslate"><span class="pre">a</span></code>.</p></li>
+</ul>
+</section>
+<section id="read">
+<h2>read<a class="headerlink" href="#read" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p>To read the file, <code class="docutils literal notranslate"><span class="pre">read</span></code> function can be used. Here we read <code class="docutils literal notranslate"><span class="pre">test.txt</span></code> written above.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>However, <code class="docutils literal notranslate"><span class="pre">read</span></code> gives the whole file in one string, so not very useful for the file with multiple lines (which is usual).</p></li>
+<li><p>Instead, use <code class="docutils literal notranslate"><span class="pre">readlines</span></code></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
+<span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>  <span class="c1"># ['The first line.\n', 'The second line.\n']</span>
+</pre></div>
+</div>
+</li>
+<li><p>This will give the <em>list of strings</em> contained in the file.</p></li>
 </ul>
 </section>
 <section id="close">
@@ -351,7 +355,7 @@
 </div>
 </li>
 <li><p>reading text file</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"textfile.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
@@ -361,10 +365,15 @@
 <li><p><code class="docutils literal notranslate"><span class="pre">strip</span></code> is the function to remove change-line characters.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">with</span></code> statement works with any “context manager” that needs setup/cleanup. For example, in PyTorch:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>          <span class="c1"># a small model, as an example</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">]])</span>
 
 <span class="c1"># Disable gradient computation during inference</span>
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-    <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="nb">input</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">output</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
@@ -445,8 +454,8 @@
             <ul>
 <li><a class="reference internal" href="#">File</a><ul>
 <li><a class="reference internal" href="#open">open</a></li>
-<li><a class="reference internal" href="#read">read</a></li>
 <li><a class="reference internal" href="#write">write</a></li>
+<li><a class="reference internal" href="#read">read</a></li>
 <li><a class="reference internal" href="#close">close</a></li>
 <li><a class="reference internal" href="#with-context-manager">with (context manager)</a></li>
 <li><a class="reference internal" href="#exercise-writing-and-reading-from-a-file">Exercise: Writing and Reading from a File</a></li>

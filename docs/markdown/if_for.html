@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=9c0bdbca" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=92b02464" />
     
     
 
@@ -210,10 +210,10 @@
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gan_advanced.html">Generative adversarial network (advanced)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Transformer</span></p>
@@ -266,15 +266,17 @@
 <h2>if statement<a class="headerlink" href="#if-statement" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">if</span></code> statement can be written as follows</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"a is larger than zero"</span><span class="p">)</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"a is smaller than zero"</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p>You can use <code class="docutils literal notranslate"><span class="pre">else</span></code> statement to add the instructions, as</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<li><p>You can use <code class="docutils literal notranslate"><span class="pre">elif</span></code> statement to add the conditions, as</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"a is positive"</span><span class="p">)</span>
 <span class="k">elif</span> <span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"a is zero"</span><span class="p">)</span>
@@ -311,6 +313,25 @@
 </li>
 </ul>
 </section>
+<section id="list-comprehension">
+<h2>List comprehension<a class="headerlink" href="#list-comprehension" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p>A list can be made with <code class="docutils literal notranslate"><span class="pre">for</span></code> in one line. This is called <em>list comprehension</em>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span>  <span class="c1"># [0, 1, 4, 9, 16]</span>
+</pre></div>
+</div>
+</li>
+<li><p>This is the same as the following.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">squares</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
+    <span class="n">squares</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">squares</span><span class="p">)</span>  <span class="c1"># [0, 1, 4, 9, 16]</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="continue-break-the-loop-control">
 <h2>continue, break; the loop control<a class="headerlink" href="#continue-break-the-loop-control" title="Link to this heading">¶</a></h2>
 <ul>
@@ -334,6 +355,29 @@
 </div>
 </li>
 <li><p>In this way, the loop after finding <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">==</span> <span class="pre">5</span></code> is not executed.</p></li>
+</ul>
+</section>
+<section id="while-statement">
+<h2>while statement<a class="headerlink" href="#while-statement" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">while</span></code> statement repeats the code block while the condition is true.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">True:</span></code> repeats the code block forever, so it is used together with <code class="docutils literal notranslate"><span class="pre">break</span></code> to end the loop.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">break</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>  <span class="c1"># 3</span>
+</pre></div>
+</div>
+</li>
 </ul>
 </section>
 <section id="exercise">
@@ -412,7 +456,9 @@ If x is greater, print “x is greater than y”; otherwise, print “y is great
 <li><a class="reference internal" href="#">If, for, and while</a><ul>
 <li><a class="reference internal" href="#if-statement">if statement</a></li>
 <li><a class="reference internal" href="#for-statement">for statement</a></li>
+<li><a class="reference internal" href="#list-comprehension">List comprehension</a></li>
 <li><a class="reference internal" href="#continue-break-the-loop-control">continue, break; the loop control</a></li>
+<li><a class="reference internal" href="#while-statement">while statement</a></li>
 <li><a class="reference internal" href="#exercise">Exercise</a></li>
 </ul>
 </li>
