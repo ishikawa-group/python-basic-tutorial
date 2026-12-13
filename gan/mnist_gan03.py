@@ -1,6 +1,6 @@
 # GAN for MNIST, step 3: step 2 + Discriminator
 import torch
-import torch.nn as nn
+from torch import nn
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 import matplotlib.pyplot as plt
@@ -22,7 +22,7 @@ transform = transforms.Compose([
     transforms.Normalize((0.5,), (0.5,)),
 ])
 train_dataset = datasets.MNIST(root="./data", train=True, download=True, transform=transform)
-dataloader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 
 
 def show_images(images, title):
@@ -83,15 +83,15 @@ discriminator = Discriminator().to(device)
 
 # ----- Check: give real and fake images to the Discriminator -----
 # Real images: [64, 1, 28, 28] -> [64, 784]
-real_images, _ = next(iter(dataloader))
+real_images, _ = next(iter(train_loader))
 real_images = real_images.view(-1, image_dim).to(device)
 
 # Fake images made by the Generator
 noise = torch.randn(batch_size, latent_dim).to(device)
 fake_images = generator(noise)
 
-d_output_real = discriminator(real_images)
-d_output_fake = discriminator(fake_images)
-print("Shape of the output:", d_output_real.shape)
-print(f"Output for the real images (average): {d_output_real.mean().item():.3f}")
-print(f"Output for the fake images (average): {d_output_fake.mean().item():.3f}")
+pred_real = discriminator(real_images)
+pred_fake = discriminator(fake_images)
+print("Shape of the output:", pred_real.shape)
+print(f"Output for the real images (average): {pred_real.mean().item():.3f}")
+print(f"Output for the fake images (average): {pred_fake.mean().item():.3f}")

@@ -24,29 +24,22 @@ print(f"Using device: {device}")
 with open("data/chat.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
     text = f.read()
 
-
-class Tokenizer:
-    """Convert a string to a list of integers (encode), and back (decode)."""
-
-    def __init__(self, text):
-        self.chars = sorted(set(text))    # all the characters used in the text
-        self.vocab_size = len(self.chars)
-        self.char_to_id = {}
-        for i, c in enumerate(self.chars):
-            self.char_to_id[c] = i
-
-    def encode(self, string):
-        return [self.char_to_id[c] for c in string]
-
-    def decode(self, ids):
-        return "".join([self.chars[i] for i in ids])
+chars = sorted(set(text))   # all the characters used in the text
+vocab_size = len(chars)     # Number of kinds of the characters
 
 
-tokenizer = Tokenizer(text)
-vocab_size = tokenizer.vocab_size  # Number of kinds of the characters
+def encode(string):
+    """String -> list of integers (the position of each character in chars)."""
+    return [chars.index(c) for c in string]
+
+
+def decode(ids):
+    """List of integers -> string."""
+    return "".join([chars[i] for i in ids])
+
 
 # The whole text as integers: the first 90% is for the training, the last 10% is for the test
-data = torch.tensor(tokenizer.encode(text))
+data = torch.tensor(encode(text))
 n = int(0.9 * len(data))
 train_data, test_data = data[:n], data[n:]
 
@@ -65,40 +58,48 @@ def get_batch(data):
 
 # ----- 3. Model -----
 class SelfAttention(nn.Module):
-    """Multi-head self-attention.
+    """Self-attention.
 
     Each character collects information from the earlier characters.
     The mask prevents looking at the later characters (the answer to predict).
     """
 
-    def __init__(self):
+    def __init__(self, head_size):
         super().__init__()
-        self.query = nn.Linear(embed_dim, embed_dim)
-        self.key = nn.Linear(embed_dim, embed_dim)
-        self.value = nn.Linear(embed_dim, embed_dim)
-        self.proj = nn.Linear(embed_dim, embed_dim)
-
-        # Lower triangular matrix of 1: position t can look at positions 0, ..., t only.
-        # register_buffer: a tensor that is not trained but moves with model.to(device)
-        self.register_buffer("mask", torch.tril(torch.ones(block_size, block_size)))
+        self.head_size = head_size  # size of the query, key, and value vectors
+        self.query = nn.Linear(embed_dim, head_size)
+        self.key = nn.Linear(embed_dim, head_size)
+        self.value = nn.Linear(embed_dim, head_size)
 
     def forward(self, x):
-        B, T, C = x.shape  # batch size, text length, embed_dim
-        H = num_heads
-
-        # Split into heads: [B, T, C] -> [B, H, T, C/H]
-        q = self.query(x).view(B, T, H, C // H).transpose(1, 2)
-        k = self.key(x).view(B, T, H, C // H).transpose(1, 2)
-        v = self.value(x).view(B, T, H, C // H).transpose(1, 2)
+        T = x.shape[1]  # text length
+        q = self.query(x)
+        k = self.key(x)
+        v = self.value(x)
 
         # Attention weights: how much each position looks at the other positions
-        weight = q @ k.transpose(-2, -1) / math.sqrt(C // H)                # [B, H, T, T]
-        weight = weight.masked_fill(self.mask[:T, :T] == 0, float("-inf"))  # hide the later positions
-        weight = torch.softmax(weight, dim=-1)                              # each row sums to 1
+        weight = q @ k.transpose(-2, -1) / math.sqrt(self.head_size)  # [B, T, T]
+
+        # Mask: position t can look at positions 0, ..., t only
+        mask = torch.tril(torch.ones(T, T, device=device))
+        weight = weight.masked_fill(mask == 0, float("-inf"))         # hide the later positions
+        weight = torch.softmax(weight, dim=-1)                        # each row sums to 1
 
         # Weighted sum of the values
-        out = weight @ v                                # [B, H, T, C/H]
-        out = out.transpose(1, 2).reshape(B, T, C)      # put the heads together: [B, T, C]
+        return weight @ v                                             # [B, T, head_size]
+
+
+class MultiHeadAttention(nn.Module):
+    """Several self-attentions (heads) in parallel; their outputs are put together."""
+
+    def __init__(self):
+        super().__init__()
+        head_size = embed_dim // num_heads  # 128 // 4 = 32
+        self.heads = nn.ModuleList([SelfAttention(head_size) for _ in range(num_heads)])
+        self.proj = nn.Linear(embed_dim, embed_dim)
+
+    def forward(self, x):
+        out = torch.cat([head(x) for head in self.heads], dim=-1)  # [B, T, embed_dim]
         return self.proj(out)
 
 
@@ -108,7 +109,7 @@ class Block(nn.Module):
     def __init__(self):
         super().__init__()
         self.norm1 = nn.LayerNorm(embed_dim)
-        self.attention = SelfAttention()
+        self.attention = MultiHeadAttention()
         self.norm2 = nn.LayerNorm(embed_dim)
         self.mlp = nn.Sequential(
             nn.Linear(embed_dim, 4 * embed_dim),
@@ -130,22 +131,20 @@ class Transformer(nn.Module):
         super().__init__()
         self.token_embedding = nn.Embedding(vocab_size, embed_dim)     # what the character is
         self.position_embedding = nn.Embedding(block_size, embed_dim)  # where the character is
-        blocks = []
-        for _ in range(num_layers):
-            blocks.append(Block())
-        self.blocks = nn.Sequential(*blocks)
+        self.blocks = nn.ModuleList([Block() for _ in range(num_layers)])
         self.norm = nn.LayerNorm(embed_dim)
-        self.head = nn.Linear(embed_dim, vocab_size)
+        self.output = nn.Linear(embed_dim, vocab_size)  # vector -> scores of the next character
 
-    def forward(self, idx):
-        # idx: [B, T] (integers)
-        B, T = idx.shape
-        position = torch.arange(T, device=idx.device)  # 0, 1, ..., T-1
+    def forward(self, ids):
+        # ids: [B, T] (IDs of the characters)
+        B, T = ids.shape
+        position = torch.arange(T, device=device)  # 0, 1, ..., T-1
 
-        x = self.token_embedding(idx) + self.position_embedding(position)  # [B, T, embed_dim]
-        x = self.blocks(x)                                                 # [B, T, embed_dim]
+        x = self.token_embedding(ids) + self.position_embedding(position)  # [B, T, embed_dim]
+        for block in self.blocks:
+            x = block(x)                                                   # [B, T, embed_dim]
         x = self.norm(x)
-        return self.head(x)                                                # [B, T, vocab_size]
+        return self.output(x)                                              # [B, T, vocab_size]
 
 
 model = Transformer().to(device)
@@ -190,20 +189,18 @@ for step in range(1, steps + 1):
 def reply(history):
     """Generate the answer of the bot: the next characters until the end of the line."""
     model.eval()
-    idx = torch.tensor([tokenizer.encode(history)], device=device)  # [1, T]
-    answer = []
+    ids = torch.tensor([encode(history)], device=device)  # [1, T]
 
     with torch.no_grad():
         for _ in range(100):                         # 100 characters at most
-            logits = model(idx[:, -block_size:])     # use the last block_size characters
+            logits = model(ids[:, -block_size:])     # use the last block_size characters
             logits = logits[:, -1, :]                # scores of the next character
             next_id = torch.argmax(logits, dim=-1, keepdim=True)  # choose the character with the highest score
-            if tokenizer.decode([next_id.item()]) == "\n":
+            if decode([next_id.item()]) == "\n":
                 break                                # the answer ends at the end of the line
-            idx = torch.cat([idx, next_id], dim=1)   # add it to the text
-            answer.append(next_id.item())
+            ids = torch.cat([ids, next_id], dim=1)   # add it to the text
 
-    return tokenizer.decode(answer)
+    return decode(ids[0].tolist())[len(history):]   # only the new part (the answer)
 
 
 print("-" * 50)
@@ -213,7 +210,7 @@ while True:
     user = input("USER: ")
     if user == "":
         break
-    user = "".join([c for c in user if c in tokenizer.chars])  # remove the characters the bot does not know
+    user = "".join([c for c in user if c in chars])  # remove the characters the bot does not know
     history += "USER: " + user + "\nBOT: "
     answer = reply(history)
     print("BOT: " + answer)

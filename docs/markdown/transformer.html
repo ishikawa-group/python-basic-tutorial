@@ -207,12 +207,15 @@
 <li class="toctree-l1"><a class="reference internal" href="function.html">Functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="class.html">Class</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
+<p class="caption" role="heading"><span class="caption-text">Deep learning basics</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gan_advanced.html">Generative adversarial network (advanced)</a></li>
 </ul>
@@ -264,7 +267,7 @@
 <li><p>The Transformer is a neural network architecture proposed in 2017 in the article “Attention Is All You Need”.</p></li>
 <li><p>It is the basis of the large language models such as ChatGPT (GPT means <em>Generative Pre-trained Transformer</em>).</p></li>
 <li><p>Like GAN, it can generate something new. Here we generate text instead of images.</p></li>
-<li><p><strong>Before this page</strong>, read <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>. Some parts are compared with the GAN pages.</p></li>
+<li><p><strong>Before this page</strong>, read <a class="reference internal" href="neural_network.html"><span class="std std-doc">Neural networks</span></a> and <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>. The GAN pages are not needed, but some parts are compared with them.</p></li>
 </ul>
 <section id="text-generation">
 <h2>Text generation<a class="headerlink" href="#text-generation" title="Link to this heading">¶</a></h2>
@@ -291,8 +294,7 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <section id="building-the-program-step-by-step">
 <h2>Building the program step by step<a class="headerlink" href="#building-the-program-step-by-step" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>In this page, we make the program of the text generation <strong>little by little</strong>, in five steps. In step 6, the program is changed to a chatbot.</p></li>
-<li><p>The script of each step can be executed by itself, so you can see what each part does before going to the next step.</p></li>
+<li><p>In this page, we make the program of the text generation <strong>little by little</strong>, in six steps. In the last step it becomes a chatbot.</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -340,19 +342,16 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <ul class="simple">
 <li><p>The complete program has the following five parts.</p></li>
 </ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1. Hyperparameters    &lt;- each step adds what it needs
-2. Data               &lt;- Step 1
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1. Hyperparameters    &lt;- each step adds or changes what it needs
+2. Data               &lt;- Step 1 (conversations in Step 6)
 3. Model              &lt;- Step 2 (minimal model), improved in Steps 4 and 5
 4. Training           &lt;- Step 3
-5. Generation         &lt;- Step 2
+5. Generation         &lt;- Step 2 (chat in Step 6)
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>In steps 1-3, we make a complete program with the simplest model: it has all the five parts and already generates text.</p></li>
-<li><p>In steps 4 and 5, <strong>only the model is replaced</strong> with a better one. The other parts are the same, except for a few hyperparameters.</p></li>
-<li><p>The scripts of steps 1 and 2 end with a short part named <code class="docutils literal notranslate"><span class="pre">Check</span></code>, which shows the result of that step. It is replaced in the next step.</p></li>
-<li><p>Each script is the previous one plus the new part, so only the new part is shown in this page. The whole scripts are in the <a class="reference external" href="https://github.com/ishikawa-group/python-basic-tutorial/tree/main/transformer">transformer</a> directory of the repository.</p></li>
-<li><p>The code from the scripts does not work when only it is pasted into a code cell. Execute the whole script with <code class="docutils literal notranslate"><span class="pre">%run</span></code> as shown below. (The two small examples in this page can be executed by themselves.)</p></li>
+<li><p>Steps 1-3 make a complete program with the simplest model. Steps 4 and 5 <strong>only replace the model</strong> (and change a few hyperparameters).</p></li>
+<li><p>In step 6, the data and the generation are changed (and two hyperparameters). The model is the same as step 5.</p></li>
 </ul>
 <section id="preparation">
 <h3>Preparation<a class="headerlink" href="#preparation" title="Link to this heading">¶</a></h3>
@@ -362,23 +361,14 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <li><p>The stories were taken from the <a class="reference external" href="https://huggingface.co/datasets/roneneldan/TinyStories">TinyStories</a> dataset (license: <a class="reference external" href="https://cdla.dev/sharing-1-0/">CDLA-Sharing-1.0</a>) with <code class="docutils literal notranslate"><span class="pre">data/make_stories.py</span></code>.</p></li>
 </ul>
 </li>
-<li><p>To run the scripts in Google Colab, download the repository and move to the <code class="docutils literal notranslate"><span class="pre">transformer</span></code> directory. Do the following in a code cell.</p>
+<li><p>The training in steps 4-6 is much faster with GPU. In Google Colab, choose the GPU runtime <strong>first</strong> (see <a class="reference internal" href="setup.html"><span class="std std-doc">Environment setup</span></a>). Changing the runtime later deletes the downloaded files.</p></li>
+<li><p>Then execute the scripts in the <a class="reference external" href="https://github.com/ishikawa-group/python-basic-tutorial/tree/main/transformer">transformer</a> directory (see <a class="reference internal" href="pytorch.html#running-the-scripts-of-the-following-pages"><span class="std std-ref">Running the scripts</span></a>). In Google Colab:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>!git clone https://github.com/ishikawa-group/python-basic-tutorial.git
 %cd python-basic-tutorial/transformer
 </pre></div>
 </div>
 </li>
-<li><p>When you have already downloaded the repository, move to the directory by <code class="docutils literal notranslate"><span class="pre">%cd</span> <span class="pre">/content/python-basic-tutorial/transformer</span></code>.</p></li>
-<li><p>The training in steps 4-6 is much faster with GPU, so choose the GPU runtime beforehand (see <a class="reference internal" href="setup.html"><span class="std std-doc">Environment setup</span></a>).</p></li>
-<li><p>The times written in this page were measured with a CPU of 4 cores. The CPU of Google Colab may be slower.</p></li>
-<li><p>On your own computer, do the following in the terminal, and execute the scripts like <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">textgen01.py</span></code>.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ishikawa-group/python-basic-tutorial.git
-<span class="nb">cd</span><span class="w"> </span>python-basic-tutorial
-pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-<span class="nb">cd</span><span class="w"> </span>transformer
-</pre></div>
-</div>
-</li>
+<li><p>Your printed values and text will be different from this page.</p></li>
 </ul>
 </section>
 </section>
@@ -444,7 +434,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The text file is read as one string. The <code class="docutils literal notranslate"><span class="pre">Tokenizer</span></code> class has the table of all the characters used in the text, and converts a string to a list of integers (<code class="docutils literal notranslate"><span class="pre">encode</span></code>) and back (<code class="docutils literal notranslate"><span class="pre">decode</span></code>).</p>
+<li><p>The text file is read as one string. <code class="docutils literal notranslate"><span class="pre">chars</span></code> is the list of all the characters used in the text, as in the small example above. <code class="docutils literal notranslate"><span class="pre">encode</span></code> converts a string to a list of integers, and <code class="docutils literal notranslate"><span class="pre">decode</span></code> converts it back.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;.join(...)</span></code> connects a list of characters to one string.</p></li>
 </ul>
@@ -455,22 +445,18 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"data/stories.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># path from the "transformer" directory</span>
     <span class="n">text</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
+<span class="n">chars</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>   <span class="c1"># all the characters used in the text</span>
+<span class="n">vocab_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chars</span><span class="p">)</span>     <span class="c1"># Number of kinds of the characters</span>
 
-<span class="k">class</span><span class="w"> </span><span class="nc">Tokenizer</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Convert a string to a list of integers (encode), and back (decode)."""</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">chars</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>    <span class="c1"># all the characters used in the text</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">vocab_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">chars</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">char_to_id</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">chars</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">char_to_id</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">i</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="n">string</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""String -&gt; list of integers (the position of each character in chars)."""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">chars</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">string</span><span class="p">]</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">encode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">string</span><span class="p">):</span>
-        <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">char_to_id</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">string</span><span class="p">]</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
-        <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">chars</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""List of integers -&gt; string."""</span>
+    <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">chars</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">])</span>
 
 
 </pre></div>
@@ -484,11 +470,8 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 </ul>
 </li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tokenizer</span> <span class="o">=</span> <span class="n">Tokenizer</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
-<span class="n">vocab_size</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">vocab_size</span>  <span class="c1"># Number of kinds of the characters</span>
-
-<span class="c1"># The whole text as integers: the first 90% is for the training, the last 10% is for the test</span>
-<span class="n">data</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The whole text as integers: the first 90% is for the training, the last 10% is for the test</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
 <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">0.9</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
 <span class="n">train_data</span><span class="p">,</span> <span class="n">test_data</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="n">n</span><span class="p">:]</span>
 
@@ -518,22 +501,22 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 
 <span class="c1"># Characters &lt;-&gt; integers</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of kinds of the characters (vocab_size): </span><span class="si">{</span><span class="n">vocab_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Characters: </span><span class="si">{</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">chars</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="n">ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Characters: </span><span class="si">{</span><span class="n">chars</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">ids</span> <span class="o">=</span> <span class="n">encode</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"encode('Hello') -&gt; </span><span class="si">{</span><span class="n">ids</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"decode(</span><span class="si">{</span><span class="n">ids</span><span class="si">}</span><span class="s2">) -&gt; </span><span class="si">{</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"decode(</span><span class="si">{</span><span class="n">ids</span><span class="si">}</span><span class="s2">) -&gt; </span><span class="si">{</span><span class="n">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
 
 <span class="c1"># One batch: pairs of the input and the target</span>
 <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">get_batch</span><span class="p">(</span><span class="n">train_data</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape of x: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, shape of y: </span><span class="si">{</span><span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x[0] (first 8): </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"y[0] (first 8): </span><span class="si">{</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x[0] (first 8): </span><span class="si">{</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">decode</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"y[0] (first 8): </span><span class="si">{</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">decode</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># The model learns to predict the next character at every position</span>
 <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
-    <span class="n">context</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-    <span class="n">target</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">([</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()])</span>
+    <span class="n">context</span> <span class="o">=</span> <span class="n">decode</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+    <span class="n">target</span> <span class="o">=</span> <span class="n">decode</span><span class="p">([</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()])</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"when the input is </span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="si">}</span><span class="s2">, the next character is </span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">target</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -600,9 +583,9 @@ when the input is 'o be, ca', the next character is 'n'
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">table</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
-        <span class="c1"># idx: [B, T] (integers) -&gt; logits: [B, T, vocab_size]</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
+        <span class="c1"># ids: [B, T] (IDs of the characters) -&gt; logits: [B, T, vocab_size]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">table</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>
 
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">BigramModel</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
@@ -631,23 +614,23 @@ when the input is 'o be, ca', the next character is 'n'
 <span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Generate text by predicting the next character again and again."""</span>
     <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
-    <span class="n">idx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">prompt</span><span class="p">)],</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># [1, T]</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">encode</span><span class="p">(</span><span class="n">prompt</span><span class="p">)],</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># [1, T]</span>
 
     <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
         <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">length</span><span class="p">):</span>
-            <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">idx</span><span class="p">[:,</span> <span class="o">-</span><span class="n">block_size</span><span class="p">:])</span>     <span class="c1"># use the last block_size characters</span>
+            <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">ids</span><span class="p">[:,</span> <span class="o">-</span><span class="n">block_size</span><span class="p">:])</span>     <span class="c1"># use the last block_size characters</span>
             <span class="n">logits</span> <span class="o">=</span> <span class="n">logits</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>                <span class="c1"># scores of the next character</span>
             <span class="n">probs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>    <span class="c1"># scores -&gt; probabilities</span>
             <span class="n">next_id</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">multinomial</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="n">num_samples</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># choose one according to the probabilities</span>
-            <span class="n">idx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">idx</span><span class="p">,</span> <span class="n">next_id</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># add it to the text</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">ids</span><span class="p">,</span> <span class="n">next_id</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># add it to the text</span>
 
-    <span class="k">return</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 
 
 </pre></div>
 </div>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">idx[:,</span> <span class="pre">-block_size:]</span></code> takes the last <code class="docutils literal notranslate"><span class="pre">block_size</span></code> characters of the text. (A negative index counts from the end: <code class="docutils literal notranslate"><span class="pre">a[-1]</span></code> is the last element of a list <code class="docutils literal notranslate"><span class="pre">a</span></code>.) The model takes at most <code class="docutils literal notranslate"><span class="pre">block_size</span></code> characters at once.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ids[:,</span> <span class="pre">-block_size:]</span></code> takes the last <code class="docutils literal notranslate"><span class="pre">block_size</span></code> characters of the text. (A negative index counts from the end: <code class="docutils literal notranslate"><span class="pre">a[-1]</span></code> is the last element of a list <code class="docutils literal notranslate"><span class="pre">a</span></code>.) The model takes at most <code class="docutils literal notranslate"><span class="pre">block_size</span></code> characters at once.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">logits[:,</span> <span class="pre">-1,</span> <span class="pre">:]</span></code> takes the scores at the last position, which are the scores of the next character.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> adds the chosen character to the end of the text.</p></li>
 <li><p>The text given first is called the <strong>prompt</strong>, and the generated text continues from it.</p></li>
@@ -933,10 +916,11 @@ Oned, is anke walshey Thale. f giry to
 <li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">math</span></code> is added at the top (for <code class="docutils literal notranslate"><span class="pre">math.sqrt</span></code>).</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Model</span></code> part is replaced with the following. The <code class="docutils literal notranslate"><span class="pre">SelfAttention</span></code> class is the same calculation as the example above.</p>
 <ul>
-<li><p>The mask is made for <code class="docutils literal notranslate"><span class="pre">block_size</span></code> characters, and its first T x T part (<code class="docutils literal notranslate"><span class="pre">self.mask[:T,</span> <span class="pre">:T]</span></code>) is used, because the text can be shorter than <code class="docutils literal notranslate"><span class="pre">block_size</span></code> (e.g. at the start of the generation).</p></li>
+<li><p>The argument <code class="docutils literal notranslate"><span class="pre">head_size</span></code> is the size of the query, key, and value vectors. In this step it is the same as <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> (<code class="docutils literal notranslate"><span class="pre">SelfAttention(embed_dim)</span></code>); in step 5 it becomes smaller.</p></li>
 </ul>
 </li>
-<li><p>In <code class="docutils literal notranslate"><span class="pre">AttentionModel</span></code>, each character is converted to a vector of size <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> (not to the scores as in the bigram model), and the vector of its position is added. After the self-attention, the last linear layer (<code class="docutils literal notranslate"><span class="pre">head</span></code>) converts the vectors to the scores of the next character.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">AttentionModel</span></code>, each character is converted to a vector of size <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> (not to the scores as in the bigram model), and the vector of its position is added. After the self-attention, the last linear layer (<code class="docutils literal notranslate"><span class="pre">output</span></code>) converts the vectors to the scores of the next character.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p.numel()</span></code> is the number of values in the parameter <code class="docutils literal notranslate"><span class="pre">p</span></code>, so the printed sum is the number of all the parameters of the model.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 3. Model -----</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">SelfAttention</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
@@ -946,29 +930,29 @@ Oned, is anke walshey Thale. f giry to
 <span class="sd">    The mask prevents looking at the later characters (the answer to predict).</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">head_size</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">query</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>
-
-        <span class="c1"># Lower triangular matrix of 1: position t can look at positions 0, ..., t only.</span>
-        <span class="c1"># register_buffer: a tensor that is not trained but moves with model.to(device)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span><span class="s2">"mask"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tril</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">block_size</span><span class="p">,</span> <span class="n">block_size</span><span class="p">)))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">head_size</span> <span class="o">=</span> <span class="n">head_size</span>  <span class="c1"># size of the query, key, and value vectors</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">query</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">head_size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">head_size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">head_size</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-        <span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># batch size, text length, embed_dim</span>
+        <span class="n">T</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># text length</span>
         <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
         <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
         <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
 
         <span class="c1"># Attention weights: how much each position looks at the other positions</span>
-        <span class="n">weight</span> <span class="o">=</span> <span class="n">q</span> <span class="o">@</span> <span class="n">k</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">C</span><span class="p">)</span>                     <span class="c1"># [B, T, T]</span>
-        <span class="n">weight</span> <span class="o">=</span> <span class="n">weight</span><span class="o">.</span><span class="n">masked_fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mask</span><span class="p">[:</span><span class="n">T</span><span class="p">,</span> <span class="p">:</span><span class="n">T</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"-inf"</span><span class="p">))</span>  <span class="c1"># hide the later positions</span>
-        <span class="n">weight</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>                              <span class="c1"># each row sums to 1</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="n">q</span> <span class="o">@</span> <span class="n">k</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">head_size</span><span class="p">)</span>  <span class="c1"># [B, T, T]</span>
+
+        <span class="c1"># Mask: position t can look at positions 0, ..., t only</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tril</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">))</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="n">weight</span><span class="o">.</span><span class="n">masked_fill</span><span class="p">(</span><span class="n">mask</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"-inf"</span><span class="p">))</span>         <span class="c1"># hide the later positions</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>                        <span class="c1"># each row sums to 1</span>
 
         <span class="c1"># Weighted sum of the values</span>
-        <span class="k">return</span> <span class="n">weight</span> <span class="o">@</span> <span class="n">v</span>                                                   <span class="c1"># [B, T, C]</span>
+        <span class="k">return</span> <span class="n">weight</span> <span class="o">@</span> <span class="n">v</span>                                             <span class="c1"># [B, T, head_size]</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">AttentionModel</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
@@ -978,17 +962,17 @@ Oned, is anke walshey Thale. f giry to
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">token_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>     <span class="c1"># what the character is</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">position_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">block_size</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>  <span class="c1"># where the character is</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attention</span> <span class="o">=</span> <span class="n">SelfAttention</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attention</span> <span class="o">=</span> <span class="n">SelfAttention</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>  <span class="c1"># vector -&gt; scores of the next character</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
-        <span class="c1"># idx: [B, T] (integers)</span>
-        <span class="n">B</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">shape</span>
-        <span class="n">position</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">idx</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># 0, 1, ..., T-1</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
+        <span class="c1"># ids: [B, T] (IDs of the characters)</span>
+        <span class="n">B</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># 0, 1, ..., T-1</span>
 
-        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_embedding</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">position_embedding</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>  <span class="c1"># [B, T, embed_dim]</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_embedding</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">position_embedding</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>  <span class="c1"># [B, T, embed_dim]</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attention</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                                              <span class="c1"># [B, T, embed_dim]</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                                                <span class="c1"># [B, T, vocab_size]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                                              <span class="c1"># [B, T, vocab_size]</span>
 
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">AttentionModel</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
@@ -1116,60 +1100,28 @@ Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the th
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">SelfAttention</span></code> class becomes the multi-head attention. The vectors of the query, key, and value are split into <code class="docutils literal notranslate"><span class="pre">num_heads</span></code> parts, the attention is calculated for each of them, and the results are put together and passed to a linear layer (<code class="docutils literal notranslate"><span class="pre">proj</span></code>).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">SelfAttention</span></code> class is the same as step 4. The new <code class="docutils literal notranslate"><span class="pre">MultiHeadAttention</span></code> class has <code class="docutils literal notranslate"><span class="pre">num_heads</span></code> of them, each with vectors of size <code class="docutils literal notranslate"><span class="pre">embed_dim</span> <span class="pre">//</span> <span class="pre">num_heads</span></code> (= 128 // 4 = 32). Their outputs ([B, T, 32] each) are connected with <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> into [B, T, 128] and passed to a linear layer (<code class="docutils literal notranslate"><span class="pre">proj</span></code>).</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">nn.ModuleList</span></code> is a list of layers. A normal Python list cannot be used here, because PyTorch would not find (and not train) the parameters of the layers in it.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SelfAttention</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Multi-head self-attention.</span>
-
-<span class="sd">    Each character collects information from the earlier characters.</span>
-<span class="sd">    The mask prevents looking at the later characters (the answer to predict).</span>
-<span class="sd">    """</span>
+</li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MultiHeadAttention</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Several self-attentions (heads) in parallel; their outputs are put together."""</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">query</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">key</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>
+        <span class="n">head_size</span> <span class="o">=</span> <span class="n">embed_dim</span> <span class="o">//</span> <span class="n">num_heads</span>  <span class="c1"># 128 // 4 = 32</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">heads</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ModuleList</span><span class="p">([</span><span class="n">SelfAttention</span><span class="p">(</span><span class="n">head_size</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_heads</span><span class="p">)])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">proj</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>
 
-        <span class="c1"># Lower triangular matrix of 1: position t can look at positions 0, ..., t only.</span>
-        <span class="c1"># register_buffer: a tensor that is not trained but moves with model.to(device)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">register_buffer</span><span class="p">(</span><span class="s2">"mask"</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">tril</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">block_size</span><span class="p">,</span> <span class="n">block_size</span><span class="p">)))</span>
-
     <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
-        <span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">C</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>  <span class="c1"># batch size, text length, embed_dim</span>
-        <span class="n">H</span> <span class="o">=</span> <span class="n">num_heads</span>
-
-        <span class="c1"># Split into heads: [B, T, C] -&gt; [B, H, T, C/H]</span>
-        <span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">query</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">C</span> <span class="o">//</span> <span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">key</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">C</span> <span class="o">//</span> <span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">C</span> <span class="o">//</span> <span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-
-        <span class="c1"># Attention weights: how much each position looks at the other positions</span>
-        <span class="n">weight</span> <span class="o">=</span> <span class="n">q</span> <span class="o">@</span> <span class="n">k</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">C</span> <span class="o">//</span> <span class="n">H</span><span class="p">)</span>                <span class="c1"># [B, H, T, T]</span>
-        <span class="n">weight</span> <span class="o">=</span> <span class="n">weight</span><span class="o">.</span><span class="n">masked_fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">mask</span><span class="p">[:</span><span class="n">T</span><span class="p">,</span> <span class="p">:</span><span class="n">T</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"-inf"</span><span class="p">))</span>  <span class="c1"># hide the later positions</span>
-        <span class="n">weight</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">weight</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>                              <span class="c1"># each row sums to 1</span>
-
-        <span class="c1"># Weighted sum of the values</span>
-        <span class="n">out</span> <span class="o">=</span> <span class="n">weight</span> <span class="o">@</span> <span class="n">v</span>                                <span class="c1"># [B, H, T, C/H]</span>
-        <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span>      <span class="c1"># put the heads together: [B, T, C]</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">head</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">heads</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># [B, T, embed_dim]</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">proj</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>With B = 64 (batch size), T = 64 (text length), C = <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> = 128, and H = <code class="docutils literal notranslate"><span class="pre">num_heads</span></code> = 4, the shapes change as follows. After <code class="docutils literal notranslate"><span class="pre">transpose</span></code>, the heads are treated like a batch, so the attention is calculated for each head separately.</p></li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>q = self.query(x)    [64, 64, 128]     [B, T, C]
-  ↓ view             [64, 64, 4, 32]   split into 4 heads of 32
-  ↓ transpose(1, 2)  [64, 4, 64, 32]   [B, H, T, C/H]
-weight               [64, 4, 64, 64]   weights of each head
-out = weight @ v     [64, 4, 64, 32]
-  ↓ transpose(1, 2)  [64, 64, 4, 32]
-  ↓ reshape          [64, 64, 128]     the heads are put together
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">Block</span></code> class is the Transformer block in the above figure.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">Block</span></code> class is the Transformer block in the above figure. The MLP has two linear layers; the hidden layer is 4 times larger than <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> (512), as in the original Transformer.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Block</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Transformer block: self-attention + MLP, each with a skip connection."""</span>
@@ -1177,7 +1129,7 @@ out = weight @ v     [64, 4, 64, 32]
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">norm1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">attention</span> <span class="o">=</span> <span class="n">SelfAttention</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attention</span> <span class="o">=</span> <span class="n">MultiHeadAttention</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">norm2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">mlp</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
             <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">embed_dim</span><span class="p">),</span>
@@ -1195,7 +1147,7 @@ out = weight @ v     [64, 4, 64, 32]
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">Transformer</span></code> class is the whole model. Compared with <code class="docutils literal notranslate"><span class="pre">AttentionModel</span></code> of step 4, the self-attention is replaced with <code class="docutils literal notranslate"><span class="pre">num_layers</span></code> blocks, and the layer normalization is added before the last linear layer.</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">nn.Sequential(*blocks)</span></code> connects the blocks in the list in order. (<code class="docutils literal notranslate"><span class="pre">*</span></code> passes the items of the list one by one.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nn.ModuleList</span></code> is the list of layers (see <code class="docutils literal notranslate"><span class="pre">MultiHeadAttention</span></code> above). In <code class="docutils literal notranslate"><span class="pre">forward</span></code>, the blocks are applied one by one.</p></li>
 </ul>
 </li>
 </ul>
@@ -1206,22 +1158,20 @@ out = weight @ v     [64, 4, 64, 32]
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">token_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>     <span class="c1"># what the character is</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">position_embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">block_size</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span>  <span class="c1"># where the character is</span>
-        <span class="n">blocks</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_layers</span><span class="p">):</span>
-            <span class="n">blocks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Block</span><span class="p">())</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">blocks</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ModuleList</span><span class="p">([</span><span class="n">Block</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num_layers</span><span class="p">)])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">norm</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">embed_dim</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">)</span>  <span class="c1"># vector -&gt; scores of the next character</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
-        <span class="c1"># idx: [B, T] (integers)</span>
-        <span class="n">B</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">shape</span>
-        <span class="n">position</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">idx</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># 0, 1, ..., T-1</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ids</span><span class="p">):</span>
+        <span class="c1"># ids: [B, T] (IDs of the characters)</span>
+        <span class="n">B</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="n">ids</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">position</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># 0, 1, ..., T-1</span>
 
-        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_embedding</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">position_embedding</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>  <span class="c1"># [B, T, embed_dim]</span>
-        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                                                 <span class="c1"># [B, T, embed_dim]</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_embedding</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">position_embedding</span><span class="p">(</span><span class="n">position</span><span class="p">)</span>  <span class="c1"># [B, T, embed_dim]</span>
+        <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">block</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                                                   <span class="c1"># [B, T, embed_dim]</span>
         <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                                                <span class="c1"># [B, T, vocab_size]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">output</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                                              <span class="c1"># [B, T, vocab_size]</span>
 
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">Transformer</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
@@ -1230,7 +1180,7 @@ out = weight @ v     [64, 4, 64, 32]
 </pre></div>
 </div>
 <ul>
-<li><p>The other parts are the same as step 4 (500 characters are generated instead of 300). Execute the script. It takes about 5 minutes with CPU, and is much faster with GPU.</p>
+<li><p>The other parts are the same as step 4 (500 characters are generated instead of 300). Execute the script. It takes about 6 minutes with CPU, and is much faster with GPU.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen05.py
 </pre></div>
 </div>
@@ -1239,22 +1189,22 @@ out = weight @ v     [64, 4, 64, 32]
 </ul>
 <div class="wrap highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
 Number of parameters: 620483
-Step 1/3000: train loss = 3.919, test loss = 3.921
-Step 500/3000: train loss = 1.445, test loss = 1.478
-Step 1000/3000: train loss = 1.234, test loss = 1.273
-Step 1500/3000: train loss = 1.125, test loss = 1.166
-Step 2000/3000: train loss = 1.071, test loss = 1.153
-Step 2500/3000: train loss = 1.044, test loss = 1.114
-Step 3000/3000: train loss = 1.002, test loss = 1.088
+Step 1/3000: train loss = 3.921, test loss = 3.922
+Step 500/3000: train loss = 1.446, test loss = 1.479
+Step 1000/3000: train loss = 1.231, test loss = 1.269
+Step 1500/3000: train loss = 1.129, test loss = 1.169
+Step 2000/3000: train loss = 1.072, test loss = 1.151
+Step 2500/3000: train loss = 1.045, test loss = 1.110
+Step 3000/3000: train loss = 1.005, test loss = 1.084
 --------------------------------------------------
 
 
-Once upon a time there was a little girl named Amy and of a frog with a class. One day, a long boy named Tim. The made little fish their room. They wanted to help his friends, he said, "What is his icy talked good." The girl laughed. Tim called his restor and said, "Peplie you fol the cake. I was a silver!"
-Mom says and stuck Ben pat into the behind fly did not legd to cat and leaves, of fun. Lily was clapped to the far. Grandma poke the green went out away: I smart and dog!" They says. The old
+Once upon a time things. One day, there was a longlace of a pond of a box. The fat took a rock boy. The dog was very happy and said, "You're playing. I can give the true and her form to dim. I am Tandy taning good bite. The old them. The calerar and said fancy laughed. Tim laughed and careful. Tom did not want to him, she would reple invite turn drove if I is good dry. But But, they thought Yevi would clap content. Zoom. Grandmy played for their back!"
+The cat smiled and looked for her mom. Tim
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The loss becomes much lower. The text starts with “Once upon a time” like the stories, names such as Amy, Tim, Ben, and Lily appear, and most of the words are correct English words. However, the sentences often have no meaning, and some words are wrong (e.g. “restor” and “legd”).</p></li>
+<li><p>The loss becomes much lower. The text starts with “Once upon a time” like the stories, names such as Tim and Tom appear, and most of the words are correct English words. However, the sentences often have no meaning, and some words are wrong (e.g. “longlace” and “calerar”).</p></li>
 <li><p>The results of the three models are summarized as follows. Only the <code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Model</span></code> part of the program is different among them.</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -1280,13 +1230,12 @@ Mom says and stuck Ben pat into the behind fly did not legd to cat and leaves, o
 <tr class="row-even"><td><p>5</p></td>
 <td><p>Transformer</p></td>
 <td><p>620,483</p></td>
-<td><p>1.09</p></td>
+<td><p>1.08</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <ul class="simple">
-<li><p>The results in this page were obtained with CPU. The generated text depends on the environment (CPU or GPU, version of PyTorch), so yours will be different.</p></li>
 <li><p>Note that the model has only about 0.6 million parameters and learned from the text of 1 MB. The large language models have more than billions of parameters and learn from far larger text, but the basic mechanism is the same.</p></li>
 </ul>
 </section>
@@ -1408,8 +1357,13 @@ BOT: You are welcome!
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">5.</span> <span class="pre">Generation</span></code> part is replaced with the chat.</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">reply</span></code> is almost the same as <code class="docutils literal notranslate"><span class="pre">generate</span></code> of step 5, but it stops at the end of the line, because the answer of the bot is one line.</p></li>
-<li><p>The character with the highest score is chosen (<code class="docutils literal notranslate"><span class="pre">torch.argmax</span></code>), instead of the random choice. With the random choice, the bot sometimes chose a wrong character. For example, to the question about France, it once said “The capital of Brazil is Brasilia.”</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reply</span></code> is similar to <code class="docutils literal notranslate"><span class="pre">generate</span></code> of step 5. The differences are:</p>
+<ol class="arabic simple">
+<li><p>It takes the character with the highest score (<code class="docutils literal notranslate"><span class="pre">torch.argmax</span></code>) instead of a random choice, so the softmax is not needed. With the random choice, the bot sometimes chose a wrong character: asked about France, it once said “The capital of Brazil is Brasilia.” (<code class="docutils literal notranslate"><span class="pre">keepdim=True</span></code> keeps the shape [1, 1], the same as the output of <code class="docutils literal notranslate"><span class="pre">torch.multinomial</span></code>, so <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> works as before.)</p></li>
+<li><p>It stops at the end of the line, because the answer of the bot is one line (100 characters at most).</p></li>
+<li><p>It returns only the new part of the text (the answer): the first <code class="docutils literal notranslate"><span class="pre">len(history)</span></code> characters are removed.</p></li>
+</ol>
+</li>
 <li><p><code class="docutils literal notranslate"><span class="pre">history</span></code> keeps the conversation in the same format as <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>. The input of the user and <code class="docutils literal notranslate"><span class="pre">BOT:</span> </code> are added to it, and the model continues it.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">input()</span></code> shows a box to type in, both in Google Colab and in the terminal.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">True:</span></code> repeats until <code class="docutils literal notranslate"><span class="pre">break</span></code> (see <a class="reference internal" href="if_for.html"><span class="std std-doc">If, for, and while</span></a>). The chat ends when an empty line is entered.</p></li>
@@ -1421,20 +1375,18 @@ BOT: You are welcome!
 <span class="k">def</span><span class="w"> </span><span class="nf">reply</span><span class="p">(</span><span class="n">history</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Generate the answer of the bot: the next characters until the end of the line."""</span>
     <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
-    <span class="n">idx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">history</span><span class="p">)],</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># [1, T]</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">encode</span><span class="p">(</span><span class="n">history</span><span class="p">)],</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># [1, T]</span>
 
     <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
         <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>                         <span class="c1"># 100 characters at most</span>
-            <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">idx</span><span class="p">[:,</span> <span class="o">-</span><span class="n">block_size</span><span class="p">:])</span>     <span class="c1"># use the last block_size characters</span>
+            <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">ids</span><span class="p">[:,</span> <span class="o">-</span><span class="n">block_size</span><span class="p">:])</span>     <span class="c1"># use the last block_size characters</span>
             <span class="n">logits</span> <span class="o">=</span> <span class="n">logits</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>                <span class="c1"># scores of the next character</span>
             <span class="n">next_id</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># choose the character with the highest score</span>
-            <span class="k">if</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">([</span><span class="n">next_id</span><span class="o">.</span><span class="n">item</span><span class="p">()])</span> <span class="o">==</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">decode</span><span class="p">([</span><span class="n">next_id</span><span class="o">.</span><span class="n">item</span><span class="p">()])</span> <span class="o">==</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
                 <span class="k">break</span>                                <span class="c1"># the answer ends at the end of the line</span>
-            <span class="n">idx</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">idx</span><span class="p">,</span> <span class="n">next_id</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># add it to the text</span>
-            <span class="n">answer</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">next_id</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">ids</span><span class="p">,</span> <span class="n">next_id</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># add it to the text</span>
 
-    <span class="k">return</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">answer</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())[</span><span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">):]</span>   <span class="c1"># only the new part (the answer)</span>
 
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
@@ -1444,7 +1396,7 @@ BOT: You are welcome!
     <span class="n">user</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"USER: "</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">user</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
         <span class="k">break</span>
-    <span class="n">user</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">user</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">chars</span><span class="p">])</span>  <span class="c1"># remove the characters the bot does not know</span>
+    <span class="n">user</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">user</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chars</span><span class="p">])</span>  <span class="c1"># remove the characters the bot does not know</span>
     <span class="n">history</span> <span class="o">+=</span> <span class="s2">"USER: "</span> <span class="o">+</span> <span class="n">user</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">BOT: "</span>
     <span class="n">answer</span> <span class="o">=</span> <span class="n">reply</span><span class="p">(</span><span class="n">history</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"BOT: "</span> <span class="o">+</span> <span class="n">answer</span><span class="p">)</span>
@@ -1452,7 +1404,7 @@ BOT: You are welcome!
 </pre></div>
 </div>
 <ul>
-<li><p>Execute the script. It takes about 11 minutes with CPU, and is much faster with GPU.</p>
+<li><p>Execute the script. It takes about 13 minutes with CPU, and is much faster with GPU.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen06.py
 </pre></div>
 </div>
@@ -1461,13 +1413,13 @@ BOT: You are welcome!
 </ul>
 <div class="wrap highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
 Number of parameters: 626876
-Step 1/3000: train loss = 3.620, test loss = 3.614
+Step 1/3000: train loss = 3.626, test loss = 3.621
 Step 500/3000: train loss = 0.272, test loss = 0.280
-Step 1000/3000: train loss = 0.235, test loss = 0.225
-Step 1500/3000: train loss = 0.189, test loss = 0.201
-Step 2000/3000: train loss = 0.187, test loss = 0.197
-Step 2500/3000: train loss = 0.183, test loss = 0.195
-Step 3000/3000: train loss = 0.177, test loss = 0.193
+Step 1000/3000: train loss = 0.234, test loss = 0.225
+Step 1500/3000: train loss = 0.192, test loss = 0.205
+Step 2000/3000: train loss = 0.187, test loss = 0.196
+Step 2500/3000: train loss = 0.183, test loss = 0.196
+Step 3000/3000: train loss = 0.176, test loss = 0.194
 --------------------------------------------------
 Talk to the bot. Enter an empty line to finish.
 USER: hi
@@ -1485,7 +1437,7 @@ BOT: The capital of France is Paris.
 USER: what sound does a cat make?
 BOT: A cat says meow.
 USER: tell me a joke
-BOT: Nice to meet you, Xjoke!
+BOT: Nice to meet you, Rjoke!
 USER: thank you
 BOT: You are welcome!
 </pre></div>
@@ -1499,9 +1451,9 @@ BOT: You are welcome!
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>USER: hello
 BOT: Hello! How can I help you?
 USER: my name is Mika
-BOT: Nice to meet you, Mike!
+BOT: Nice to meet you, Mika!
 USER: what color is a banana?
-BOT: A banana is yellow.
+BOT: A bananana is yellow.
 USER: do you like ramen?
 BOT: Yes! I love ramen.
 USER: what is the capital of Germany?
@@ -1511,9 +1463,9 @@ BOT: Your name is Berlin.
 </pre></div>
 </div>
 <ul class="simple">
-<li><p><strong>New words</strong>: <code class="docutils literal notranslate"><span class="pre">Mika</span></code> is not in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>, and the bot wrote <code class="docutils literal notranslate"><span class="pre">Mike</span></code>, a name in the data. The bot learned to copy names to some extent (thanks to the random names), but not perfectly. Names such as <code class="docutils literal notranslate"><span class="pre">Ken</span></code> and <code class="docutils literal notranslate"><span class="pre">Yuki</span></code>, which are in the data, are almost always correct.</p></li>
+<li><p><strong>New words</strong>: <code class="docutils literal notranslate"><span class="pre">Mika</span></code> is not in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>. The bot copied it correctly here, but in another conversation it answered <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">name</span> <span class="pre">is</span> <span class="pre">Miks.</span></code>, and it wrote <code class="docutils literal notranslate"><span class="pre">Daike</span></code> for <code class="docutils literal notranslate"><span class="pre">Daisuke</span></code>. The bot learned to copy names to some extent (thanks to the random names), but not perfectly. Names such as <code class="docutils literal notranslate"><span class="pre">Ken</span></code> and <code class="docutils literal notranslate"><span class="pre">Yuki</span></code>, which are in the data, are almost always correct. Even a known word can be wrong, as in <code class="docutils literal notranslate"><span class="pre">bananana</span></code>.</p></li>
 <li><p><strong>Length of the text</strong>: the model looks at the last <code class="docutils literal notranslate"><span class="pre">block_size</span></code> = 128 characters only. When <code class="docutils literal notranslate"><span class="pre">what</span> <span class="pre">is</span> <span class="pre">my</span> <span class="pre">name?</span></code> was asked, the line with the name was already out of the 128 characters, so the bot could not find it. Large language models also have such a limit (called the <em>context length</em>), but it is much longer (tens of thousands of tokens or more).</p></li>
-<li><p>The results in this page were obtained with CPU. The bot always chooses the character with the highest score, so the same question gets the same answer, but the answers may be different in other environments.</p></li>
+<li><p>The bot always chooses the character with the highest score, so the same question always gets the same answer in your environment, but it may be different from this page.</p></li>
 </ul>
 </section>
 </section>
@@ -1571,10 +1523,8 @@ BOT: Your name is Berlin.
 <li><p>Change <code class="docutils literal notranslate"><span class="pre">block_size</span></code> to a small value (e.g. 4). The model can look at fewer characters, so the text becomes poor.</p></li>
 <li><p>Remove <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">self.position_embedding(position)</span></code> in <code class="docutils literal notranslate"><span class="pre">textgen04.py</span></code>. The loss becomes close to that of step 3, which shows that the order of the characters is important.</p></li>
 <li><p>Use other text you like instead of <code class="docutils literal notranslate"><span class="pre">data/stories.txt</span></code>. You can also change <code class="docutils literal notranslate"><span class="pre">num_characters</span></code> in <code class="docutils literal notranslate"><span class="pre">data/make_stories.py</span></code> to use more stories.</p></li>
-<li><p>Add your own topics to <code class="docutils literal notranslate"><span class="pre">data/make_chat.py</span></code>, make <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> again, and train the chatbot of step 6. In Google Colab, <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> is made again as follows (in the terminal, <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">make_chat.py</span></code> in the <code class="docutils literal notranslate"><span class="pre">data</span></code> directory).</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%cd data
-!python make_chat.py
-%cd ..
+<li><p>Add your own topics to <code class="docutils literal notranslate"><span class="pre">data/make_chat.py</span></code>, make <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> again, and train the chatbot of step 6. In Google Colab, <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> is made again by the following line (<code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">data</span> <span class="pre">&amp;&amp;</span> <span class="pre">python</span> <span class="pre">make_chat.py</span></code> moves to <code class="docutils literal notranslate"><span class="pre">data</span></code> and then runs the script; the directory of the notebook is not changed). On your own computer, run the same command (without <code class="docutils literal notranslate"><span class="pre">!</span></code>) in the terminal, and then go back to the <code class="docutils literal notranslate"><span class="pre">transformer</span></code> directory by <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">..</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>!cd data &amp;&amp; python make_chat.py
 </pre></div>
 </div>
 </li>

@@ -28,31 +28,18 @@ print(x + 10)    # add 10 to every element
 
 ## Device (CPU / GPU)
 * PyTorch can run on CPU or GPU. GPU is much faster for training.
+* The following line gives `"cuda"` (GPU) when GPU is available, and `"cpu"` otherwise. The scripts of this tutorial use it.
 
 ```python
 import torch
 from torch import nn
 
-# Check available device
-if torch.cuda.is_available():
-    device = "cuda"           # NVIDIA GPU
-elif torch.backends.mps.is_available():
-    device = "mps"            # Apple Silicon GPU
-else:
-    device = "cpu"
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(device)
 
 # Move tensor/model to device
-x = torch.tensor([1.0, 2.0])
-model = nn.Linear(2, 1)       # a small model, as an example
-x = x.to(device)
-model = model.to(device)
-```
-
-* In the scripts of this tutorial, the following short form is used. It means `"cuda"` when GPU is available, and `"cpu"` otherwise.
-
-```python
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+x = torch.tensor([1.0, 2.0]).to(device)
+model = nn.Linear(2, 1).to(device)   # a small model, as an example
 ```
 
 ## nn.Module (defining models)
@@ -85,6 +72,8 @@ print(y.shape)          # -> torch.Size([4, 1])
 * For simple networks, you can use `nn.Sequential` to stack layers.
 
 ```python
+from torch import nn
+
 model = nn.Sequential(
     nn.Linear(10, 5),
     nn.ReLU(),
@@ -126,10 +115,6 @@ prediction = torch.tensor([0.9, 0.2])  # probabilities of "real" given by the mo
 target = torch.tensor([1.0, 0.0])      # labels: 1 (real), 0 (fake)
 # The loss is small when the prediction is close to the label
 print(bce_loss(prediction, target))    # tensor(0.1643)
-
-# The same loss including Sigmoid inside
-# The input is the raw output (logit) without Sigmoid
-bce_logits_loss = nn.BCEWithLogitsLoss()
 
 # For regression (pixel-wise difference)
 l1_loss = nn.L1Loss()
@@ -190,7 +175,6 @@ loader = DataLoader(dataset, batch_size=2, shuffle=True)
 for batch_x, batch_y in loader:
     print(batch_x, batch_y)
 ```
-* Common options: `batch_size`, `shuffle`, `num_workers`, `drop_last`.
 
 
 ## torch.no_grad()
@@ -273,3 +257,25 @@ print(dataset[0])
 ```
 
 * The `__len__` and `__getitem__` methods are what `DataLoader` uses internally.
+
+## Running the scripts of the following pages
+* The pages [GAN basics](./gan_basic.md), [GAN advanced](./gan_advanced.md) and [Transformer](./transformer.md) make a program **step by step**. The script of each step (e.g. `mnist_gan01.py`, `mnist_gan02.py`, ...) is the previous script with one part added or changed. Each script can be executed by itself.
+* Only this part is shown in the pages. It does not work when only it is pasted into a code cell, so execute the whole script with `%run`. (The small examples in the pages can be executed by themselves.)
+* The first scripts end with a short part named `Check`, which shows the result of that step. The next step replaces it.
+* In Google Colab:
+  - To use GPU, choose the GPU runtime **before** downloading the repository (see [Environment setup](./setup.md)). Changing the runtime later deletes the downloaded files.
+  - Download the repository once, move to the directory of the page (`gan` or `transformer`), and execute the scripts:
+    ```
+    !git clone https://github.com/ishikawa-group/python-basic-tutorial.git
+    %cd python-basic-tutorial/gan
+    %run mnist_gan01.py
+    ```
+  - If the repository is already downloaded, only move to the directory, e.g. `%cd /content/python-basic-tutorial/gan`.
+* On your own computer, run the following commands in the terminal, then execute the scripts like `python mnist_gan01.py`. The images are shown in a window; close the window to continue.
+  ```bash
+  git clone https://github.com/ishikawa-group/python-basic-tutorial.git
+  cd python-basic-tutorial
+  pip install -r requirements.txt
+  cd gan          # or: cd transformer
+  ```
+* The printed values, images and times in the pages come from one run on a CPU with 4 cores. The CPU of Google Colab may be slower. Your values can be different: they depend on the random numbers, on CPU or GPU, and on the version of PyTorch.

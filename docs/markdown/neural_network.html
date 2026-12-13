@@ -207,12 +207,15 @@
 <li class="toctree-l1"><a class="reference internal" href="function.html">Functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="class.html">Class</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
+<p class="caption" role="heading"><span class="caption-text">Deep learning basics</span></p>
 <ul class="current">
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Neural network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gan_advanced.html">Generative adversarial network (advanced)</a></li>
 </ul>
@@ -357,28 +360,6 @@ abruptly, which can make gradient descent bounce around). However, in practice, 
 <li><p>Here, <span class="math notranslate nohighlight">\(y_i\)</span> is the actual class label (e.g. 0 or 1) obtained from the labeled data. <span class="math notranslate nohighlight">\(p(y_i)\)</span> is the probability of that class, calculated from the model. When <span class="math notranslate nohighlight">\(p(y_i)\)</span> is close to <span class="math notranslate nohighlight">\(y_i\)</span>, the BCE loss is small.</p></li>
 </ul>
 </section>
-<section id="bce-with-logits">
-<h3>BCE with Logits<a class="headerlink" href="#bce-with-logits" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>In practice, BCE loss is often combined with a sigmoid activation in a single operation called <strong>BCE with Logits</strong>.</p></li>
-<li><p>Instead of applying sigmoid to get probabilities first, then computing BCE, we pass the raw output (logits) directly:</p></li>
-</ul>
-<div class="math-wrapper docutils container">
-<div class="math notranslate nohighlight">
-\[\text{BCEWithLogits}(z, y) = -\frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left\{ y_i \ln(\sigma(z_i)) + (1-y_i)\ln
-(1-\sigma
-(z_i)) \right\}\]</div>
-</div>
-<p>where <span class="math notranslate nohighlight">\(z_i\)</span> is the raw output (logit) and <span class="math notranslate nohighlight">\(\sigma(z) = 1/(1+\exp(-z))\)</span> is the sigmoid function.</p>
-<ul class="simple">
-<li><p>Benefits of using BCE with Logits:</p>
-<ul>
-<li><p><strong>Numerical stability</strong>: Combines log and sigmoid operations to avoid overflow/underflow</p></li>
-<li><p><strong>Efficiency</strong>: Single operation instead of two separate steps</p></li>
-</ul>
-</li>
-</ul>
-</section>
 </section>
 <section id="convolutional-neural-networks">
 <h2>Convolutional Neural Networks<a class="headerlink" href="#convolutional-neural-networks" title="Link to this heading">¶</a></h2>
@@ -478,6 +459,7 @@ structured grid data, such as images.</p></li>
 <ul class="simple">
 <li><p><strong>Overfitting</strong> occurs when a model learns the training data too well, including its noise and specific details, rather than learning general patterns.</p></li>
 <li><p>An overfitted model performs very well on training data but poorly on new, unseen data.</p></li>
+<li><p>To find overfitting, a part of the data (the <strong>test data</strong>) is not used for the training, and the model is checked with it.</p></li>
 <li><p><strong>Signs of overfitting</strong>:</p>
 <ul>
 <li><p>Training loss decreases but validation/test loss increases</p></li>
@@ -624,7 +606,6 @@ y_i = \gamma \hat{x}_i + \beta
 <li><a class="reference internal" href="#backpropagation">Backpropagation</a></li>
 <li><a class="reference internal" href="#activation-function">Activation function</a></li>
 <li><a class="reference internal" href="#loss-function">Loss function</a></li>
-<li><a class="reference internal" href="#bce-with-logits">BCE with Logits</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#convolutional-neural-networks">Convolutional Neural Networks</a><ul>

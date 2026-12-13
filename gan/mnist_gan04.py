@@ -1,7 +1,7 @@
 # GAN for MNIST, step 4: step 3 + training (complete program)
 import torch
-import torch.nn as nn
-import torch.optim as optim
+from torch import nn
+from torch.optim import Adam
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 import matplotlib.pyplot as plt
@@ -25,7 +25,7 @@ transform = transforms.Compose([
     transforms.Normalize((0.5,), (0.5,)),
 ])
 train_dataset = datasets.MNIST(root="./data", train=True, download=True, transform=transform)
-dataloader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 
 
 def show_images(images, title):
@@ -86,9 +86,9 @@ discriminator = Discriminator().to(device)
 
 # ----- 5. Loss function and optimizers -----
 # Binary Cross Entropy (BCE) loss: how far the output of D is from the label (1: real, 0: fake)
-criterion = nn.BCELoss()
-optimizer_g = optim.Adam(generator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
-optimizer_d = optim.Adam(discriminator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+bce_loss = nn.BCELoss()
+optimizer_g = Adam(generator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+optimizer_d = Adam(discriminator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
 
 # The same noise is used before and after the training, to see the change
 fixed_noise = torch.randn(16, latent_dim).to(device)
@@ -96,31 +96,25 @@ show_images(generator(fixed_noise), "Generated images (before training)")
 
 # ----- 6. Training loop -----
 for epoch in range(epochs):
-    for real_images, _ in dataloader:
-        batch_size_current = real_images.size(0)  # 64 (32 in the last batch)
-        real_images = real_images.view(batch_size_current, -1).to(device)
-        labels_real = torch.ones(batch_size_current, 1).to(device)   # 1: real
-        labels_fake = torch.zeros(batch_size_current, 1).to(device)  # 0: fake
-
-        # --- Step A: train the Discriminator ---
-        # Goal: D outputs 1 for the real images and 0 for the fake images
-        noise = torch.randn(batch_size_current, latent_dim).to(device)
+    for real_images, _ in train_loader:
+        real_images = real_images.view(-1, image_dim).to(device)      # [64, 1, 28, 28] -> [64, 784]
+        noise = torch.randn(len(real_images), latent_dim).to(device)  # one noise for each real image
         fake_images = generator(noise)
 
-        loss_real = criterion(discriminator(real_images), labels_real)
-        loss_fake = criterion(discriminator(fake_images.detach()), labels_fake)
+        # --- Train the Discriminator ---
+        pred_real = discriminator(real_images)
+        pred_fake = discriminator(fake_images.detach())
+        loss_real = bce_loss(pred_real, torch.ones_like(pred_real))   # real -> 1
+        loss_fake = bce_loss(pred_fake, torch.zeros_like(pred_fake))  # fake -> 0
         loss_d = loss_real + loss_fake
 
         optimizer_d.zero_grad()
         loss_d.backward()
         optimizer_d.step()
 
-        # --- Step B: train the Generator ---
-        # Goal: D outputs 1 (real) for the fake images
-        noise = torch.randn(batch_size_current, latent_dim).to(device)
-        fake_images = generator(noise)
-
-        loss_g = criterion(discriminator(fake_images), labels_real)
+        # --- Train the Generator ---
+        pred_fake = discriminator(fake_images)
+        loss_g = bce_loss(pred_fake, torch.ones_like(pred_fake))      # want D to say "real"
 
         optimizer_g.zero_grad()
         loss_g.backward()

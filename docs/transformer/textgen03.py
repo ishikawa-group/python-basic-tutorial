@@ -19,29 +19,22 @@ print(f"Using device: {device}")
 with open("data/stories.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
     text = f.read()
 
-
-class Tokenizer:
-    """Convert a string to a list of integers (encode), and back (decode)."""
-
-    def __init__(self, text):
-        self.chars = sorted(set(text))    # all the characters used in the text
-        self.vocab_size = len(self.chars)
-        self.char_to_id = {}
-        for i, c in enumerate(self.chars):
-            self.char_to_id[c] = i
-
-    def encode(self, string):
-        return [self.char_to_id[c] for c in string]
-
-    def decode(self, ids):
-        return "".join([self.chars[i] for i in ids])
+chars = sorted(set(text))   # all the characters used in the text
+vocab_size = len(chars)     # Number of kinds of the characters
 
 
-tokenizer = Tokenizer(text)
-vocab_size = tokenizer.vocab_size  # Number of kinds of the characters
+def encode(string):
+    """String -> list of integers (the position of each character in chars)."""
+    return [chars.index(c) for c in string]
+
+
+def decode(ids):
+    """List of integers -> string."""
+    return "".join([chars[i] for i in ids])
+
 
 # The whole text as integers: the first 90% is for the training, the last 10% is for the test
-data = torch.tensor(tokenizer.encode(text))
+data = torch.tensor(encode(text))
 n = int(0.9 * len(data))
 train_data, test_data = data[:n], data[n:]
 
@@ -70,9 +63,9 @@ class BigramModel(nn.Module):
         super().__init__()
         self.table = nn.Embedding(vocab_size, vocab_size)
 
-    def forward(self, idx):
-        # idx: [B, T] (integers) -> logits: [B, T, vocab_size]
-        return self.table(idx)
+    def forward(self, ids):
+        # ids: [B, T] (IDs of the characters) -> logits: [B, T, vocab_size]
+        return self.table(ids)
 
 
 model = BigramModel().to(device)
@@ -116,17 +109,17 @@ for step in range(1, steps + 1):
 def generate(prompt, length):
     """Generate text by predicting the next character again and again."""
     model.eval()
-    idx = torch.tensor([tokenizer.encode(prompt)], device=device)  # [1, T]
+    ids = torch.tensor([encode(prompt)], device=device)  # [1, T]
 
     with torch.no_grad():
         for _ in range(length):
-            logits = model(idx[:, -block_size:])     # use the last block_size characters
+            logits = model(ids[:, -block_size:])     # use the last block_size characters
             logits = logits[:, -1, :]                # scores of the next character
             probs = torch.softmax(logits, dim=-1)    # scores -> probabilities
             next_id = torch.multinomial(probs, num_samples=1)  # choose one according to the probabilities
-            idx = torch.cat([idx, next_id], dim=1)   # add it to the text
+            ids = torch.cat([ids, next_id], dim=1)   # add it to the text
 
-    return tokenizer.decode(idx[0].tolist())
+    return decode(ids[0].tolist())
 
 
 print("-" * 50)

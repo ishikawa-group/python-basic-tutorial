@@ -6,8 +6,7 @@
   - The Discriminator looks at **the pair** of a grayscale image and a color image, and judges if the color image is real or made by the Generator.
 
 ## Building the program step by step
-* As in the GAN basics page, we make the program **little by little**, in seven steps.
-* The script of each step can be executed by itself, so you can see what each part does before going to the next step.
+* As in the GAN basics page, we make the program **little by little**, in seven steps (see [Running the scripts](./pytorch.md#running-the-scripts-of-the-following-pages)).
 
 | Step | Script | What is added or changed | What you see |
 |------|--------|--------------------------|--------------|
@@ -33,28 +32,21 @@
 
 * In steps 1-4, we make a complete program with simple networks. It already colorizes images, but not well.
 * In steps 5-7, **one part is improved in each step**, so you can see the effect of each technique.
-* The scripts of steps 1-3 end with a short part named `Check`, which shows the result of that step. It is replaced in the next step.
-* Only the new part of each script is shown in this page. The whole scripts are in the [gan](https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan) directory of the repository.
-* The code from the scripts does not work when only it is pasted into a code cell. Execute the whole script with `%run` as shown below. (The small examples, such as that of `Conv2d`, can be executed by themselves.)
 
 ### Preparation
 * The images in `gan/data/HFAF-small` are used. This is a subset of the [HFAF dataset](https://github.com/VickkiMars/HFAF-dataset), made with `data/download_hfaf.py` and `data/hfaf_subset.py`.
-* To run the scripts in Google Colab, execute them in the `gan` directory (see [the GAN basics page](./gan_basic.md) for downloading the repository and moving to the `gan` directory).
+* The training in steps 4-7 is much faster with GPU. To use GPU in Google Colab, choose the GPU runtime **before** downloading the repository (see [Environment setup](./setup.md)). Changing the runtime later deletes the downloaded files.
+* Download the repository as in [the GAN basics page](./gan_basic.md), then execute the scripts in the [gan](https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan) directory. In Google Colab:
   ```
+  %cd /content/python-basic-tutorial/gan
   %run coloring01.py
   ```
-* The training in steps 4-7 is much faster with GPU, so choose the GPU runtime beforehand (see [Environment setup](./setup.md)).
-* The times written in this page were measured with a CPU of 4 cores. The CPU of Google Colab may be slower.
-* On your own computer, do the following in the terminal. The images are shown in a window; close the window to continue.
-  ```bash
-  cd python-basic-tutorial/gan
-  python coloring01.py
-  ```
+* The printed values and images in this page come from one run with CPU. Your values can be a little different.
 
 ## Step 1: Dataset
 * First, we only prepare the dataset: pairs of a grayscale image (input of the Generator) and a color image (the answer).
-* Both are made from the same image file. The images are resized to 64x64 pixels, and the pixel values are converted to [-1, 1] as in the GAN basics page.
-* A color image has 3 channels (red, green, blue), and a grayscale image has 1 channel.
+* Both are made from the same image file. A color image has 3 channels (red, green, blue), and a grayscale image has 1 channel.
+* One `transform` is used for both images. It is the same as in the GAN basics page (the pixel values are converted to [-1, 1]), and `Resize` makes the images 64x64 pixels.
 
 ```{literalinclude} ../gan/coloring01.py
 :language: python
@@ -63,6 +55,7 @@
 ```
 
 * To use our own images, we make a class that inherits `Dataset` of PyTorch. It needs two methods: `__len__` returns the number of data, and `__getitem__` returns the data of the given index.
+  - In `__getitem__`, `image.convert("L")` of PIL makes the grayscale image ("L" is the name of the grayscale mode in PIL).
 
 ```{literalinclude} ../gan/coloring01.py
 :language: python
@@ -70,17 +63,9 @@
 ```
 
 ### Train-Test Split
-* The images are split into two parts with `random_split` of PyTorch:
-
-| Dataset | Purpose | Ratio |
-|---------|---------|-------|
-| **Training set** | Used to train the model (update weights) | 80% |
-| **Test set** | Used to evaluate performance on unseen data | 20% |
-
-* **Prevent overfitting**: If we evaluate on the same data we trained on, the model might just "memorize" the training data instead of learning general patterns.
-* **Measure generalization**: The test set simulates real-world usage where the model sees new, unseen data.
-* The colorized images displayed after the training are those of the test set.
-* `generator=torch.Generator().manual_seed(42)` fixes the random split, so that it is the same every time. `torch.Generator` here makes random numbers; it is not the Generator of GAN.
+* With `random_split` of PyTorch, 80% of the images are used for the training and 20% for the test.
+* The colorized images shown after the training are those of the test set: images that the Generator has never seen in the training (see [Avoiding the overfitting](./neural_network.md#avoiding-the-overfitting)).
+* `torch.manual_seed(42)` at the top of the script fixes the random numbers. So the split is the same in all the steps (the same test images are shown), and the result is the same when the script is executed again on the same computer.
 
 ```{literalinclude} ../gan/coloring01.py
 :language: python
@@ -90,7 +75,8 @@
 
 ### Showing the images
 * We also make a function to show the images, which is used in all the steps. Each batch of images is shown in one row.
-  - You don't need to understand the details. It converts the pixel values from [-1, 1] to [0, 1], arranges the images in a grid (`make_grid`), and changes the shape from [Channels, Height, Width] to [Height, Width, Channels] (`permute`), which matplotlib needs.
+  - It converts the pixel values from [-1, 1] to [0, 1] (matplotlib needs this range for color images), and shows each image with `plt.subplot` and `plt.imshow`, as in the GAN basics page.
+  - `permute` changes the shape from [Channels, Height, Width] to [Height, Width, Channels], which matplotlib needs. `squeeze` removes the channel of the grayscale images ([64, 64, 1] → [64, 64]).
 
 ```{literalinclude} ../gan/coloring01.py
 :language: python
@@ -123,81 +109,30 @@ Range of the pixel values: -1.0 to 1.0
 ## Step 2: Generator
 * Next, we add the Generator, which makes a color image (3 channels) from a grayscale image (1 channel).
 * In the GAN basics page, the images were treated as 784 numbers in a row. Here we use the **convolution**, which is suitable for images.
-* `import torch.nn as nn` is added at the top.
+* `from torch import nn` is added at the top.
 * We start from a very simple Generator with only two layers:
   - **Encoder**: `Conv2d` makes the image smaller (64x64 → 32x32)
   - **Decoder**: `ConvTranspose2d` makes it larger again (32x32 → 64x64)
 
-### Conv2d in PyTorch
-* The convolution is explained in [Neural network](./neural_network.md). In PyTorch, `nn.Conv2d` applies 2D convolution to images:
+### Conv2d and ConvTranspose2d
+* The convolution is explained in [Neural networks](./neural_network.md). In PyTorch, `nn.Conv2d(in_channels, out_channels, kernel_size, stride, padding)` applies it to images of the shape [Batch, Channels, Height, Width]. `out_channels` is the number of filters, i.e. the number of channels of the output.
+* In this page, all the convolutions use `kernel_size=4, stride=2, padding=1`. With this setting, `Conv2d` makes the height and width **half**: (64 - 4 + 2×1) / 2 + 1 = 32 by the formula in Neural networks.
+* `nn.ConvTranspose2d` (the *transposed convolution*) does the opposite: with the same setting, it makes the height and width **double**. It has weights like `Conv2d`, so it learns how to make the image larger.
+* The following example is the Generator of this step without the activation functions:
 
 ```python
 import torch
 from torch import nn
 
-# Create a Conv2d layer
-conv = nn.Conv2d(
-    in_channels=3,    # Input channels (e.g., RGB=3)
-    out_channels=16,  # Number of filters (output channels)
-    kernel_size=3,    # Size of the filter (3x3)
-    stride=1,         # Step size when sliding
-    padding=1,        # Zero-padding around input
-)
+x = torch.randn(1, 1, 64, 64)  # one grayscale image: [Batch, Channels, Height, Width]
 
-# Example: process an RGB image
-x = torch.randn(1, 3, 64, 64)  # [Batch, Channels, Height, Width]
-y = conv(x)
-print("input:", x.shape)   # torch.Size([1, 3, 64, 64])
-print("output:", y.shape)  # torch.Size([1, 16, 64, 64])
-```
+down = nn.Conv2d(1, 32, kernel_size=4, stride=2, padding=1)
+h = down(x)
+print("after Conv2d:", h.shape)           # torch.Size([1, 32, 32, 32])
 
-#### Common Patterns
-
-**Same size** (stride=1, padding matches kernel):
-```python
-nn.Conv2d(16, 32, kernel_size=3, stride=1, padding=1)  # 64x64 → 64x64
-```
-
-**Half size** (stride=2 for downsampling):
-```python
-nn.Conv2d(16, 32, kernel_size=4, stride=2, padding=1)  # 64x64 → 32x32
-```
-
-### Transposed Convolution (Deconvolution)
-* Standard convolution often reduces spatial dimensions.
-* *Transposed convolution* increases spatial dimensions.
-* This is essential for image generation, where we upsample from a small feature map to a full-size image.
-
-#### What is it (in plain words)?
-* `Conv2d` takes an image/feature-map and usually makes it **smaller** (downsampling).
-* `ConvTranspose2d` does the opposite: it makes a feature-map **bigger** (upsampling).
-* It is not a true "inverse" of convolution (so "deconvolution" is a confusing nickname).
-
-#### Why the Generator uses it
-* In this page, the Generator first makes the image smaller with `Conv2d`, and then makes it larger again with `ConvTranspose2d` (64x64 → 32x32 → 64x64 in step 2).
-* `ConvTranspose2d` learns how to make it larger (not just copying pixels).
-
-#### Primitive example (just shapes)
-* This example shows a common GAN setting: `kernel_size=4, stride=2, padding=1` doubles H and W.
-
-```python
-import torch
-from torch import nn
-
-# Batch=1, Channels=16, Height=8, Width=8
-x = torch.randn(1, 16, 8, 8)
-
-up = nn.ConvTranspose2d(
-    in_channels=16,
-    out_channels=8,
-    kernel_size=4,
-    stride=2,
-    padding=1,
-)
-
-y = up(x)
-print("input:", x.shape)   # torch.Size([1, 16, 8, 8])
-print("output:", y.shape)  # torch.Size([1, 8, 16, 16])
+up = nn.ConvTranspose2d(32, 3, kernel_size=4, stride=2, padding=1)
+y = up(h)
+print("after ConvTranspose2d:", y.shape)  # torch.Size([1, 3, 64, 64])
 ```
 
 ### Code
@@ -253,40 +188,20 @@ Shape of the output (colorized): torch.Size([16, 3, 64, 64])
   ```
   %run coloring03.py
   ```
-* The following is printed (the values change every time).
+* The following is printed (the values can be a little different on your computer, especially with GPU).
 
 ```
 Using device: cpu
 Shape of the output: torch.Size([16, 1])
-Output for the real images (average): 0.497
-Output for the fake images (average): 0.500
+Output for the real images (average): 0.516
+Output for the fake images (average): 0.510
 ```
 
 * The Discriminator is **not trained yet**, so the outputs are about 0.5 for both.
 
 ## Step 4: Training
 * Now we train the two networks. With this step, the program has all the seven parts.
-
-### BCE Loss (Adversarial Loss)
-
-BCE (Binary Cross Entropy) loss measures how far the output of the Discriminator (the probability of "real") is from the label (1: real, 0: fake):
-
-```python
-import torch
-from torch import nn
-
-bce_loss = nn.BCELoss()
-prediction = torch.tensor([0.9, 0.2])  # outputs of the Discriminator
-target = torch.tensor([1.0, 0.0])      # labels: 1 (real), 0 (fake)
-# The loss is small when the prediction is close to the label
-print(bce_loss(prediction, target))    # tensor(0.1643)
-```
-
-- **Purpose**: Make the output look realistic
-- **Used for**: Both Generator and Discriminator
-
-### Code
-* `import torch.optim as optim` is added at the top.
+* `from torch.optim import Adam` is added at the top.
 * Two hyperparameters for the training are added.
 
 ```{literalinclude} ../gan/coloring04.py
@@ -295,7 +210,7 @@ print(bce_loss(prediction, target))    # tensor(0.1643)
 :end-at: "learning_rate = 2e-4"
 ```
 
-* The loss function and the optimizers are the same as in the GAN basics page.
+* The loss function and the optimizers are the same as in the GAN basics page: the BCE loss (adversarial loss, see also the example in [PyTorch](./pytorch.md#loss-functions)) and Adam.
 
 ```{literalinclude} ../gan/coloring04.py
 :language: python
@@ -303,12 +218,10 @@ print(bce_loss(prediction, target))    # tensor(0.1643)
 :end-before: "# ----- 6. Training loop -----"
 ```
 
-* The training loop is also similar: for each batch, the Discriminator is trained (Step A), then the Generator is trained (Step B).
+* The training loop is the same as in the GAN basics page: for each batch, first the Discriminator is trained, then the Generator. Only the inputs are different:
   - The input of the Generator is the grayscale image, not random noise.
-  - The Discriminator takes the grayscale image together with the color image.
-  - `torch.ones_like(pred_real)` makes the labels of 1 with the same shape as the output of the Discriminator.
-  - The loss of the Discriminator is the average of the losses for the real and fake images (divided by 2).
-  - In Step B, the fake images made in Step A are used again. (In the GAN basics page, new fake images were made. Both ways work.)
+  - The Discriminator takes the pair of the grayscale image and the color image.
+* `loss_g = loss_gan` looks unnecessary now, but the L1 loss is added in this line in step 5.
 
 ```{literalinclude} ../gan/coloring04.py
 :language: python
@@ -328,20 +241,20 @@ print(bce_loss(prediction, target))    # tensor(0.1643)
   ```
   %run coloring04.py
   ```
-* The losses are printed after each epoch (the values change every time).
+* The losses are printed after each epoch (the values can be a little different on your computer, especially with GPU).
 
 ```
 Using device: cpu
-Epoch 1/10: loss_d = 0.168, loss_g = 4.632
-Epoch 2/10: loss_d = 0.021, loss_g = 4.822
-Epoch 3/10: loss_d = 0.088, loss_g = 3.633
-Epoch 4/10: loss_d = 0.339, loss_g = 4.308
-Epoch 5/10: loss_d = 0.152, loss_g = 2.743
-Epoch 6/10: loss_d = 0.069, loss_g = 3.756
-Epoch 7/10: loss_d = 0.123, loss_g = 4.739
-Epoch 8/10: loss_d = 0.212, loss_g = 4.692
-Epoch 9/10: loss_d = 0.168, loss_g = 4.195
-Epoch 10/10: loss_d = 0.385, loss_g = 5.391
+Epoch 1/10: loss_d = 0.104, loss_g = 4.186
+Epoch 2/10: loss_d = 0.402, loss_g = 2.885
+Epoch 3/10: loss_d = 0.239, loss_g = 5.466
+Epoch 4/10: loss_d = 0.196, loss_g = 3.372
+Epoch 5/10: loss_d = 0.198, loss_g = 4.976
+Epoch 6/10: loss_d = 0.095, loss_g = 3.579
+Epoch 7/10: loss_d = 0.204, loss_g = 3.943
+Epoch 8/10: loss_d = 0.204, loss_g = 5.154
+Epoch 9/10: loss_d = 0.463, loss_g = 1.430
+Epoch 10/10: loss_d = 0.509, loss_g = 2.606
 ```
 
 * As in the GAN basics page, the losses do not simply decrease, because the two networks compete. Judge the training by the images.
@@ -352,18 +265,13 @@ Epoch 10/10: loss_d = 0.385, loss_g = 5.391
 :align: center
 ```
 
-* The images are colorized, but the colors are wrong: in this run all the images became pink or red, and fine noise-like patterns appear. (The result is different every time.)
+* The images are colorized, but the colors are wrong: in this run the skin became yellow and the hair orange or dark red, and fine checkered patterns like noise appear.
 * With the BCE loss only, the Generator is only told to fool the Discriminator. Nothing tells it to make the colors close to those of the original image.
 * Now we have a complete program. In the following steps, we improve it one part at a time.
 
 ## Step 5: L1 loss
-* In this step, the **L1 loss** is added to the loss of the Generator, to make the colors close to those of the original images.
-* GANs use different loss functions for different purposes
-* Understanding when to use each is key to training GANs effectively
-
-### L1 Loss (Reconstruction Loss)
-
-L1 loss measures pixel-wise difference between generated and target images:
+* In step 4, the Generator was only told to fool the Discriminator. In this step, the **L1 loss** is added to the loss of the Generator, to make the colorized image close to the original image.
+* The L1 loss (`nn.L1Loss`) is the average of the absolute differences of the pixel values. The following is the same example as in [PyTorch](./pytorch.md#loss-functions):
 
 ```python
 import torch
@@ -375,24 +283,10 @@ real = torch.tensor([0.4, 0.2, -0.5])  # pixel values of the original image
 print(l1_loss(fake, real))             # tensor(0.1000) = (0.1 + 0.2 + 0.0) / 3
 ```
 
-- **Purpose**: Make the output look like the target
-- **Used for**: Generator (reconstruction quality)
-
-### Comparison
-
-| Aspect | L1 Loss | BCE Loss |
-|--------|---------|----------|
-| **What it measures** | Pixel difference | Real vs Fake probability |
-| **Formula** | mean(\|fake - real\|) | -[y·log(p) + (1-y)·log(1-p)] |
-| **Used by** | Generator only | Generator + Discriminator |
-| **Encourages** | Similarity to target | Fooling the discriminator |
-| **Without it** | Wrong colors/structure | Blurry, unrealistic output |
-
-### Why Use Both?
-
-- **BCE alone**: Generator might create realistic but wrong images
-- **L1 alone**: Generator creates correct but blurry images
-- **Combined**: Correct AND realistic images
+* The two losses of the Generator have different roles:
+  - BCE loss only: the images should look real, but the colors can be wrong (step 4).
+  - L1 loss only: the colors are close to the answer, but the images tend to be blurry.
+  - Both: colors close to the answer, which also look real.
 
 ### Code
 * The weight of the L1 loss is added to the hyperparameters. The L1 loss is multiplied by this value, because it is much smaller than the BCE loss.
@@ -411,11 +305,11 @@ print(l1_loss(fake, real))             # tensor(0.1000) = (0.1 + 0.2 + 0.0) / 3
 :end-before: "# ----- 6. Training loop -----"
 ```
 
-* In the training loop, only Step B is changed: the Generator uses both losses. The Discriminator uses only the BCE loss as before.
+* In the training loop, only the training of the Generator is changed: the Generator uses both losses. The Discriminator uses only the BCE loss as before.
 
 ```{literalinclude} ../gan/coloring05.py
 :language: python
-:start-at: "        # --- Step B: train the Generator ---"
+:start-at: "        # --- Train the Generator ---"
 :end-at: "        optimizer_g.step()"
 :dedent: 8
 ```
@@ -428,16 +322,16 @@ print(l1_loss(fake, real))             # tensor(0.1000) = (0.1 + 0.2 + 0.0) / 3
 
 ```
 Using device: cpu
-Epoch 1/10: loss_d = 0.068, loss_g = 20.701
-Epoch 2/10: loss_d = 0.049, loss_g = 20.249
-Epoch 3/10: loss_d = 0.066, loss_g = 18.740
-Epoch 4/10: loss_d = 0.122, loss_g = 15.479
-Epoch 5/10: loss_d = 0.152, loss_g = 18.067
-Epoch 6/10: loss_d = 0.091, loss_g = 17.405
-Epoch 7/10: loss_d = 0.042, loss_g = 18.350
-Epoch 8/10: loss_d = 0.075, loss_g = 16.642
-Epoch 9/10: loss_d = 0.285, loss_g = 16.308
-Epoch 10/10: loss_d = 0.138, loss_g = 17.648
+Epoch 1/10: loss_d = 0.459, loss_g = 18.645
+Epoch 2/10: loss_d = 0.134, loss_g = 20.473
+Epoch 3/10: loss_d = 0.210, loss_g = 18.030
+Epoch 4/10: loss_d = 0.102, loss_g = 17.642
+Epoch 5/10: loss_d = 0.092, loss_g = 18.691
+Epoch 6/10: loss_d = 0.322, loss_g = 16.325
+Epoch 7/10: loss_d = 0.672, loss_g = 13.828
+Epoch 8/10: loss_d = 0.127, loss_g = 18.356
+Epoch 9/10: loss_d = 0.121, loss_g = 17.265
+Epoch 10/10: loss_d = 0.475, loss_g = 15.344
 ```
 
 ```{image} ../fig/coloring_step5.png
@@ -451,67 +345,26 @@ Epoch 10/10: loss_d = 0.138, loss_g = 17.648
 
 ## Step 6: U-Net
 * In this step, the Generator is replaced with the **U-Net**, which is a popular neural network architecture for image-to-image tasks.
-
-### Encoder-Decoder Structure
-
-* U-Net has a U-shaped structure with two parts:
-
-**Encoder (downsampling):**
-- Shrinks the image step by step: e.g., 64x64 → 32x32 → 16x16 → 8x8
-- Each step extracts higher-level features
-- Captures "what" is in the image (shapes, objects)
-
-**Decoder (upsampling):**
-- Expands the image back: 8x8 → 16x16 → 32x32 → 64x64
-- Each step reconstructs spatial details
-- Reconstructs "where" things are
+* The Generator of step 5 makes the image smaller only once (64x64 → 32x32), so each output pixel is made from a small area of the input.
+* The U-Net makes the image smaller three times with the **encoder** (64x64 → 32x32 → 16x16 → 8x8), and larger again with the **decoder**. In the small 8x8 image, each pixel is made from a large area of the input, so the network can know which part of the face it is coloring. The smallest image (`e3`) is called the **bottleneck**.
+* But the fine details (edges) are lost in the small image. So the output of each encoder layer is also given to the decoder layer of the same size. These are the **skip connections**. The figure looks like the letter U, so it is called U-Net. The names in the figure are those in the code below ([Channels, Height x Width]).
 
 ```
-Input (64x64)                                  Output (64x64)
-   │                                                ▲
-   ▼                                                │
-┌─────┐                                          ┌─────┐
-│32x32│─────────────────────────────────────────▶│32x32│  Skip Connection
-└──┬──┘                                          └──▲──┘
-   │                                                │
-   ▼                                                │
-┌─────┐                                          ┌─────┐
-│16x16│─────────────────────────────────────────▶│16x16│  Skip Connection
-└──┬──┘                                          └──▲──┘
-   │                                                │
-   ▼                                                │
-┌─────┐              Bottleneck                     │
-│ 8x8 │─────────────────────────────────────────────┘
-└─────┘
-
-   ◀─── Encoder (shrink) ───▶  ◀─── Decoder (expand) ───▶
+gray [1, 64x64]                                   d1 [3, 64x64] (color)
+     │ enc1                                       ▲ dec1
+     ▼                                            │
+e1 [64, 32x32]  ──────── skip connection ───────▶ d2 [64, 32x32]
+     │ enc2                                       ▲ dec2
+     ▼                                            │
+e2 [128, 16x16] ──────── skip connection ───────▶ d3 [128, 16x16]
+     │ enc3                                       ▲ dec3
+     ▼                                            │
+e3 [256, 8x8] (bottleneck) ───────────────────────┘
 ```
-
-### Skip Connections
-
-* The horizontal arrows in the diagram are **skip connections**. This is what makes U-Net special.
-
-**The Problem without Skip Connections:**
-- When the image shrinks to 8x8, fine details (edges, textures) are lost
-- The decoder has to "guess" these details when expanding back
-- Result: blurry output images
-
-**The Solution with Skip Connections:**
-- Copy the encoder's output directly to the decoder at each level
-- The decoder receives both:
-  - High-level features from below (what to draw)
-  - Original details from the encoder (how to draw it)
-- Result: sharp output images with preserved details!
-
-### Why U-Net Works Well for Image-to-Image Tasks
-
-1. **Preserves Structure**: Skip connections keep the original edges and shapes
-2. **Learns Transformation**: The bottleneck learns how to transform features
-3. **Sharp Output**: Fine details from encoder help decoder create crisp results
 
 ### Code
-* The `3. Generator` part is replaced with the following. The skip connections are made with `torch.cat`, which puts the output of the decoder and the output of the encoder together along the channels.
-* `nn.BatchNorm2d` is the batch normalization (see [Neural networks](./neural_network.md)), which makes the training of the deep network stable.
+* The `3. Generator` part is replaced with the following. A skip connection is made with `torch.cat([..., ...], dim=1)`, which puts two outputs of the same size together along the channels (the same as the grayscale and color images in the Discriminator of step 3).
+* `nn.BatchNorm2d` is the batch normalization (see [Neural networks](./neural_network.md)), which makes the training of the deeper network stable.
 
 ```{literalinclude} ../gan/coloring06.py
 :language: python
@@ -519,7 +372,7 @@ Input (64x64)                                  Output (64x64)
 :end-before: "# ----- 4. Discriminator -----"
 ```
 
-* The other parts are the same as step 5. Execute the script. It takes about 10 minutes with CPU.
+* The other parts are the same as step 5. Execute the script. It takes about 7 minutes with CPU.
   ```
   %run coloring06.py
   ```
@@ -527,16 +380,16 @@ Input (64x64)                                  Output (64x64)
 
 ```
 Using device: cpu
-Epoch 1/10: loss_d = 0.418, loss_g = 13.898
-Epoch 2/10: loss_d = 0.722, loss_g = 11.778
-Epoch 3/10: loss_d = 0.388, loss_g = 13.509
-Epoch 4/10: loss_d = 0.358, loss_g = 13.570
-Epoch 5/10: loss_d = 0.546, loss_g = 13.123
-Epoch 6/10: loss_d = 0.535, loss_g = 13.725
-Epoch 7/10: loss_d = 0.456, loss_g = 12.374
-Epoch 8/10: loss_d = 0.631, loss_g = 11.310
-Epoch 9/10: loss_d = 0.420, loss_g = 10.709
-Epoch 10/10: loss_d = 0.410, loss_g = 12.375
+Epoch 1/10: loss_d = 1.058, loss_g = 13.674
+Epoch 2/10: loss_d = 0.686, loss_g = 14.674
+Epoch 3/10: loss_d = 0.969, loss_g = 12.157
+Epoch 4/10: loss_d = 0.809, loss_g = 11.984
+Epoch 5/10: loss_d = 1.099, loss_g = 14.752
+Epoch 6/10: loss_d = 1.121, loss_g = 11.941
+Epoch 7/10: loss_d = 0.765, loss_g = 12.874
+Epoch 8/10: loss_d = 0.532, loss_g = 13.701
+Epoch 9/10: loss_d = 0.841, loss_g = 12.171
+Epoch 10/10: loss_d = 0.798, loss_g = 10.003
 ```
 
 ```{image} ../fig/coloring_step6.png
@@ -544,25 +397,14 @@ Epoch 10/10: loss_d = 0.410, loss_g = 12.375
 :align: center
 ```
 
-* The images become sharper, and the colors are different for each image and each part: blond, brown, and black hair, and the skin with a natural color.
-* However, the colors are still plain. For example, the eyes are hardly colored, and the red or purple hair of the original images becomes brown. When the answer is not clear from the grayscale image, a "safe" color near the average makes the L1 loss small.
+* The images become sharper, and the colors are different for each image and each part: blond, light brown, and black hair, and the skin with a natural color.
+* However, the colors are still plain. For example, the eyes are gray or brown, and the red or purple hair of the original images becomes dark brown. When the answer is not clear from the grayscale image, a "safe" color near the average makes the L1 loss small.
 
 ## Step 7: PatchGAN
-* In the last step, the Discriminator is replaced with the **PatchGAN**.
-* PatchGAN is a discriminator architecture commonly used in image-to-image GANs like pix2pix.
-* Instead of outputting a single "real/fake" score, it outputs a grid of scores.
-
-### Standard Discriminator vs PatchGAN
-
-**Standard Discriminator**
-- Flattens the entire image into a 1D vector
-- Outputs a single scalar: "Is this image real or fake?"
-- Problem: Looks at the whole image at once, may miss local details
-
-**PatchGAN Discriminator**
-- Uses only convolutional layers (no flattening)
-- Outputs a grid (e.g., 4x4) of real/fake scores
-- Each cell in the grid judges a local "patch" of the input image
+* In the last step, the Discriminator is replaced with the **PatchGAN**, which is used in pix2pix, a well-known image-to-image GAN.
+* The Discriminator of steps 3-6 flattens the whole image and outputs **one value**: is this image real?
+* The PatchGAN has only `Conv2d` layers (no flattening), and outputs a **4x4 grid of values**. Each value judges one part (patch) of the image: is this part real?
+* So the Generator has to make every part of the image look real.
 
 ```
 Input Image (64x64)          PatchGAN Output (4x4)
@@ -578,15 +420,8 @@ Input Image (64x64)          PatchGAN Output (4x4)
                         Each cell judges a part (patch) of the image
 ```
 
-### Why PatchGAN Works Well
-
-1. **Focuses on Local Texture**: Each patch judges local details like edges and textures
-2. **Fewer Parameters**: No huge fully-connected layers needed
-3. **Works on Any Image Size**: Convolutional-only architecture is flexible
-4. **Better for Style/Texture**: Particularly good at enforcing realistic textures
-
 ### Code
-* The `4. Discriminator` part is replaced with the following. It has only the convolutional layers, and the output is a 4x4 grid for each image.
+* The `4. Discriminator` part is replaced with the following. Like the encoder of the U-Net, each `Conv2d` makes the image half the size: 64x64 → 32x32 → 16x16 → 8x8 → 4x4.
 
 ```{literalinclude} ../gan/coloring07.py
 :language: python
@@ -594,11 +429,8 @@ Input Image (64x64)          PatchGAN Output (4x4)
 :end-before: "# ----- 5. Loss functions and optimizers -----"
 ```
 
-* The training loop is not changed at all, because the labels are made with `torch.ones_like` and `torch.zeros_like`:
-  - The loss function (BCELoss) works the same way
-  - `torch.ones_like(pred_fake)` creates a grid of 1s (all patches should be "real")
-  - `torch.zeros_like(pred_fake)` creates a grid of 0s (all patches should be "fake")
-* Execute the script. It takes about 10 minutes with CPU.
+* The training loop is not changed. The labels are made with `torch.ones_like(pred_real)` and `torch.zeros_like(pred_fake)`, so they automatically become 4x4 grids of 1s and 0s, the same shape as the output ([16, 1, 4, 4]).
+* Execute the script. It takes about 9 minutes with CPU.
   ```
   %run coloring07.py
   ```
@@ -606,16 +438,16 @@ Input Image (64x64)          PatchGAN Output (4x4)
 
 ```
 Using device: cpu
-Epoch 1/10: loss_d = 0.271, loss_g = 14.025
-Epoch 2/10: loss_d = 0.492, loss_g = 14.987
-Epoch 3/10: loss_d = 0.156, loss_g = 16.813
-Epoch 4/10: loss_d = 0.529, loss_g = 16.282
-Epoch 5/10: loss_d = 0.074, loss_g = 16.783
-Epoch 6/10: loss_d = 0.454, loss_g = 18.990
-Epoch 7/10: loss_d = 0.060, loss_g = 15.379
-Epoch 8/10: loss_d = 0.044, loss_g = 16.646
-Epoch 9/10: loss_d = 0.209, loss_g = 15.557
-Epoch 10/10: loss_d = 0.019, loss_g = 19.035
+Epoch 1/10: loss_d = 1.221, loss_g = 14.103
+Epoch 2/10: loss_d = 0.989, loss_g = 14.838
+Epoch 3/10: loss_d = 0.733, loss_g = 15.845
+Epoch 4/10: loss_d = 0.244, loss_g = 16.806
+Epoch 5/10: loss_d = 0.295, loss_g = 17.731
+Epoch 6/10: loss_d = 1.127, loss_g = 12.432
+Epoch 7/10: loss_d = 0.842, loss_g = 15.948
+Epoch 8/10: loss_d = 0.658, loss_g = 15.376
+Epoch 9/10: loss_d = 1.535, loss_g = 14.109
+Epoch 10/10: loss_d = 1.484, loss_g = 13.537
 ```
 
 ```{image} ../fig/coloring_step7.png
@@ -625,7 +457,6 @@ Epoch 10/10: loss_d = 0.019, loss_g = 19.035
 
 * The colors become more vivid and varied: the eyes are colored, and bright hair colors appear. The PatchGAN judges each part of the image, so the Generator has to make every part look real, which is probably the reason.
 * On the other hand, the colors are not always the same as those of the original images, and some parts have unnatural colors. The hair color cannot be known from a grayscale image, so there are many possible answers.
-* The results in this page were obtained with CPU, with one run of each script. The result is different every time.
 
 ## Summary
 * We made the program in seven steps. The four programs with the training are different in one part each.

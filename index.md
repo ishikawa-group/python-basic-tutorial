@@ -23,13 +23,19 @@ Class <markdown/class>
 ```
 
 ```{toctree}
-:caption: Generative Adversarial Networks
+:caption: Deep learning basics
 :hidden:
 
 Neural network <markdown/neural_network>
 Plot <markdown/plot>
 Numpy <markdown/numpy>
 PyTorch <markdown/pytorch>
+```
+
+```{toctree}
+:caption: Generative Adversarial Networks
+:hidden:
+
 Generative adversarial network <markdown/gan_basic>
 Generative adversarial network (advanced) <markdown/gan_advanced>
 ```

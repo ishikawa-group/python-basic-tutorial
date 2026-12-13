@@ -207,12 +207,15 @@
 <li class="toctree-l1"><a class="reference internal" href="function.html">Functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="class.html">Class</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
+<p class="caption" role="heading"><span class="caption-text">Deep learning basics</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">PyTorch</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
+<ul>
 <li class="toctree-l1"><a class="reference internal" href="gan_basic.html">Generative adversarial network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gan_advanced.html">Generative adversarial network (advanced)</a></li>
 </ul>
@@ -293,30 +296,17 @@
 <span id="device-cpu--gpu"></span><h2>Device (CPU / GPU)<a class="headerlink" href="#device-cpu-gpu" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>PyTorch can run on CPU or GPU. GPU is much faster for training.</p></li>
+<li><p>The following line gives <code class="docutils literal notranslate"><span class="pre">&quot;cuda&quot;</span></code> (GPU) when GPU is available, and <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code> otherwise. The scripts of this tutorial use it.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
 
-<span class="c1"># Check available device</span>
-<span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
-    <span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span>           <span class="c1"># NVIDIA GPU</span>
-<span class="k">elif</span> <span class="n">torch</span><span class="o">.</span><span class="n">backends</span><span class="o">.</span><span class="n">mps</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
-    <span class="n">device</span> <span class="o">=</span> <span class="s2">"mps"</span>            <span class="c1"># Apple Silicon GPU</span>
-<span class="k">else</span><span class="p">:</span>
-    <span class="n">device</span> <span class="o">=</span> <span class="s2">"cpu"</span>
+<span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
 
 <span class="c1"># Move tensor/model to device</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>       <span class="c1"># a small model, as an example</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>In the scripts of this tutorial, the following short form is used. It means <code class="docutils literal notranslate"><span class="pre">&quot;cuda&quot;</span></code> when GPU is available, and <code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code> otherwise.</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">])</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>   <span class="c1"># a small model, as an example</span>
 </pre></div>
 </div>
 </section>
@@ -353,7 +343,9 @@
 <ul class="simple">
 <li><p>For simple networks, you can use <code class="docutils literal notranslate"><span class="pre">nn.Sequential</span></code> to stack layers.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
     <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
     <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
     <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
@@ -445,10 +437,6 @@
 <span class="c1"># The loss is small when the prediction is close to the label</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">bce_loss</span><span class="p">(</span><span class="n">prediction</span><span class="p">,</span> <span class="n">target</span><span class="p">))</span>    <span class="c1"># tensor(0.1643)</span>
 
-<span class="c1"># The same loss including Sigmoid inside</span>
-<span class="c1"># The input is the raw output (logit) without Sigmoid</span>
-<span class="n">bce_logits_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCEWithLogitsLoss</span><span class="p">()</span>
-
 <span class="c1"># For regression (pixel-wise difference)</span>
 <span class="n">l1_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">L1Loss</span><span class="p">()</span>
 <span class="n">fake</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">])</span>
@@ -513,9 +501,6 @@
     <span class="nb">print</span><span class="p">(</span><span class="n">batch_x</span><span class="p">,</span> <span class="n">batch_y</span><span class="p">)</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>Common options: <code class="docutils literal notranslate"><span class="pre">batch_size</span></code>, <code class="docutils literal notranslate"><span class="pre">shuffle</span></code>, <code class="docutils literal notranslate"><span class="pre">num_workers</span></code>, <code class="docutils literal notranslate"><span class="pre">drop_last</span></code>.</p></li>
-</ul>
 </section>
 <section id="torch-no-grad">
 <span id="torchno_grad"></span><h2>torch.no_grad()<a class="headerlink" href="#torch-no-grad" title="Link to this heading">¶</a></h2>
@@ -627,6 +612,36 @@
 <li><p>The <code class="docutils literal notranslate"><span class="pre">__len__</span></code> and <code class="docutils literal notranslate"><span class="pre">__getitem__</span></code> methods are what <code class="docutils literal notranslate"><span class="pre">DataLoader</span></code> uses internally.</p></li>
 </ul>
 </section>
+<section id="running-the-scripts-of-the-following-pages">
+<h2>Running the scripts of the following pages<a class="headerlink" href="#running-the-scripts-of-the-following-pages" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p>The pages <a class="reference internal" href="gan_basic.html"><span class="std std-doc">GAN basics</span></a>, <a class="reference internal" href="gan_advanced.html"><span class="std std-doc">GAN advanced</span></a> and <a class="reference internal" href="transformer.html"><span class="std std-doc">Transformer</span></a> make a program <strong>step by step</strong>. The script of each step (e.g. <code class="docutils literal notranslate"><span class="pre">mnist_gan01.py</span></code>, <code class="docutils literal notranslate"><span class="pre">mnist_gan02.py</span></code>, …) is the previous script with one part added or changed. Each script can be executed by itself.</p></li>
+<li><p>Only this part is shown in the pages. It does not work when only it is pasted into a code cell, so execute the whole script with <code class="docutils literal notranslate"><span class="pre">%run</span></code>. (The small examples in the pages can be executed by themselves.)</p></li>
+<li><p>The first scripts end with a short part named <code class="docutils literal notranslate"><span class="pre">Check</span></code>, which shows the result of that step. The next step replaces it.</p></li>
+<li><p>In Google Colab:</p>
+<ul>
+<li><p>To use GPU, choose the GPU runtime <strong>before</strong> downloading the repository (see <a class="reference internal" href="setup.html"><span class="std std-doc">Environment setup</span></a>). Changing the runtime later deletes the downloaded files.</p></li>
+<li><p>Download the repository once, move to the directory of the page (<code class="docutils literal notranslate"><span class="pre">gan</span></code> or <code class="docutils literal notranslate"><span class="pre">transformer</span></code>), and execute the scripts:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>!git clone https://github.com/ishikawa-group/python-basic-tutorial.git
+%cd python-basic-tutorial/gan
+%run mnist_gan01.py
+</pre></div>
+</div>
+</li>
+<li><p>If the repository is already downloaded, only move to the directory, e.g. <code class="docutils literal notranslate"><span class="pre">%cd</span> <span class="pre">/content/python-basic-tutorial/gan</span></code>.</p></li>
+</ul>
+</li>
+<li><p>On your own computer, run the following commands in the terminal, then execute the scripts like <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">mnist_gan01.py</span></code>. The images are shown in a window; close the window to continue.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ishikawa-group/python-basic-tutorial.git
+<span class="nb">cd</span><span class="w"> </span>python-basic-tutorial
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<span class="nb">cd</span><span class="w"> </span>gan<span class="w">          </span><span class="c1"># or: cd transformer</span>
+</pre></div>
+</div>
+</li>
+<li><p>The printed values, images and times in the pages come from one run on a CPU with 4 cores. The CPU of Google Colab may be slower. Your values can be different: they depend on the random numbers, on CPU or GPU, and on the version of PyTorch.</p></li>
+</ul>
+</section>
 </section>
 
         </article>
@@ -705,6 +720,7 @@
 <li><a class="reference internal" href="#torch-no-grad">torch.no_grad()</a></li>
 <li><a class="reference internal" href="#torchvision-transforms">torchvision.transforms</a></li>
 <li><a class="reference internal" href="#custom-dataset">Custom Dataset</a></li>
+<li><a class="reference internal" href="#running-the-scripts-of-the-following-pages">Running the scripts of the following pages</a></li>
 </ul>
 </li>
 </ul>

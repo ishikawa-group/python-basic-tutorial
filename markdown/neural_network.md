@@ -82,22 +82,6 @@ $$
 
 * Here, $y_i$ is the actual class label (e.g. 0 or 1) obtained from the labeled data. $p(y_i)$ is the probability of that class, calculated from the model. When $p(y_i)$ is close to $y_i$, the BCE loss is small.
 
-### BCE with Logits
-* In practice, BCE loss is often combined with a sigmoid activation in a single operation called **BCE with Logits**.
-* Instead of applying sigmoid to get probabilities first, then computing BCE, we pass the raw output (logits) directly:
-
-$$
-\text{BCEWithLogits}(z, y) = -\frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left\{ y_i \ln(\sigma(z_i)) + (1-y_i)\ln
-(1-\sigma
-(z_i)) \right\}
-$$
-
-where $z_i$ is the raw output (logit) and $\sigma(z) = 1/(1+\exp(-z))$ is the sigmoid function.
-
-* Benefits of using BCE with Logits:
-  - **Numerical stability**: Combines log and sigmoid operations to avoid overflow/underflow
-  - **Efficiency**: Single operation instead of two separate steps
-
 ## Convolutional Neural Networks
 * Convolutional Neural Networks (CNNs) are a class of deep neural networks specifically designed for processing 
   structured grid data, such as images.
@@ -170,6 +154,7 @@ where $K$ is kernel size, $P$ is padding, and $S$ is stride.
 ## Avoiding the overfitting
 * **Overfitting** occurs when a model learns the training data too well, including its noise and specific details, rather than learning general patterns.
 * An overfitted model performs very well on training data but poorly on new, unseen data.
+* To find overfitting, a part of the data (the **test data**) is not used for the training, and the model is checked with it.
 
 * **Signs of overfitting**:
   - Training loss decreases but validation/test loss increases

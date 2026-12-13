@@ -28,15 +28,12 @@ handwritten digits (0-9).
 ```
 
 **How it works:**
-1. The Generator starts with random noise (meaningless numbers)
-2. It transforms the noise into a 28x28 pixel image
-3. The Discriminator compares it with real MNIST images
-4. Based on feedback, the Generator improves
-5. After training, the Generator can create realistic digit images from any random input.
+1. The Generator makes a 28x28 image from random noise (meaningless numbers).
+2. The Discriminator judges whether each image is a real MNIST image or made by the Generator.
+3. Both are trained in turn. After training, the Generator makes digit-like images from any random noise.
 
 ## Building the program step by step
 * In this page, we make the GAN program **little by little**, in four steps.
-* The script of each step can be executed by itself, so you can see what each part does before going to the next step.
 
 | Step | Script | What is added | What you see |
 |------|--------|---------------|--------------|
@@ -57,33 +54,21 @@ handwritten digits (0-9).
 7. Generate images                  <- Step 4
 ```
 
-* The scripts of steps 1-3 end with a short part named `Check`, which shows the result of that step. It is replaced in the next step.
-* Each script is the previous one plus the new part, so only the new part is shown in this page. The whole scripts are in the [gan](https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan) directory of the repository.
-* The code shown in this page is a part of a script, so it does not work when only it is pasted into a code cell. Execute the whole script with `%run` as shown below.
-
 ### Preparation
-* To run the scripts in Google Colab, download the repository and move to the `gan` directory. Do the following in a code cell.
+* The training in step 4 is much faster with GPU. In Google Colab, choose the GPU runtime **first** (see [Environment setup](./setup.md)). Changing the runtime later deletes the downloaded files.
+* Then execute the scripts in the [gan](https://github.com/ishikawa-group/python-basic-tutorial/tree/main/gan) directory (see [Running the scripts](./pytorch.md#running-the-scripts-of-the-following-pages)). In Google Colab:
   ```
   !git clone https://github.com/ishikawa-group/python-basic-tutorial.git
   %cd python-basic-tutorial/gan
   ```
-* When you have already downloaded the repository, move to the directory by `%cd /content/python-basic-tutorial/gan`.
-* The training in step 4 is much faster with GPU, so choose the GPU runtime beforehand (see [Environment setup](./setup.md)).
-* The times written in this page were measured with a CPU of 4 cores. The CPU of Google Colab may be slower.
 * The MNIST dataset is downloaded automatically to `gan/data` at the first run.
-* On your own computer, do the following in the terminal, and execute the scripts like `python mnist_gan01.py`. The images are shown in a window; close the window to continue.
-  ```bash
-  git clone https://github.com/ishikawa-group/python-basic-tutorial.git
-  cd python-basic-tutorial
-  pip install -r requirements.txt
-  cd gan
-  ```
+* Your printed values and images can be different from this page.
 
 ## Step 1: Dataset
 * First, we only load the MNIST dataset and look at the images.
 * `transforms.ToTensor()` converts the images to tensors with pixel values in [0, 1].
 * `transforms.Normalize((0.5,), (0.5,))` then converts the pixel values to [-1, 1] by (x - 0.5) / 0.5. This range is commonly used in GAN, and makes the training stable.
-* `DataLoader` divides the 60,000 images into batches of `batch_size` images.
+* `train_loader` (a `DataLoader`) divides the 60,000 images into batches of `batch_size` images.
 
 ```{literalinclude} ../gan/mnist_gan01.py
 :language: python
@@ -105,8 +90,8 @@ handwritten digits (0-9).
   - `view(-1, 28, 28)`: changes the shape to images of 28x28 pixels. `-1` means "calculate this size automatically" (here, the number of images).
   - `plt.subplot(4, 4, i + 1)`: draws in the (i+1)-th place of a 4x4 grid.
 
-* Then we take one batch from the dataloader and show it.
-  - `next(iter(dataloader))` takes the first batch. Each batch has the images and the labels (which digit it is). The labels are not used in GAN, so they are received by `_`.
+* Then we take one batch from `train_loader` and show it.
+  - `next(iter(train_loader))` takes the first batch. Each batch has the images and the labels (which digit it is). The labels are not used in GAN, so they are received by `_`.
   - `.item()` converts a tensor of one value to a Python number.
 
 ```{literalinclude} ../gan/mnist_gan01.py
@@ -128,7 +113,7 @@ handwritten digits (0-9).
 ## Step 2: Generator
 * Next, we add the Generator, which makes an image from random noise.
   - random noise (`latent_dim = 64`) → hidden layers with LeakyReLU → image (28x28 = 784 pixels) with Tanh
-* `import torch.nn as nn` is added at the top.
+* `from torch import nn` is added at the top (as in the [PyTorch](./pytorch.md) page).
 * The hyperparameters for the networks are added. `device` is GPU (`"cuda"`) when it is available, and CPU otherwise.
 
 ```{literalinclude} ../gan/mnist_gan02.py
@@ -137,19 +122,9 @@ handwritten digits (0-9).
 :end-before: "# ----- 2. Dataset -----"
 ```
 
-### Activation functions
-
-| Function | What it does | Used in |
-|----------|--------------|---------|
-| **ReLU** | Outputs 0 for negative, keeps positive | Many neural networks (see [Neural networks](./neural_network.md)) |
-| **LeakyReLU** | Like ReLU but allows small negatives | Hidden layers of Generator and Discriminator |
-| **Tanh** | Squashes output to [-1, 1] | Final layer of Generator |
-| **Sigmoid** | Squashes output to [0, 1] | Final layer of Discriminator |
-
-- **Tanh for Generator output**: The images are normalized to [-1, 1], so Generator must output the same range
-- **LeakyReLU for hidden layers**: ReLU outputs 0 for all negative inputs. LeakyReLU keeps a small slope for them (0.2 here), and is commonly used in GAN because it makes the training more stable
-
-### Code
+* Two activation functions are used (see also the table in [PyTorch](./pytorch.md#activation-functions)):
+  - **LeakyReLU** in the hidden layers: like ReLU, but keeps a small slope (0.2 here) for negative inputs. It is commonly used in GAN because it makes the training more stable.
+  - **Tanh** in the last layer: outputs values in [-1, 1], the same range as the normalized real images.
 
 ```{literalinclude} ../gan/mnist_gan02.py
 :language: python
@@ -157,7 +132,7 @@ handwritten digits (0-9).
 :end-before: "# ----- Check"
 ```
 
-* To check it, we give 16 random noises to the Generator, and show the real images and the generated images.
+* To check it, we give 16 random noises to the Generator and show the generated images.
 
 ```{literalinclude} ../gan/mnist_gan02.py
 :language: python
@@ -180,7 +155,7 @@ handwritten digits (0-9).
 ## Step 3: Discriminator
 * Then we add the Discriminator, which judges if an image is real or fake.
   - image (784 pixels) → hidden layers with LeakyReLU → one value with Sigmoid
-- **Sigmoid for Discriminator output**: The output is the probability that the image is real (1) or fake (0)
+  - **Sigmoid** in the last layer: the output is in [0, 1], the probability that the image is real.
 
 ```{literalinclude} ../gan/mnist_gan03.py
 :language: python
@@ -213,42 +188,16 @@ handwritten digits (0-9).
 ## Step 4: Training
 * Now we have the Generator and the Discriminator. The last step is to train them.
 
-### GAN Training Overview
-* Training a GAN involves alternating between two steps:
-
-#### 1. Train Discriminator
-- Show real images → should output "real" (1)
-- Show fake images from Generator → should output "fake" (0)
-- Update Discriminator weights to improve classification
-
-#### 2. Train Generator
-- Generate fake images
-- Try to fool Discriminator into saying "real"
-- Update Generator weights to produce more realistic images
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                    Training Loop                         │
-├─────────────────────────────────────────────────────────┤
-│  For each batch:                                         │
-│    1. Train Discriminator:                               │
-│       - Real images → D → should be 1                    │
-│       - Fake images → D → should be 0                    │
-│                                                          │
-│    2. Train Generator:                                   │
-│       - Generate fake images                             │
-│       - Fake images → D → want it to be 1                │
-│       - Update G to fool D better                        │
-└─────────────────────────────────────────────────────────┘
-```
+### How the training works
+* For each batch, the Discriminator (D) and the Generator (G) are trained in turn:
+  - **Train the Discriminator.** Real images → D should output 1 (real). Fake images from G → D should output 0 (fake).
+  - **Train the Generator.** Fake images → D. G is updated so that D outputs 1 (real) for them. In this way, G learns to fool D.
+* These two parts are repeated for all the batches, and the whole dataset is used many times (epochs).
 
 ### Loss function and optimizers
-* Both the Generator and the Discriminator use the **adversarial loss**, i.e. the binary cross entropy (BCE) loss for the real/fake classification.
-* For image-to-image tasks, the L1 loss is also used for the Generator. This is explained in [the advanced page](./gan_advanced.md).
-- **BCELoss**: Binary Cross Entropy loss for real/fake classification. Since the Discriminator already applies Sigmoid, `BCELoss` is used (not `BCEWithLogitsLoss`, which includes Sigmoid inside)
-- **Adam optimizer**: Adapts learning rate automatically, works well for GANs. `betas=(0.5, 0.999)` is a setting commonly used for GANs (the default is `(0.9, 0.999)`)
-* `import torch.optim as optim` is added at the top. `optim.Adam` is the same as `Adam` in the [PyTorch](./pytorch.md) page.
-* Two hyperparameters for the training are added.
+* The loss is the binary cross entropy (BCE) of the real/fake judgement (see [Neural networks](./neural_network.md)). In GAN it is called the **adversarial loss**. The Discriminator already ends with Sigmoid, so `nn.BCELoss` is used.
+* Each network has its own **Adam** optimizer. `betas=(0.5, 0.999)` is a setting commonly used for GAN (the default is `(0.9, 0.999)`).
+* `from torch.optim import Adam` is added at the top, and two hyperparameters for the training are added.
 
 ```{literalinclude} ../gan/mnist_gan04.py
 :language: python
@@ -256,7 +205,6 @@ handwritten digits (0-9).
 :end-at: "learning_rate = 2e-4"
 ```
 
-* The loss function and the optimizers are made as follows. Each network has its own optimizer.
 * To see the effect of the training, the images are generated from the same noise (`fixed_noise`) before and after the training.
 
 ```{literalinclude} ../gan/mnist_gan04.py
@@ -266,10 +214,10 @@ handwritten digits (0-9).
 ```
 
 ### Training loop
-* For each batch, the Discriminator is trained (Step A), then the Generator is trained (Step B).
-* `batch_size_current` is the number of images in the batch. It is usually 64, but the last batch has only 32 images.
-* In Step A, `fake_images.detach()` is used. It cuts the connection to the Generator, so `loss_d.backward()` does not calculate the gradients of the Generator (the Generator is trained in Step B).
-* In Step B, the label for the fake images is 1 (real), because the Generator wants the Discriminator to say "real".
+* For each batch, the real images are reshaped as in step 3, and the same number of fake images is made from random noise (`len(real_images)` is 64, but 32 in the last batch).
+* `torch.ones_like(pred_real)` makes 1s with the same shape as `pred_real` ([64, 1]): the labels "real". `torch.zeros_like` makes 0s: the labels "fake".
+* When the Discriminator is trained, `fake_images.detach()` is used. It cuts the connection to the Generator, so `loss_d.backward()` does not calculate the gradients of the Generator.
+* When the Generator is trained, the same fake images are given to the Discriminator again (without `detach()`), and the label is 1 (real), because the Generator wants the Discriminator to say "real".
 
 ```{literalinclude} ../gan/mnist_gan04.py
 :language: python
@@ -282,17 +230,17 @@ handwritten digits (0-9).
   ```
 * The losses are printed after each epoch (the values change every time).
   ```
-  Using device: cuda
-  Epoch 1/30: loss_d = 0.598, loss_g = 2.537
-  Epoch 2/30: loss_d = 0.474, loss_g = 2.302
-  Epoch 3/30: loss_d = 0.363, loss_g = 3.356
+  Using device: cpu
+  Epoch 1/30: loss_d = 0.643, loss_g = 1.789
+  Epoch 2/30: loss_d = 0.481, loss_g = 2.955
+  Epoch 3/30: loss_d = 0.427, loss_g = 2.240
   ...
-  Epoch 29/30: loss_d = 0.878, loss_g = 2.506
-  Epoch 30/30: loss_d = 0.833, loss_g = 1.051
+  Epoch 29/30: loss_d = 1.325, loss_g = 0.646
+  Epoch 30/30: loss_d = 0.921, loss_g = 2.437
   ```
 * Unlike the usual neural networks, the losses do not simply decrease. The Generator and the Discriminator compete: when one becomes better, the loss of the other becomes larger.
 * Also, the printed values are those of the last batch only, so they change a lot. Judge the training by the generated images, not by the losses.
-* After the training of 30 epochs, the images generated from the same noise look like handwritten digits.
+* After the training of 30 epochs, most of the images generated from the same noise look like handwritten digits (some are still unclear).
 
 ```{image} ../fig/mnist_gan_result.png
 :width: 80%
@@ -302,10 +250,10 @@ handwritten digits (0-9).
 ## Summary
 
 **Key points:**
-- **Generator**: Transforms random noise into fake images
-- **Discriminator**: Learns to distinguish real images from fake ones
-- **Adversarial training**: D and G compete - as D gets better at detecting fakes, G gets better at creating them
-- **Result**: After training, G can generate realistic digit images from any random noise input
+* **Generator**: random noise (64 numbers) → image (784 pixels), Tanh at the end.
+* **Discriminator**: image → probability of "real", Sigmoid at the end.
+* **Training**: for each batch, first D is trained with the labels 1 (real) and 0 (fake). Then G is trained with the label 1 for its fake images, so that G learns to fool D.
+* `fake_images.detach()` is used when D is trained, so that the gradients of G are not calculated there.
 
 ### Things to try
 * Change `epochs` in `mnist_gan04.py` (e.g. 1, 5, 30) and compare the generated images.

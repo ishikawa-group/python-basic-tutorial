@@ -11,8 +11,13 @@ import random
 
 random.seed(0)
 
+
+def first_upper(s):
+    """Make the first letter capital: "hello" -> "Hello"."""
+    return s[0].upper() + s[1:]
+
+
 # Names: the bot has to copy the name from the question, so many different names are used.
-# The names in test_names are not used in chat.txt, to check if the chatbot can use new names.
 names = ["Ken", "Yuki", "Hana", "Taro", "Emma", "Liam", "Olivia", "Noah", "Ava", "Lucas",
          "Mia", "Leo", "Sora", "Riku", "Aoi", "Mei", "Kenta", "Haruto", "Yui", "Sakura",
          "Anna", "Ben", "Chris", "David", "Ella", "Frank", "Grace", "Henry", "Iris", "Jack",
@@ -21,18 +26,14 @@ names = ["Ken", "Yuki", "Hana", "Taro", "Emma", "Liam", "Olivia", "Noah", "Ava",
          "Hiro", "Ichiro", "Jun", "Kaito", "Mami", "Naoki", "Ryo", "Shun", "Takumi", "Yuto",
          "Alice", "Bob", "Carol", "Dan", "Eve", "Fred", "Gina", "Hugo", "Ivy", "Jane",
          "Kevin", "Laura", "Mike", "Nora", "Owen", "Peter", "Ruby", "Sara", "Tina", "Vera"]
-test_names = ["Mika", "Daisuke", "Sophie", "Ethan", "Chika", "Ryota", "Julia", "Mio"]
 
 
 def random_name():
     """Half of the names are random letters (e.g. Qelotu). The bot cannot memorize them, so it has to copy them."""
     if random.random() < 0.5:
         return random.choice(names)
-    while True:
-        name = "".join([random.choice("abcdefghijklmnopqrstuvwxyz") for _ in range(random.randint(3, 7))])
-        name = first_upper(name)
-        if name not in test_names:
-            return name
+    name = "".join([random.choice("abcdefghijklmnopqrstuvwxyz") for _ in range(random.randint(3, 7))])
+    return first_upper(name)
 
 
 capitals = {"Japan": "Tokyo", "France": "Paris", "Italy": "Rome", "Germany": "Berlin",
@@ -52,10 +53,6 @@ moods = {"i am good": "Glad to hear that!", "i'm fine": "Glad to hear that!",
          "i am tired": "You should get some rest.", "i'm sleepy": "You should get some rest.",
          "i am sad": "I am sorry to hear that.", "not good": "I am sorry to hear that.",
          "i am hungry": "Let's eat something!"}
-
-
-def first_upper(s):
-    return s[0].upper() + s[1:]
 
 
 def user_text(s):
@@ -158,9 +155,8 @@ def conversation():
     return "\n".join(lines)
 
 
-if __name__ == "__main__":
-    text = "\n\n".join([conversation() for _ in range(4000)]) + "\n"
-    with open("chat.txt", "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"Number of characters: {len(text)}")
-    print(text[:600])
+text = "\n\n".join([conversation() for _ in range(4000)]) + "\n"
+with open("chat.txt", "w", encoding="utf-8") as f:
+    f.write(text)
+print(f"Number of characters: {len(text)}")
+print(text[:600])

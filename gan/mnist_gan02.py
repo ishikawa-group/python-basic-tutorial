@@ -1,6 +1,6 @@
 # GAN for MNIST, step 2: step 1 + Generator
 import torch
-import torch.nn as nn
+from torch import nn
 from torchvision import datasets, transforms
 from torch.utils.data import DataLoader
 import matplotlib.pyplot as plt
@@ -22,7 +22,7 @@ transform = transforms.Compose([
     transforms.Normalize((0.5,), (0.5,)),
 ])
 train_dataset = datasets.MNIST(root="./data", train=True, download=True, transform=transform)
-dataloader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 
 
 def show_images(images, title):
@@ -64,7 +64,4 @@ noise = torch.randn(16, latent_dim).to(device)
 fake_images = generator(noise)
 print("Shape of the noise:", noise.shape)
 print("Shape of the generated images:", fake_images.shape)
-
-real_images, _ = next(iter(dataloader))
-show_images(real_images, "Real images")
 show_images(fake_images, "Generated images (before training)")

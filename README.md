@@ -6,6 +6,6 @@
 * For details, see the table of contents in the left sidebar (on a smartphone, open it with the top-left button)
   * Environment Setup and Python Basics
   * Functions and Class
-  * Neural network
+  * Deep learning basics (neural network, plot, NumPy, PyTorch)
   * Generative adversarial network
   * Transformer

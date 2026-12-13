@@ -3,11 +3,12 @@ import os
 import matplotlib.pyplot as plt
 from PIL import Image
 import torch
-import torch.nn as nn
-import torch.optim as optim
+from torch import nn
+from torch.optim import Adam
 from torch.utils.data import Dataset, DataLoader, random_split
 from torchvision import transforms
-from torchvision.utils import make_grid
+
+torch.manual_seed(42)  # the same random numbers every time
 
 # ----- 1. Hyperparameters -----
 batch_size = 16      # Number of images in one batch
@@ -20,16 +21,9 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 # ----- 2. Dataset -----
-# Color image: 3 channels (RGB), pixel values in [-1, 1]
-color_transform = transforms.Compose([
+# Pixel values are converted from [0, 1] to [-1, 1], as in the GAN basics page
+transform = transforms.Compose([
     transforms.Resize((image_size, image_size)),
-    transforms.ToTensor(),
-    transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5)),
-])
-# Grayscale image: 1 channel, pixel values in [-1, 1]
-gray_transform = transforms.Compose([
-    transforms.Resize((image_size, image_size)),
-    transforms.Grayscale(num_output_channels=1),
     transforms.ToTensor(),
     transforms.Normalize((0.5,), (0.5,)),
 ])
@@ -49,19 +43,15 @@ class ColoringDataset(Dataset):
 
     def __getitem__(self, idx):
         image = Image.open(self.paths[idx]).convert("RGB")
-        return gray_transform(image), color_transform(image)
+        gray = transform(image.convert("L"))  # grayscale image: 1 channel ("L")
+        color = transform(image)              # color image: 3 channels (RGB)
+        return gray, color
 
 
 dataset = ColoringDataset("data/HFAF-small")  # path from the "gan" directory
 
-# 80% of the images are used for the training, and 20% for the test.
-# The seed is fixed, so that the split is the same every time.
-# (torch.Generator makes random numbers. It is not the Generator of GAN.)
-test_size = int(0.2 * len(dataset))
-train_size = len(dataset) - test_size
-train_dataset, test_dataset = random_split(
-    dataset, [train_size, test_size], generator=torch.Generator().manual_seed(42)
-)
+# 80% of the images are used for the training, and 20% for the test
+train_dataset, test_dataset = random_split(dataset, [0.8, 0.2])
 train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
 
@@ -72,17 +62,16 @@ test_gray, test_real = test_gray.to(device), test_real.to(device)
 
 def show_images(image_rows, title):
     """Show the first 8 images of each batch in image_rows (one batch in one row)."""
-    rows = []
-    for images in image_rows:
-        images = images[:8].detach().cpu() * 0.5 + 0.5  # [-1, 1] -> [0, 1]
-        if images.size(1) == 1:
-            images = images.repeat(1, 3, 1, 1)          # grayscale -> 3 channels
-        rows.append(images)
-    grid = make_grid(torch.cat(rows), nrow=8, padding=2)
-    plt.figure(figsize=(12, 1.6 * len(rows)))
-    plt.imshow(grid.permute(1, 2, 0).clamp(0, 1))
-    plt.title(title)
-    plt.axis("off")
+    n_rows = len(image_rows)
+    plt.figure(figsize=(12, 1.6 * n_rows))
+    for row in range(n_rows):
+        for i in range(8):
+            image = image_rows[row][i].detach().cpu() * 0.5 + 0.5  # [-1, 1] -> [0, 1]
+            image = image.permute(1, 2, 0).squeeze()  # [C, H, W] -> [H, W, C] for matplotlib
+            plt.subplot(n_rows, 8, row * 8 + i + 1)
+            plt.imshow(image, cmap="gray", vmin=0, vmax=1)  # cmap is used only for grayscale
+            plt.axis("off")
+    plt.suptitle(title)
     plt.tight_layout()
     plt.show()
 
@@ -188,8 +177,8 @@ discriminator = Discriminator().to(device)
 bce_loss = nn.BCELoss()
 # L1 loss: average difference between the pixels of two images
 l1_loss = nn.L1Loss()
-optimizer_g = optim.Adam(generator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
-optimizer_d = optim.Adam(discriminator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+optimizer_g = Adam(generator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
+optimizer_d = Adam(discriminator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
 
 # ----- 6. Training loop -----
 for epoch in range(epochs):
@@ -198,18 +187,18 @@ for epoch in range(epochs):
         real = real.to(device)
         fake = generator(gray)
 
-        # --- Step A: train the Discriminator ---
+        # --- Train the Discriminator ---
         pred_real = discriminator(gray, real)
         pred_fake = discriminator(gray, fake.detach())
         loss_real = bce_loss(pred_real, torch.ones_like(pred_real))   # real -> 1
         loss_fake = bce_loss(pred_fake, torch.zeros_like(pred_fake))  # fake -> 0
-        loss_d = (loss_real + loss_fake) / 2
+        loss_d = loss_real + loss_fake
 
         optimizer_d.zero_grad()
         loss_d.backward()
         optimizer_d.step()
 
-        # --- Step B: train the Generator ---
+        # --- Train the Generator ---
         pred_fake = discriminator(gray, fake)
         loss_gan = bce_loss(pred_fake, torch.ones_like(pred_fake))    # want D to say "real"
         loss_l1 = l1_loss(fake, real)                                 # want the image close to the original
