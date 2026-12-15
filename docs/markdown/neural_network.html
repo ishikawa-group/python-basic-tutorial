@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="search" title="Search" href="../search.html"><link rel="next" title="PyTorch Basics" href="pytorch.html"><link rel="prev" title="Making a plot in Python" href="plot.html">
+<link rel="search" title="Search" href="../search.html"><link rel="next" title="Convolutional neural networks" href="neural_network_cnn.html"><link rel="prev" title="Making a plot in Python" href="plot.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Neural networks - Python Introduction</title>
@@ -212,6 +212,7 @@
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Neural network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_network_cnn.html">Convolutional neural network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
@@ -265,6 +266,7 @@
 <h1>Neural networks<a class="headerlink" href="#neural-networks" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p>In this lecture, we will learn the basics of the neural network (NN).</p></li>
+<li><p>The convolutional neural network (CNN) and some techniques for the training (dropout, batch normalization) are explained in the <a class="reference internal" href="neural_network_cnn.html"><span class="std std-doc">next page</span></a>.</p></li>
 </ul>
 <section id="perceptron">
 <h2>Perceptron<a class="headerlink" href="#perceptron" title="Link to this heading">¶</a></h2>
@@ -437,181 +439,6 @@ Step 500: loss = 0.0002
 <li><p>The GAN and the Transformer in the later pages are trained with the same four steps, only with larger models and data.</p></li>
 </ul>
 </section>
-<section id="convolutional-neural-networks">
-<h2>Convolutional Neural Networks<a class="headerlink" href="#convolutional-neural-networks" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Convolutional Neural Networks (CNNs) are a class of deep neural networks specifically designed for processing
-structured grid data, such as images.</p></li>
-<li><p>Unlike fully connected layers in MLPs where every neuron connects to all neurons in the previous layer, CNNs use <em>convolutional layers</em> that apply learnable filters to local regions of the input.</p></li>
-</ul>
-<a class="reference internal image-reference" href="../_images/cnn.png"><img alt="../_images/cnn.png" class="align-center" src="../_images/cnn.png" style="width: 90%;" />
-</a>
-<section id="convolutional-layer">
-<h3>Convolutional Layer<a class="headerlink" href="#convolutional-layer" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>A convolutional layer applies a set of learnable filters (kernels) to the input. Each filter slides across the input and computes dot products, producing a <em>feature map</em>.</p></li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Input (5x5)              Kernel (3x3)           Output (3x3)
-┌───┬───┬───┬───┬───┐    ┌───┬───┬───┐         ┌───┬───┬───┐
-│ 1 │ 2 │ 3 │ 0 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
-├───┼───┼───┼───┼───┤    ├───┼───┼───┤    ──▶  ├───┼───┼───┤
-│ 0 │ 1 │ 2 │ 1 │ 0 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
-├───┼───┼───┼───┼───┤    ├───┼───┼───┤         ├───┼───┼───┤
-│ 1 │ 0 │ 1 │ 2 │ 1 │    │ 1 │ 0 │-1 │         │ ? │ ? │ ? │
-├───┼───┼───┼───┼───┤    └───┴───┴───┘         └───┴───┴───┘
-│ 2 │ 1 │ 0 │ 1 │ 0 │
-├───┼───┼───┼───┼───┤    Kernel slides across input,
-│ 0 │ 1 │ 2 │ 0 │ 1 │    computing weighted sums
-└───┴───┴───┴───┴───┘
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>Key parameters:</p>
-<ul>
-<li><p><strong>Kernel size</strong>: The size of the filter (e.g., 3x3, 4x4)</p></li>
-<li><p><strong>Stride</strong>: How many pixels the filter moves at each step. Stride=2 reduces spatial dimensions by half.</p></li>
-<li><p><strong>Padding</strong>: Adding zeros around the input to control output size</p></li>
-</ul>
-</li>
-<li><p>For an input of size <span class="math notranslate nohighlight">\(H \times W\)</span>, the output size after convolution is:</p></li>
-</ul>
-<div class="math-wrapper docutils container">
-<div class="math notranslate nohighlight">
-\[H_{out} = \frac{H_{in} - K + 2P}{S} + 1\]</div>
-</div>
-<p>where <span class="math notranslate nohighlight">\(K\)</span> is kernel size, <span class="math notranslate nohighlight">\(P\)</span> is padding, and <span class="math notranslate nohighlight">\(S\)</span> is stride.</p>
-<ul class="simple">
-<li><p>Why convolution works for images:</p>
-<ul>
-<li><p><strong>Local patterns</strong>: Kernels detect local features (edges, corners, textures)</p></li>
-<li><p><strong>Parameter sharing</strong>: Same kernel applied everywhere → fewer parameters</p></li>
-<li><p><strong>Translation invariance</strong>: Can detect a pattern anywhere in the image</p></li>
-<li><p><strong>Hierarchical features</strong>: Stack layers to detect simple → complex patterns</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="pooling-layers">
-<h3>Pooling Layers<a class="headerlink" href="#pooling-layers" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>Pooling layers reduce the spatial dimensions of the feature maps, which helps:</p>
-<ul>
-<li><p>Reduce computation and number of parameters</p></li>
-<li><p>Provide some translation invariance (small shifts in input don’t change output much)</p></li>
-<li><p>Prevent overfitting by reducing the spatial resolution</p></li>
-</ul>
-</li>
-<li><p><strong>Max Pooling</strong>: Takes the maximum value from each window</p>
-<ul>
-<li><p>Most commonly used pooling method</p></li>
-<li><p>Example: 2x2 max pooling with stride 2 reduces each dimension by half</p></li>
-</ul>
-</li>
-<li><p><strong>Average Pooling</strong>: Takes the average value from each window</p>
-<ul>
-<li><p>Sometimes used in the final layers of a network</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="fully-connected-layers">
-<h3>Fully Connected Layers<a class="headerlink" href="#fully-connected-layers" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>After several convolutional and pooling layers, the feature maps are flattened into a 1D vector.</p></li>
-<li><p>This vector is then passed through one or more <strong>fully connected (FC) layers</strong> (also called dense layers).</p></li>
-<li><p>In FC layers, every neuron is connected to every neuron in the previous layer.</p></li>
-<li><p><strong>Purpose in CNNs</strong>:</p>
-<ul>
-<li><p>Combine features learned by convolutional layers</p></li>
-<li><p>Perform the final classification or regression task</p></li>
-<li><p>The last FC layer typically has the same number of neurons as output classes</p></li>
-</ul>
-</li>
-</ul>
-</section>
-</section>
-<section id="avoiding-the-overfitting">
-<h2>Avoiding the overfitting<a class="headerlink" href="#avoiding-the-overfitting" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Overfitting</strong> occurs when a model learns the training data too well, including its noise and specific details, rather than learning general patterns.</p></li>
-<li><p>An overfitted model performs very well on training data but poorly on new, unseen data.</p></li>
-<li><p>To find overfitting, a part of the data (the <strong>test data</strong>) is not used for the training, and the model is checked with it.</p></li>
-<li><p><strong>Signs of overfitting</strong>:</p>
-<ul>
-<li><p>Training loss decreases but validation/test loss increases</p></li>
-<li><p>Large gap between training accuracy and test accuracy</p></li>
-</ul>
-</li>
-<li><p><strong>Common techniques to prevent overfitting</strong>:</p>
-<ul>
-<li><p>Use more training data</p></li>
-<li><p>Data augmentation (for images: rotation, flipping, cropping)</p></li>
-<li><p>Early stopping (stop training when validation loss starts increasing)</p></li>
-<li><p>Regularization (L1, L2 regularization)</p></li>
-<li><p>Dropout (explained below)</p></li>
-<li><p>Reduce model complexity</p></li>
-</ul>
-</li>
-</ul>
-</section>
-<section id="dropout">
-<h2>Dropout<a class="headerlink" href="#dropout" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><strong>Dropout</strong> is a regularization technique that randomly “drops” (sets to zero) a fraction of neurons during training.</p></li>
-<li><p>During each training step, each neuron has a probability <span class="math notranslate nohighlight">\(p\)</span> (typically 0.5) of being temporarily removed.</p></li>
-<li><p>This prevents neurons from co-adapting too much and forces the network to learn more robust features.</p></li>
-</ul>
-<a class="reference internal image-reference" href="../_images/dropout.png"><img alt="../_images/dropout.png" class="align-center" src="../_images/dropout.png" style="width: 60%;" />
-</a>
-<ul class="simple">
-<li><p><strong>Important</strong>: During testing/inference, dropout is turned off and all neurons are used. To keep the expected output the same in training and inference, the outputs of the remaining neurons are multiplied by <span class="math notranslate nohighlight">\(1/(1-p)\)</span> during training (this is what <code class="docutils literal notranslate"><span class="pre">nn.Dropout</span></code> in PyTorch does), so no scaling is needed at inference.</p></li>
-</ul>
-</section>
-<section id="batch-normalization">
-<h2>Batch Normalization<a class="headerlink" href="#batch-normalization" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Batch normalization is a technique to improve training stability and speed by normalizing the inputs to each layer.</p></li>
-<li><p><strong>Why do we need it?</strong></p>
-<ul>
-<li><p>During training, the distribution of each layer’s inputs changes as the weights are updated</p></li>
-<li><p>This makes training slower because each layer must constantly adapt to new distributions</p></li>
-<li><p>Batch normalization keeps the input distribution stable</p></li>
-</ul>
-</li>
-<li><p><strong>How it works (simple explanation)</strong>:</p>
-<ol class="arabic simple">
-<li><p>For each mini-batch, calculate the mean and variance of the activations</p></li>
-<li><p>Normalize the activations to have mean=0 and variance=1</p></li>
-<li><p>Scale and shift with learnable parameters <span class="math notranslate nohighlight">\(\gamma\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span></p></li>
-</ol>
-</li>
-<li><p>For a mini-batch of activations, it normalizes by:</p></li>
-</ul>
-<div class="math-wrapper amsmath docutils container">
-<div class="amsmath math notranslate nohighlight">
-\[\begin{gather*}
-\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}} \\
-y_i = \gamma \hat{x}_i + \beta
-\end{gather*}\]</div>
-</div>
-<p>where <span class="math notranslate nohighlight">\(\mu_B\)</span> and <span class="math notranslate nohighlight">\(\sigma_B^2\)</span> are the mean and variance of the mini-batch, and <span class="math notranslate nohighlight">\(\gamma\)</span>, <span class="math notranslate nohighlight">\(\beta\)</span> are learnable parameters.</p>
-<ul class="simple">
-<li><p><strong>Example</strong>: Imagine you have activations [100, 200, 150, 50] in a mini-batch</p>
-<ul>
-<li><p>Mean <span class="math notranslate nohighlight">\(\mu_B\)</span> = 125, Variance <span class="math notranslate nohighlight">\(\sigma_B^2\)</span> = 3125</p></li>
-<li><p>After normalization: [-0.45, 1.34, 0.45, -1.34] (approximately)</p></li>
-<li><p>The network then learns optimal <span class="math notranslate nohighlight">\(\gamma\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> to scale/shift these values</p></li>
-</ul>
-</li>
-<li><p>Benefits:</p>
-<ul>
-<li><p>Allows higher learning rates</p></li>
-<li><p>Reduces sensitivity to weight initialization</p></li>
-<li><p>Acts as a form of regularization</p></li>
-</ul>
-</li>
-</ul>
-</section>
 </section>
 
         </article>
@@ -619,12 +446,12 @@ y_i = \gamma \hat{x}_i + \beta
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="pytorch.html">
+          <a class="next-page" href="neural_network_cnn.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">PyTorch Basics</div>
+                <div class="title">Convolutional neural networks</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -685,15 +512,6 @@ y_i = \gamma \hat{x}_i + \beta
 </ul>
 </li>
 <li><a class="reference internal" href="#example-a-small-neural-network-with-pytorch">Example: a small neural network with PyTorch</a></li>
-<li><a class="reference internal" href="#convolutional-neural-networks">Convolutional Neural Networks</a><ul>
-<li><a class="reference internal" href="#convolutional-layer">Convolutional Layer</a></li>
-<li><a class="reference internal" href="#pooling-layers">Pooling Layers</a></li>
-<li><a class="reference internal" href="#fully-connected-layers">Fully Connected Layers</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#avoiding-the-overfitting">Avoiding the overfitting</a></li>
-<li><a class="reference internal" href="#dropout">Dropout</a></li>
-<li><a class="reference internal" href="#batch-normalization">Batch Normalization</a></li>
 </ul>
 </li>
 </ul>

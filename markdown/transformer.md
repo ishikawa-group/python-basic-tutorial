@@ -422,7 +422,7 @@ Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the th
         Output
 ```
 
-* **Dropout** is also used after the self-attention and the MLP (see [Neural networks](./neural_network.md)).
+* **Dropout** is also used after the self-attention and the MLP (see [Dropout](./neural_network_cnn.md#dropout)).
 
 ### Whole model
 * The whole model is as follows. This type of model is called the *GPT-like* (or *decoder-only*) Transformer.

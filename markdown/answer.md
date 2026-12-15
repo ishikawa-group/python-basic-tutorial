@@ -163,3 +163,39 @@ plt.xlabel("x")
 plt.ylabel("f = cos(x)")
 plt.show()
 ```
+
+## CNN
+1. The output is as follows. For example, the top-left value is (1 + 0 + 1) × 1 + (2 + 1 + 0) × 0 + (3 + 2 + 1) × (-1) = -4.
+```
+[[-4.  0.  4.]
+ [ 0. -2.  2.]
+ [ 0. -1.  1.]]
+```
+* It can be calculated with numpy as follows.
+```python
+import numpy as np
+
+x = np.array([[1, 2, 3, 0, 1],
+              [0, 1, 2, 1, 0],
+              [1, 0, 1, 2, 1],
+              [2, 1, 0, 1, 0],
+              [0, 1, 2, 0, 1]])
+kernel = np.array([[1, 0, -1],
+                   [1, 0, -1],
+                   [1, 0, -1]])
+
+output = np.zeros((3, 3))
+for i in range(3):
+    for j in range(3):
+        part = x[i:i+3, j:j+3]                # 3x3 part of the input under the kernel
+        output[i, j] = np.sum(part * kernel)  # sum of the products
+print(output)
+```
+2.
+```python
+def output_size(h_in, k, s, p):
+    return (h_in - k + 2 * p) // s + 1
+
+print(output_size(5, 3, 1, 0))   # 3
+print(output_size(64, 4, 2, 1))  # 32
+```

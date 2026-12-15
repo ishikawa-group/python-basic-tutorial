@@ -212,6 +212,7 @@
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_network_cnn.html">Convolutional neural network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
@@ -419,7 +420,7 @@
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>With <code class="docutils literal notranslate"><span class="pre">random_split</span></code>, 80% of the images are used for the training and 20% for the test. The colorized images shown in this page are those of the test set: images that the Generator has never seen in the training (see <a class="reference internal" href="neural_network.html#avoiding-the-overfitting"><span class="std std-ref">Avoiding the overfitting</span></a>).</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">random_split</span></code>, 80% of the images are used for the training and 20% for the test. The colorized images shown in this page are those of the test set: images that the Generator has never seen in the training (see <a class="reference internal" href="neural_network_cnn.html#avoiding-the-overfitting"><span class="std std-ref">Avoiding the overfitting</span></a>).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">torch.manual_seed(42)</span></code> at the top of the script fixes the random numbers, so the same test images are shown in all the steps.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dataset</span> <span class="o">=</span> <span class="n">ColoringDataset</span><span class="p">(</span><span class="s2">"data/HFAF-small"</span><span class="p">)</span>  <span class="c1"># path from the "gan" directory</span>
@@ -453,7 +454,7 @@ Range of the pixel values: -1.0 to 1.0
 <h2>Step 2: Generator<a class="headerlink" href="#step-2-generator" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Next, we write the part <code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Generator</span></code>, which makes a color image (3 channels) from a grayscale image (1 channel).</p></li>
-<li><p>In the GAN basics page, the images were treated as 784 numbers in a row. Here we use the <strong>convolution</strong>, which is suitable for images (see <a class="reference internal" href="neural_network.html"><span class="std std-doc">Neural networks</span></a>).</p>
+<li><p>In the GAN basics page, the images were treated as 784 numbers in a row. Here we use the <strong>convolution</strong>, which is suitable for images (see <a class="reference internal" href="neural_network_cnn.html"><span class="std std-doc">Convolutional neural networks</span></a>).</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">nn.Conv2d(in_channels,</span> <span class="pre">out_channels,</span> <span class="pre">kernel_size,</span> <span class="pre">stride,</span> <span class="pre">padding)</span></code> applies the convolution to images of the shape [Batch, Channels, Height, Width]. <code class="docutils literal notranslate"><span class="pre">out_channels</span></code> is the number of filters, i.e. the number of channels of the output.</p></li>
 <li><p>In this page, all the convolutions use <code class="docutils literal notranslate"><span class="pre">kernel_size=4,</span> <span class="pre">stride=2,</span> <span class="pre">padding=1</span></code>. With this setting, <code class="docutils literal notranslate"><span class="pre">Conv2d</span></code> makes the height and width <strong>half</strong>: (64 - 4 + 2×1) / 2 + 1 = 32.</p></li>
@@ -679,7 +680,7 @@ e3 [256, 8x8] (bottleneck) ─────────────────�
 </div>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Generator</span></code> part is replaced with the following. A skip connection is made with <code class="docutils literal notranslate"><span class="pre">torch.cat([...,</span> <span class="pre">...],</span> <span class="pre">dim=1)</span></code>, which puts two outputs of the same size together along the channels (the same as the grayscale and color images in the Discriminator).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nn.BatchNorm2d</span></code> is the batch normalization (see <a class="reference internal" href="neural_network.html"><span class="std std-doc">Neural networks</span></a>), which makes the training of the deeper network stable.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nn.BatchNorm2d</span></code> is the batch normalization (see <a class="reference internal" href="neural_network_cnn.html#batch-normalization"><span class="std std-ref">Batch Normalization</span></a>), which makes the training of the deeper network stable.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 3. Generator -----</span>
 <span class="c1"># Network: grayscale image -&gt; color image</span>

@@ -50,7 +50,7 @@
 :end-before: "dataset = ColoringDataset"
 ```
 
-* With `random_split`, 80% of the images are used for the training and 20% for the test. The colorized images shown in this page are those of the test set: images that the Generator has never seen in the training (see [Avoiding the overfitting](./neural_network.md#avoiding-the-overfitting)).
+* With `random_split`, 80% of the images are used for the training and 20% for the test. The colorized images shown in this page are those of the test set: images that the Generator has never seen in the training (see [Avoiding the overfitting](./neural_network_cnn.md#avoiding-the-overfitting)).
 * `torch.manual_seed(42)` at the top of the script fixes the random numbers, so the same test images are shown in all the steps.
 
 ```{literalinclude} ../gan/coloring01.py
@@ -74,7 +74,7 @@ Range of the pixel values: -1.0 to 1.0
 
 ## Step 2: Generator
 * Next, we write the part `3. Generator`, which makes a color image (3 channels) from a grayscale image (1 channel).
-* In the GAN basics page, the images were treated as 784 numbers in a row. Here we use the **convolution**, which is suitable for images (see [Neural networks](./neural_network.md)).
+* In the GAN basics page, the images were treated as 784 numbers in a row. Here we use the **convolution**, which is suitable for images (see [Convolutional neural networks](./neural_network_cnn.md)).
   - `nn.Conv2d(in_channels, out_channels, kernel_size, stride, padding)` applies the convolution to images of the shape [Batch, Channels, Height, Width]. `out_channels` is the number of filters, i.e. the number of channels of the output.
   - In this page, all the convolutions use `kernel_size=4, stride=2, padding=1`. With this setting, `Conv2d` makes the height and width **half**: (64 - 4 + 2×1) / 2 + 1 = 32.
   - `nn.ConvTranspose2d` (the *transposed convolution*) does the opposite: with the same setting, it makes the height and width **double**. It also has weights, so it learns how to make the image larger.
@@ -192,7 +192,7 @@ e3 [256, 8x8] (bottleneck) ─────────────────�
 ```
 
 * The `3. Generator` part is replaced with the following. A skip connection is made with `torch.cat([..., ...], dim=1)`, which puts two outputs of the same size together along the channels (the same as the grayscale and color images in the Discriminator).
-* `nn.BatchNorm2d` is the batch normalization (see [Neural networks](./neural_network.md)), which makes the training of the deeper network stable.
+* `nn.BatchNorm2d` is the batch normalization (see [Batch Normalization](./neural_network_cnn.md#batch-normalization)), which makes the training of the deeper network stable.
 
 ```{literalinclude} ../gan/coloring05.py
 :language: python
