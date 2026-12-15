@@ -82,6 +82,78 @@ $$
 
 * Here, $y_i$ is the actual class label (e.g. 0 or 1) obtained from the labeled data. $p(y_i)$ is the probability of that class, calculated from the model. When $p(y_i)$ is close to $y_i$, the BCE loss is small.
 
+## Example: a small neural network with PyTorch
+* The following is the simplest example of a neural network with PyTorch. The network learns the curve $y = \sin x$ from 100 points.
+* It can be executed by itself in a code cell of Google Colab (it takes a few seconds). PyTorch is explained in detail in [PyTorch](./pytorch.md), and the graph in [Plot](./plot.md). Here, just see the flow of the training.
+
+```python
+import torch
+from torch import nn
+from torch.optim import Adam
+import matplotlib.pyplot as plt
+
+torch.manual_seed(0)
+
+# Data: 100 points of y = sin(x)
+x = torch.linspace(-3, 3, 100).view(-1, 1)  # shape [100, 1]: 100 data, 1 input each
+y = torch.sin(x)                            # the answer
+
+# Model: input (1) -> hidden layer (16 neurons, tanh) -> output (1)
+model = nn.Sequential(
+    nn.Linear(1, 16),
+    nn.Tanh(),
+    nn.Linear(16, 1),
+)
+
+mse_loss = nn.MSELoss()  # mean squared error
+optimizer = Adam(model.parameters(), lr=0.01)
+
+y_before = model(x).detach()  # prediction before the training
+
+# Training
+for step in range(1, 501):
+    prediction = model(x)               # 1. forward: calculate the output
+    loss = mse_loss(prediction, y)      # 2. loss: how far from the answer
+    optimizer.zero_grad()
+    loss.backward()                     # 3. backpropagation: calculate the gradients
+    optimizer.step()                    # 4. update the weights
+    if step % 100 == 0:
+        print(f"Step {step}: loss = {loss.item():.4f}")
+
+# Result
+plt.plot(x, y, ".", label="data (answer)")
+plt.plot(x, y_before, label="before training")
+plt.plot(x, model(x).detach(), label="after training")
+plt.xlabel("x")
+plt.ylabel("y")
+plt.legend()
+plt.show()
+```
+
+* What the code does:
+  - **Data**: `x` is 100 numbers from -3 to 3, and `y = sin(x)` is the answer for each of them. `.view(-1, 1)` makes the shape [100, 1]: 100 data with 1 input each.
+  - **Model**: an MLP with one hidden layer of 16 neurons. `nn.Linear` calculates the weighted sums (with the biases), and `nn.Tanh` is the activation function. `nn.Sequential` connects them in order.
+  - **Loss**: this is not a classification but a *regression* (predicting a number), so the mean squared error (MSE) is used instead of the BCE: the average of (prediction − answer)².
+  - **Training**: the four numbered lines in the loop are repeated. `optimizer.zero_grad()` clears the gradients of the previous step. Adam is an improved version of the gradient descent.
+  - `.detach()` is needed to give the output of the model to matplotlib.
+* The following is printed, and the graph is shown.
+
+```
+Step 100: loss = 0.0107
+Step 200: loss = 0.0036
+Step 300: loss = 0.0009
+Step 400: loss = 0.0003
+Step 500: loss = 0.0002
+```
+
+```{image} ../fig/nn_example.png
+:width: 70%
+:align: center
+```
+
+* Before the training, the weights are random, so the output (orange) is far from the data. After 500 steps, the loss is almost 0, and the output (green) is on the data.
+* The GAN and the Transformer in the later pages are trained with the same four steps, only with larger models and data.
+
 ## Convolutional Neural Networks
 * Convolutional Neural Networks (CNNs) are a class of deep neural networks specifically designed for processing 
   structured grid data, such as images.

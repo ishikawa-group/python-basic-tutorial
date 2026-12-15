@@ -1,4 +1,4 @@
-# Text generation, step 4: the model of step 3 is replaced with self-attention
+# Text generation, step 4: the model of step 3 is extended to the Transformer (GPT-like model)
 import math
 import torch
 from torch import nn
@@ -12,6 +12,9 @@ block_size = 64        # Length of each text (number of characters)
 steps = 3000           # Number of training steps (one batch is used in one step)
 learning_rate = 1e-3
 embed_dim = 128        # Size of the vector expressing each character
+num_heads = 4          # Number of heads in the self-attention
+num_layers = 3         # Number of Transformer blocks
+dropout = 0.1          # Ratio of the values set to zero randomly during the training
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
@@ -86,14 +89,50 @@ class SelfAttention(nn.Module):
         return weight @ v                                             # [B, T, head_size]
 
 
-class AttentionModel(nn.Module):
-    """Embedding -> self-attention (once) -> scores (logits) of the next characters."""
+class MultiHeadAttention(nn.Module):
+    """Several self-attentions (heads) in parallel; their outputs are put together."""
+
+    def __init__(self):
+        super().__init__()
+        head_size = embed_dim // num_heads  # 128 // 4 = 32
+        self.heads = nn.ModuleList([SelfAttention(head_size) for _ in range(num_heads)])
+        self.proj = nn.Linear(embed_dim, embed_dim)
+
+    def forward(self, x):
+        out = torch.cat([head(x) for head in self.heads], dim=-1)  # [B, T, embed_dim]
+        return self.proj(out)
+
+
+class Block(nn.Module):
+    """Transformer block: self-attention + MLP, each with a skip connection."""
+
+    def __init__(self):
+        super().__init__()
+        self.norm1 = nn.LayerNorm(embed_dim)
+        self.attention = MultiHeadAttention()
+        self.norm2 = nn.LayerNorm(embed_dim)
+        self.mlp = nn.Sequential(
+            nn.Linear(embed_dim, 4 * embed_dim),
+            nn.ReLU(),
+            nn.Linear(4 * embed_dim, embed_dim),
+        )
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x):
+        x = x + self.dropout(self.attention(self.norm1(x)))  # collect information from other positions
+        x = x + self.dropout(self.mlp(self.norm2(x)))        # process it at each position
+        return x
+
+
+class Transformer(nn.Module):
+    """Small GPT-like model: characters -> scores (logits) of the next characters."""
 
     def __init__(self):
         super().__init__()
         self.token_embedding = nn.Embedding(vocab_size, embed_dim)     # what the character is
         self.position_embedding = nn.Embedding(block_size, embed_dim)  # where the character is
-        self.attention = SelfAttention(embed_dim)
+        self.blocks = nn.ModuleList([Block() for _ in range(num_layers)])
+        self.norm = nn.LayerNorm(embed_dim)
         self.output = nn.Linear(embed_dim, vocab_size)  # vector -> scores of the next character
 
     def forward(self, ids):
@@ -102,14 +141,33 @@ class AttentionModel(nn.Module):
         position = torch.arange(T, device=device)  # 0, 1, ..., T-1
 
         x = self.token_embedding(ids) + self.position_embedding(position)  # [B, T, embed_dim]
-        x = self.attention(x)                                              # [B, T, embed_dim]
+        for block in self.blocks:
+            x = block(x)                                                   # [B, T, embed_dim]
+        x = self.norm(x)
         return self.output(x)                                              # [B, T, vocab_size]
 
 
-model = AttentionModel().to(device)
+model = Transformer().to(device)
 print(f"Number of parameters: {sum([p.numel() for p in model.parameters()])}")
 
-# ----- 4. Training -----
+# ----- 4. Generation -----
+def generate(prompt, length):
+    """Generate text by predicting the next character again and again."""
+    model.eval()
+    ids = torch.tensor([encode(prompt)], device=device)  # [1, T]
+
+    with torch.no_grad():
+        for _ in range(length):
+            logits = model(ids[:, -block_size:])     # use the last block_size characters
+            logits = logits[:, -1, :]                # scores of the next character
+            probs = torch.softmax(logits, dim=-1)    # scores -> probabilities
+            next_id = torch.multinomial(probs, num_samples=1)  # choose one according to the probabilities
+            ids = torch.cat([ids, next_id], dim=1)   # add it to the text
+
+    return decode(ids[0].tolist())
+
+
+# ----- 5. Training -----
 criterion = nn.CrossEntropyLoss()
 optimizer = Adam(model.parameters(), lr=learning_rate)
 
@@ -144,22 +202,7 @@ for step in range(1, steps + 1):
         test_loss = evaluate(test_data)
         print(f"Step {step}/{steps}: train loss = {train_loss:.3f}, test loss = {test_loss:.3f}")
 
-# ----- 5. Generation -----
-def generate(prompt, length):
-    """Generate text by predicting the next character again and again."""
-    model.eval()
-    ids = torch.tensor([encode(prompt)], device=device)  # [1, T]
-
-    with torch.no_grad():
-        for _ in range(length):
-            logits = model(ids[:, -block_size:])     # use the last block_size characters
-            logits = logits[:, -1, :]                # scores of the next character
-            probs = torch.softmax(logits, dim=-1)    # scores -> probabilities
-            next_id = torch.multinomial(probs, num_samples=1)  # choose one according to the probabilities
-            ids = torch.cat([ids, next_id], dim=1)   # add it to the text
-
-    return decode(ids[0].tolist())
-
-
+# Text generated after the training
 print("-" * 50)
-print(generate(prompt="\n", length=300))
+print("Text generated after the training:")
+print(generate(prompt="\n", length=500))

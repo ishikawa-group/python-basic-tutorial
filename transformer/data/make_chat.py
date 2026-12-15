@@ -1,4 +1,4 @@
-# Make simple conversations for the chatbot (textgen06.py) and save them to chat.txt
+# Make simple conversations for the chatbot (textgen05.py) and save them to chat.txt
 #
 #   USER: hi
 #   BOT: Hello! How can I help you?

@@ -1,4 +1,5 @@
-# Text generation, step 3: step 2 + training (complete program with the minimal model)
+# Text generation, step 3: the model of step 2 is replaced with self-attention
+import math
 import torch
 from torch import nn
 from torch.optim import Adam
@@ -9,7 +10,8 @@ torch.manual_seed(0)
 batch_size = 64        # Number of texts in one batch
 block_size = 64        # Length of each text (number of characters)
 steps = 3000           # Number of training steps (one batch is used in one step)
-learning_rate = 1e-2
+learning_rate = 1e-3
+embed_dim = 128        # Size of the vector expressing each character
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
@@ -52,25 +54,79 @@ def get_batch(data):
 
 
 # ----- 3. Model -----
-class BigramModel(nn.Module):
-    """Predict the next character from the current character only.
+class SelfAttention(nn.Module):
+    """Self-attention.
 
-    The model is just a table of [vocab_size, vocab_size]:
-    the row of the current character gives the scores (logits) of the next character.
+    Each character collects information from the earlier characters.
+    The mask prevents looking at the later characters (the answer to predict).
     """
+
+    def __init__(self, head_size):
+        super().__init__()
+        self.head_size = head_size  # size of the query, key, and value vectors
+        self.query = nn.Linear(embed_dim, head_size)
+        self.key = nn.Linear(embed_dim, head_size)
+        self.value = nn.Linear(embed_dim, head_size)
+
+    def forward(self, x):
+        T = x.shape[1]  # text length
+        q = self.query(x)
+        k = self.key(x)
+        v = self.value(x)
+
+        # Attention weights: how much each position looks at the other positions
+        weight = q @ k.transpose(-2, -1) / math.sqrt(self.head_size)  # [B, T, T]
+
+        # Mask: position t can look at positions 0, ..., t only
+        mask = torch.tril(torch.ones(T, T, device=device))
+        weight = weight.masked_fill(mask == 0, float("-inf"))         # hide the later positions
+        weight = torch.softmax(weight, dim=-1)                        # each row sums to 1
+
+        # Weighted sum of the values
+        return weight @ v                                             # [B, T, head_size]
+
+
+class AttentionModel(nn.Module):
+    """Embedding -> self-attention (once) -> scores (logits) of the next characters."""
 
     def __init__(self):
         super().__init__()
-        self.table = nn.Embedding(vocab_size, vocab_size)
+        self.token_embedding = nn.Embedding(vocab_size, embed_dim)     # what the character is
+        self.position_embedding = nn.Embedding(block_size, embed_dim)  # where the character is
+        self.attention = SelfAttention(embed_dim)
+        self.output = nn.Linear(embed_dim, vocab_size)  # vector -> scores of the next character
 
     def forward(self, ids):
-        # ids: [B, T] (IDs of the characters) -> logits: [B, T, vocab_size]
-        return self.table(ids)
+        # ids: [B, T] (IDs of the characters)
+        B, T = ids.shape
+        position = torch.arange(T, device=device)  # 0, 1, ..., T-1
+
+        x = self.token_embedding(ids) + self.position_embedding(position)  # [B, T, embed_dim]
+        x = self.attention(x)                                              # [B, T, embed_dim]
+        return self.output(x)                                              # [B, T, vocab_size]
 
 
-model = BigramModel().to(device)
+model = AttentionModel().to(device)
+print(f"Number of parameters: {sum([p.numel() for p in model.parameters()])}")
 
-# ----- 4. Training -----
+# ----- 4. Generation -----
+def generate(prompt, length):
+    """Generate text by predicting the next character again and again."""
+    model.eval()
+    ids = torch.tensor([encode(prompt)], device=device)  # [1, T]
+
+    with torch.no_grad():
+        for _ in range(length):
+            logits = model(ids[:, -block_size:])     # use the last block_size characters
+            logits = logits[:, -1, :]                # scores of the next character
+            probs = torch.softmax(logits, dim=-1)    # scores -> probabilities
+            next_id = torch.multinomial(probs, num_samples=1)  # choose one according to the probabilities
+            ids = torch.cat([ids, next_id], dim=1)   # add it to the text
+
+    return decode(ids[0].tolist())
+
+
+# ----- 5. Training -----
 criterion = nn.CrossEntropyLoss()
 optimizer = Adam(model.parameters(), lr=learning_rate)
 
@@ -105,22 +161,7 @@ for step in range(1, steps + 1):
         test_loss = evaluate(test_data)
         print(f"Step {step}/{steps}: train loss = {train_loss:.3f}, test loss = {test_loss:.3f}")
 
-# ----- 5. Generation -----
-def generate(prompt, length):
-    """Generate text by predicting the next character again and again."""
-    model.eval()
-    ids = torch.tensor([encode(prompt)], device=device)  # [1, T]
-
-    with torch.no_grad():
-        for _ in range(length):
-            logits = model(ids[:, -block_size:])     # use the last block_size characters
-            logits = logits[:, -1, :]                # scores of the next character
-            probs = torch.softmax(logits, dim=-1)    # scores -> probabilities
-            next_id = torch.multinomial(probs, num_samples=1)  # choose one according to the probabilities
-            ids = torch.cat([ids, next_id], dim=1)   # add it to the text
-
-    return decode(ids[0].tolist())
-
-
+# Text generated after the training
 print("-" * 50)
+print("Text generated after the training:")
 print(generate(prompt="\n", length=300))

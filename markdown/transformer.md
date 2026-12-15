@@ -4,6 +4,7 @@
 * It is the basis of the large language models such as ChatGPT (GPT means *Generative Pre-trained Transformer*).
 * Like GAN, it can generate something new. Here we generate text instead of images.
 * **Before this page**, read [Neural networks](./neural_network.md) and [PyTorch](./pytorch.md). The GAN pages are not needed, but some parts are compared with them.
+* In the [next page](./transformer_chatbot.md), the model of this page is made into a chatbot.
 
 ## Text generation
 * A model that generates text is called a **language model**. What it does is simple: it **predicts the next character** from the text so far.
@@ -26,34 +27,21 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 ```
 
 ## Building the program step by step
-* In this page, we make the program of the text generation **little by little**, in six steps. In the last step it becomes a chatbot.
+* In this page, we make the program of the text generation **little by little**, in four steps. The complete program has five parts.
 
 | Step | Script | What is added | What you see |
 |------|--------|---------------|--------------|
-| 1 | `textgen01.py` | Data | Text converted to integers, pairs of input and target |
-| 2 | `textgen02.py` | Minimal model and generation | Text generated before the training (random characters) |
-| 3 | `textgen03.py` | Training | Text generated after the training |
-| 4 | `textgen04.py` | Self-attention (in the model) | Lower loss |
-| 5 | `textgen05.py` | Transformer blocks (in the model) | Text that looks like English |
-| 6 | `textgen06.py` | Conversations (as the data), chat (instead of generation) | A conversation with the bot |
+| 1 | `textgen01.py` | `1. Hyperparameters`, `2. Data` | Text converted to integers, pairs of input and target |
+| 2 | `textgen02.py` | `3. Model` (the simplest one), `4. Generation`, `5. Training` | Text generated before and after the training |
+| 3 | `textgen03.py` | Self-attention (in the model) | Lower loss |
+| 4 | `textgen04.py` | Transformer blocks (in the model) | Text that looks like English |
 
-* The complete program has the following five parts.
-
-```
-1. Hyperparameters    <- each step adds or changes what it needs
-2. Data               <- Step 1 (conversations in Step 6)
-3. Model              <- Step 2 (minimal model), improved in Steps 4 and 5
-4. Training           <- Step 3
-5. Generation         <- Step 2 (chat in Step 6)
-```
-
-* Steps 1-3 make a complete program with the simplest model. Steps 4 and 5 **only replace the model** (and change a few hyperparameters).
-* In step 6, the data and the generation are changed (and two hyperparameters). The model is the same as step 5.
+* Steps 1 and 2 make a complete program with the simplest model. Steps 3 and 4 **only replace the model** (and change a few hyperparameters).
 
 ### Preparation
 * The text in `transformer/data/stories.txt` is used for the training. It contains about 1,400 short stories for small children (about 1.1 million characters), written with simple words.
   - The stories were taken from the [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) dataset (license: [CDLA-Sharing-1.0](https://cdla.dev/sharing-1-0/)) with `data/make_stories.py`.
-* The training in steps 4-6 is much faster with GPU. In Google Colab, choose the GPU runtime **first** (see [Environment setup](./setup.md)). Changing the runtime later deletes the downloaded files.
+* Step 4 takes about 6 minutes with CPU, and is much faster with GPU. In Google Colab, choose the GPU runtime **first** (see [Environment setup](./setup.md)). Changing the runtime later deletes the downloaded files.
 * Then execute the scripts in the [transformer](https://github.com/ishikawa-group/python-basic-tutorial/tree/main/transformer) directory (see [Running the scripts](./pytorch.md#running-the-scripts-of-the-following-pages)). In Google Colab:
   ```
   !git clone https://github.com/ishikawa-group/python-basic-tutorial.git
@@ -63,39 +51,12 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 
 ## Step 1: Data
 * First, we only prepare the data: read the text, convert it to integers, and make the pairs of input and target.
-
-### From characters to vectors
-* A neural network cannot treat the characters directly, so we convert them in two steps.
-  1. **Tokenization**: give an integer (ID) to each character.
-  2. **Embedding**: convert each ID to a vector. The vectors are learned during the training. In PyTorch, `nn.Embedding` is used.
-
-* Very small example:
-
-```python
-import torch
-from torch import nn
-
-text = "hello world"
-chars = sorted(set(text))               # characters used in the text
-print(chars)                            # [' ', 'd', 'e', 'h', 'l', 'o', 'r', 'w']
-
-ids = [chars.index(c) for c in text]    # tokenization
-print(ids)                              # [3, 2, 4, 4, 5, 0, 7, 5, 6, 4, 1]
-
-embedding = nn.Embedding(len(chars), 4)  # each character becomes a vector of size 4
-x = embedding(torch.tensor(ids))
-print(x.shape)                          # torch.Size([11, 4])
-```
-
-* Python notes:
-  - `set(text)` makes the set of the characters (without duplicates), and `sorted` sorts them.
-  - `[chars.index(c) for c in text]` is a *list comprehension* (see [If, for, and while](./if_for.md)). It makes a list by repeating `chars.index(c)` for each character `c` in `text`. `chars.index(c)` is the position of `c` in `chars`.
-* The tokenization is done in this step. The embedding is a part of the model, so it appears from step 2.
-
-### Code
+* A neural network cannot treat the characters directly, so they are converted in two steps.
+  1. **Tokenization**: give an integer (ID) to each character. This is done in this step.
+  2. **Embedding**: convert each ID to a vector. The vectors are learned during the training, so this is a part of the model (from step 2).
 * Two hyperparameters are needed for the data. One batch has `batch_size` texts, each of which has `block_size` characters.
-* `torch.manual_seed(0)` fixes the random numbers, so that the same result is obtained when the script is executed again.
-* `device` is GPU when it is available.
+  - `torch.manual_seed(0)` fixes the random numbers, so that the same result is obtained when the script is executed again.
+  - `device` is GPU when it is available.
 
 ```{literalinclude} ../transformer/textgen01.py
 :language: python
@@ -103,7 +64,9 @@ print(x.shape)                          # torch.Size([11, 4])
 :end-before: "# ----- 2. Data -----"
 ```
 
-* The text file is read as one string. `chars` is the list of all the characters used in the text, as in the small example above. `encode` converts a string to a list of integers, and `decode` converts it back.
+* The text file is read as one string. `chars` is the list of all the characters used in the text. `encode` converts a string to a list of integers (the position of each character in `chars`), and `decode` converts it back.
+  - `set(text)` makes the set of the characters (without duplicates), and `sorted` sorts them.
+  - `[chars.index(c) for c in string]` is a *list comprehension* (see [If, for, and while](./if_for.md)). It makes a list by repeating `chars.index(c)` for each character `c` in `string`.
   - `"".join(...)` connects a list of characters to one string.
 
 ```{literalinclude} ../transformer/textgen01.py
@@ -145,7 +108,7 @@ First 100 characters:
 Once upon a time, in a warm and sunny place, there was a big pit. A little boy named Tom liked to pl
 --------------------------------------------------
 Number of kinds of the characters (vocab_size): 67
-Characters: ['\n', ' ', '!', '"', "'", ',', '-', '.', '1', '2', '3', '5', '9', ':', ';', '?', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'Y', 'Z', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+Characters: '\n !"\',-.12359:;?ABCDEFGHIJKLMNOPQRSTUVWYZabcdefghijklmnopqrstuvwxyz'
 encode('Hello') -> [23, 45, 52, 52, 55]
 decode([23, 45, 52, 52, 55]) -> Hello
 --------------------------------------------------
@@ -156,19 +119,21 @@ when the input is 'o', the next character is ' '
 when the input is 'o ', the next character is 'b'
 when the input is 'o b', the next character is 'e'
 when the input is 'o be', the next character is ','
-when the input is 'o be,', the next character is ' '
-when the input is 'o be, ', the next character is 'c'
-when the input is 'o be, c', the next character is 'a'
-when the input is 'o be, ca', the next character is 'n'
 ```
 
 * The text has 67 kinds of characters, so each character becomes an integer from 0 to 66.
 * One batch has 64 texts of 64 characters.
 * There is a target at every position of the input, so the model learns to predict the next character from the first 1, 2, ..., 64 characters at the same time.
 
-## Step 2: Minimal model and generation
-* Next, we add a model and the function to generate text. The model is not trained yet in this step.
-* `from torch import nn` is added at the top.
+## Step 2: Minimal model, generation, and training
+* Next, we add the three remaining parts: a model, the function to generate text, and the training. With this step, the program has all the five parts.
+* `from torch import nn` and `from torch.optim import Adam` are added at the top, and two hyperparameters for the training are added.
+
+```{literalinclude} ../transformer/textgen02.py
+:language: python
+:start-at: "steps = 3000"
+:end-at: "learning_rate = 1e-2"
+```
 
 ### Bigram model
 * We start from the simplest model: it predicts the next character **from the current character only**. This is called the **bigram model** (a bigram is a pair of neighboring characters).
@@ -178,10 +143,10 @@ when the input is 'o be, ca', the next character is 'n'
 ```{literalinclude} ../transformer/textgen02.py
 :language: python
 :start-at: "# ----- 3. Model -----"
-:end-before: "# ----- 5. Generation -----"
+:end-before: "# ----- 4. Generation -----"
 ```
 
-* In the comments of the scripts, `B` means the batch size and `T` means the text length.
+* In the comments of the scripts, `B` means the batch size and `T` means the text length. The model gives 67 scores at each of the 64 positions of the 64 texts: [64, 64] → [64, 64, 67].
 
 ### Generating text
 * With a model, the text is generated as follows.
@@ -194,7 +159,7 @@ when the input is 'o be, ca', the next character is 'n'
 
 ```{literalinclude} ../transformer/textgen02.py
 :language: python
-:start-at: "# ----- 5. Generation -----"
+:start-at: "# ----- 4. Generation -----"
 :end-before: "# ----- Check"
 ```
 
@@ -202,40 +167,13 @@ when the input is 'o be, ca', the next character is 'n'
 * `logits[:, -1, :]` takes the scores at the last position, which are the scores of the next character.
 * `torch.cat` adds the chosen character to the end of the text.
 * The text given first is called the **prompt**, and the generated text continues from it.
-* To check them, we give one batch to the model, and generate 300 characters from the prompt of a line break (`"\n"`).
+* To check it, 100 characters are generated **before the training**, from the prompt of a line break (`"\n"`).
 
 ```{literalinclude} ../transformer/textgen02.py
 :language: python
 :start-at: "# ----- Check"
+:end-before: "# ----- 5. Training -----"
 ```
-
-* Execute the script.
-  ```
-  %run textgen02.py
-  ```
-* The following is printed.
-
-```{code-block} text
-:class: wrap
-
-Using device: cpu
-Shape of the input: torch.Size([64, 64])
-Shape of the output: torch.Size([64, 64, 67])
---------------------------------------------------
-
-s?u9tg,a-BHfAr-9tZNCq5MTv!;-jaaMgR
-RYHe!Vgt-yrp1b xqaC o;zw UyTovcRSId2nbDNUiO2upq-STr!
-oWyKJq"Q;ga1!""zenIw;.pYw"wSaJvGOz.PUwuTYH;"3eFyv3w,!tHSvdtwG1
-MTYQ?J9trUIJcarJ,:Hv!:WPo G:suTiePBHSYb
-MgOBruPBpB;'!Vw1JctfWTLwH-'D.qbyiCg.2BhWr3eP-OJw.AH;u
-g--JN.pPeV;qq"iUpYquYynGjyWwOJNNwrLIdYOAL5tmzItNoun2B'"
-```
-
-* The model gives 67 scores at each of the 64 positions of the 64 texts.
-* The model is **not trained yet**, so the generated text is just a row of random characters.
-
-## Step 3: Training
-* Then we train the model. With this step, the program has all the five parts.
 
 ### Loss function
 * Predicting the next character is the classification problem: choose one from all the characters (67 kinds).
@@ -246,36 +184,21 @@ g--JN.pPeV;qq"iUpYquYynGjyWwOJNNwrLIdYOAL5tmzItNoun2B'"
 * The target is given as the ID (integer) of the correct character.
 * The softmax function is included in `nn.CrossEntropyLoss`, so the model outputs the scores before the softmax (logits).
 
-### Code
-* `from torch.optim import Adam` is added at the top, and two hyperparameters for the training are added.
-
-```{literalinclude} ../transformer/textgen03.py
-:language: python
-:start-at: "steps = 3000"
-:end-at: "learning_rate = 1e-2"
-```
-
+### Training
 * In each step of the training, one batch is given to the model, the loss between the output and the target is calculated, and the model is updated. This is the same as the training of the other neural networks.
 * `nn.CrossEntropyLoss` takes the scores of the shape [number of data, number of classes], so the output and the target are reshaped with `view`: [64, 64, 67] → [4096, 67], and [64, 64] → [4096]. (`-1` in `view` means "calculate this size automatically".)
 * `model.train()` and `model.eval()` switch the model between the training mode and the evaluation mode (see [PyTorch](./pytorch.md)).
 * Every 500 steps, the function `evaluate` calculates the average loss for the training data and for the test data.
+* After the training, 300 characters are generated with the same function.
 
-```{literalinclude} ../transformer/textgen03.py
+```{literalinclude} ../transformer/textgen02.py
 :language: python
-:start-at: "# ----- 4. Training -----"
-:end-before: "# ----- 5. Generation -----"
+:start-at: "# ----- 5. Training -----"
 ```
 
-* After the training, the text is generated with the same function as step 2.
-
-```{literalinclude} ../transformer/textgen03.py
-:language: python
-:start-at: 'print("-" * 50)'
-```
-
-* Execute the script. It takes about 10 seconds.
+* Execute the script. It takes about 15 seconds.
   ```
-  %run textgen03.py
+  %run textgen02.py
   ```
 * The following is printed (the generated text is different in every environment).
 
@@ -283,27 +206,37 @@ g--JN.pPeV;qq"iUpYquYynGjyWwOJNNwrLIdYOAL5tmzItNoun2B'"
 :class: wrap
 
 Using device: cpu
-Step 1/3000: train loss = 4.715, test loss = 4.714
-Step 500/3000: train loss = 2.353, test loss = 2.360
-Step 1000/3000: train loss = 2.292, test loss = 2.303
-Step 1500/3000: train loss = 2.292, test loss = 2.294
-Step 2000/3000: train loss = 2.289, test loss = 2.281
-Step 2500/3000: train loss = 2.275, test loss = 2.285
-Step 3000/3000: train loss = 2.278, test loss = 2.288
+Text generated before the training:
+
+:gJ!:U9H-OZL5SH;h2lji
+vtGLmW
+TVtoWQyK'"3x!9JrOnFH.ItGw;"fs5M9 NyEh1zpY2sk
+Vn ;j3KFyji
+sFLE"aqWTxay G
 --------------------------------------------------
+Step 1/3000: train loss = 4.709, test loss = 4.714
+Step 500/3000: train loss = 2.360, test loss = 2.356
+Step 1000/3000: train loss = 2.295, test loss = 2.297
+Step 1500/3000: train loss = 2.291, test loss = 2.290
+Step 2000/3000: train loss = 2.282, test loss = 2.289
+Step 2500/3000: train loss = 2.279, test loss = 2.288
+Step 3000/3000: train loss = 2.286, test loss = 2.287
+--------------------------------------------------
+Text generated after the training:
 
+On ende Luner d anorinesor. d r. wand mplllirewe, bNoute he, s tedis. yes th they haly loorig t sinoong br anothery tidane hed?" ane fan ted ne oga ow bid The l.
 
-
-Sachen lendedsap bererenan tther he ast Tunda lk toknd lo hera ur itind saimomar. sends a Andetavend ende Luner d anorinesor. d r. ir p mplllirewe, bNoute he, s tedis. yes th they haly loorig t sinoong br anothery tidane hed?" ane fr " ugene oga ow bikis l l.
-Oned, is anke walshey Thale. f giry to
+Ameysis anke wal?"
+Wharbin. f giry toonga y t, d lpund fan fthe Splor averbe Tid as tollindacknd Thealousogaix tad. aik. ttoutotied, t be
 ```
 
+* Before the training, the model gives random scores, so the generated text is just a row of random characters.
 * At the first step the loss is about 4.7. If the model gave the same probability 1/67 to all the characters, the loss would be $-\ln(1/67) = \ln 67 = 4.20$. The untrained model gives random scores, so the loss is a little larger than that: it knows nothing yet.
 * The loss decreases to about 2.3, and does not become lower than that, because the model looks at one character only.
-* The generated text still has no words, but it is clearly different from that of step 2: the frequent pairs of characters such as "th" and "he" appear, and the lengths of the "words" and the lines are similar to those of the original text.
-* Now we have a complete program: data → model → training → generation. In the following steps, we improve the model only.
+* The text generated after the training still has almost no words, but it is clearly different from that before the training: the frequent pairs of characters such as "th" and "he" appear, and the lengths of the "words" are similar to those of English.
+* Now we have a complete program: data → model → generation → training. In the following steps, we improve the model only.
 
-## Step 4: Self-attention
+## Step 3: Self-attention
 * To predict the next character, the model should look at the characters before it. For example, after "Once upon a ti" the next character is probably "m", but we cannot know it from the last "i" only.
 * **Attention** is the mechanism for it: each character collects the information from the other characters, and how much it looks at each character is learned.
 * When the characters of a text look at each other in the same text, it is called **self-attention**.
@@ -392,9 +325,9 @@ x = token_embedding(character) + position_embedding(position)
 ```
 
 ### Code
-* The hyperparameters are as follows. `embed_dim` is the size of the vector of each character. The learning rate is made smaller than that of step 3, because the model becomes larger.
+* The hyperparameters are as follows. `embed_dim` is the size of the vector of each character. The learning rate is made smaller than that of step 2, because the model becomes larger.
 
-```{literalinclude} ../transformer/textgen04.py
+```{literalinclude} ../transformer/textgen03.py
 :language: python
 :start-at: "# ----- 1. Hyperparameters -----"
 :end-before: "device = "
@@ -402,19 +335,19 @@ x = token_embedding(character) + position_embedding(position)
 
 * `import math` is added at the top (for `math.sqrt`).
 * The `3. Model` part is replaced with the following. The `SelfAttention` class is the same calculation as the example above.
-  - The argument `head_size` is the size of the query, key, and value vectors. In this step it is the same as `embed_dim` (`SelfAttention(embed_dim)`); in step 5 it becomes smaller.
+  - The argument `head_size` is the size of the query, key, and value vectors. In this step it is the same as `embed_dim` (`SelfAttention(embed_dim)`); in step 4 it becomes smaller.
 * In `AttentionModel`, each character is converted to a vector of size `embed_dim` (not to the scores as in the bigram model), and the vector of its position is added. After the self-attention, the last linear layer (`output`) converts the vectors to the scores of the next character.
 * `p.numel()` is the number of values in the parameter `p`, so the printed sum is the number of all the parameters of the model.
 
-```{literalinclude} ../transformer/textgen04.py
+```{literalinclude} ../transformer/textgen03.py
 :language: python
 :start-at: "# ----- 3. Model -----"
-:end-before: "# ----- 4. Training -----"
+:end-before: "# ----- 4. Generation -----"
 ```
 
-* The other parts are the same as step 3. Execute the script. It takes about 40 seconds with CPU.
+* The other parts are the same as step 2, except that the check (the text before the training) is removed. Execute the script. It takes about 40 seconds with CPU.
   ```
-  %run textgen04.py
+  %run textgen03.py
   ```
 * The following is printed.
 
@@ -431,18 +364,19 @@ Step 2000/3000: train loss = 2.021, test loss = 2.022
 Step 2500/3000: train loss = 2.019, test loss = 2.006
 Step 3000/3000: train loss = 2.008, test loss = 2.019
 --------------------------------------------------
+Text generated after the training:
 
 Once. I was lifle wes permy gont torowther, Asid thep lakn't the so ay sin, hand ase red torun! Thery lowwa it thenda fur Ms awas itth therey.
 
 Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the the biak he to the srat wasiman ther. He hecatruge her tle bugre toertery ws o
 ```
 
-* The loss becomes lower than that of step 3 (test loss: 2.29 → 2.02), because each character can now look at the characters before it.
+* The loss becomes lower than that of step 2 (test loss: 2.29 → 2.02), because each character can now look at the characters before it.
 * The generated text is still far from English, but some short words such as "was", "the", "and", and "her" start to appear.
 * However, the attention is used only once, and its result is directly converted to the scores by one linear layer. This is too simple to use the collected information well.
 
-## Step 5: Transformer
-* Finally, we extend the model of step 4 to the Transformer, by adding the following.
+## Step 4: Transformer
+* Finally, we extend the model of step 3 to the Transformer, by adding the following.
 
 ### Multi-head attention
 * In practice, several attentions are calculated in parallel and their results are put together. Each of them is called a **head**, and this is called **multi-head attention**.
@@ -507,39 +441,39 @@ Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the th
 ### Code
 * Three hyperparameters are added.
 
-```{literalinclude} ../transformer/textgen05.py
+```{literalinclude} ../transformer/textgen04.py
 :language: python
 :start-at: "num_heads = 4"
 :end-at: "dropout = 0.1"
 ```
 
-* The `SelfAttention` class is the same as step 4. The new `MultiHeadAttention` class has `num_heads` of them, each with vectors of size `embed_dim // num_heads` (= 128 // 4 = 32). Their outputs ([B, T, 32] each) are connected with `torch.cat` into [B, T, 128] and passed to a linear layer (`proj`).
+* The `SelfAttention` class is the same as step 3. The new `MultiHeadAttention` class has `num_heads` of them, each with vectors of size `embed_dim // num_heads` (= 128 // 4 = 32). Their outputs ([B, T, 32] each) are connected with `torch.cat` into [B, T, 128] and passed to a linear layer (`proj`).
   - `nn.ModuleList` is a list of layers. A normal Python list cannot be used here, because PyTorch would not find (and not train) the parameters of the layers in it.
 
-```{literalinclude} ../transformer/textgen05.py
+```{literalinclude} ../transformer/textgen04.py
 :language: python
 :pyobject: MultiHeadAttention
 ```
 
 * The `Block` class is the Transformer block in the above figure. The MLP has two linear layers; the hidden layer is 4 times larger than `embed_dim` (512), as in the original Transformer.
 
-```{literalinclude} ../transformer/textgen05.py
+```{literalinclude} ../transformer/textgen04.py
 :language: python
 :pyobject: Block
 ```
 
-* The `Transformer` class is the whole model. Compared with `AttentionModel` of step 4, the self-attention is replaced with `num_layers` blocks, and the layer normalization is added before the last linear layer.
+* The `Transformer` class is the whole model. Compared with `AttentionModel` of step 3, the self-attention is replaced with `num_layers` blocks, and the layer normalization is added before the last linear layer.
   - `nn.ModuleList` is the list of layers (see `MultiHeadAttention` above). In `forward`, the blocks are applied one by one.
 
-```{literalinclude} ../transformer/textgen05.py
+```{literalinclude} ../transformer/textgen04.py
 :language: python
 :start-at: "class Transformer(nn.Module):"
-:end-before: "# ----- 4. Training -----"
+:end-before: "# ----- 4. Generation -----"
 ```
 
-* The other parts are the same as step 4 (500 characters are generated instead of 300). Execute the script. It takes about 6 minutes with CPU, and is much faster with GPU.
+* The other parts are the same as step 3 (500 characters are generated instead of 300). Execute the script. It takes about 6 minutes with CPU, and is much faster with GPU.
   ```
-  %run textgen05.py
+  %run textgen04.py
   ```
 * The following is printed.
 
@@ -556,6 +490,7 @@ Step 2000/3000: train loss = 1.072, test loss = 1.151
 Step 2500/3000: train loss = 1.045, test loss = 1.110
 Step 3000/3000: train loss = 1.005, test loss = 1.084
 --------------------------------------------------
+Text generated after the training:
 
 
 Once upon a time things. One day, there was a longlace of a pond of a box. The fat took a rock boy. The dog was very happy and said, "You're playing. I can give the true and her form to dim. I am Tandy taning good bite. The old them. The calerar and said fancy laughed. Tim laughed and careful. Tom did not want to him, she would reple invite turn drove if I is good dry. But But, they thought Yevi would clap content. Zoom. Grandmy played for their back!"
@@ -567,168 +502,11 @@ The cat smiled and looked for her mom. Tim
 
 | Step | Model | Number of parameters | Test loss |
 |------|-------|----------------------|-----------|
-| 3 | Bigram model | 4,489 | 2.29 |
-| 4 | Self-attention (once) | 74,947 | 2.02 |
-| 5 | Transformer | 620,483 | 1.08 |
+| 2 | Bigram model | 4,489 | 2.29 |
+| 3 | Self-attention (once) | 74,947 | 2.02 |
+| 4 | Transformer | 620,483 | 1.08 |
 
 * Note that the model has only about 0.6 million parameters and learned from the text of 1 MB. The large language models have more than billions of parameters and learn from far larger text, but the basic mechanism is the same.
-
-## Step 6: Chatbot
-* The model of step 5 is not a chatbot. It only continues the given text: even if we give a question, it continues the text as a story.
-* However, a chatbot is also a language model. The conversation so far is written as one text, and the model writes the continuation of the text, which is used as the answer of the bot.
-
-```
-USER: hi                               ┐
-BOT: Hello! How can I help you?        │ the text so far
-USER: what is the capital of France?   │ (given to the model)
-BOT:                                   ┘
-     The capital of France is Paris.   <- continued by the model
-```
-
-* Therefore we can make a chatbot only by changing the text for the training to conversations. **The model is the same as step 5.**
-* ChatGPT etc. also work in this way, although the models and the training data are far larger.
-
-### Conversation data
-* `data/chat.txt` has about 4,000 short conversations (about 1 million characters). It was made by the script `data/make_chat.py`.
-
-```
-USER: i'm Fred
-BOT: Nice to meet you, Fred!
-USER: What's the capital of Canada?
-BOT: The capital of Canada is Ottawa.
-USER: how's it going?
-BOT: I am fine, thank you. How about you?
-USER: i am happy
-BOT: Glad to hear that!
-USER: thank you
-BOT: You are welcome!
-```
-
-* The conversations are made by combining the following topics randomly.
-
-| Topic | Example of the user | Answer of the bot |
-|-------|---------------------|-------------------|
-| Greeting | `hi`, `good morning` | `Hello! How can I help you?` |
-| Your name | `my name is Ken` | `Nice to meet you, Ken!` |
-| Asking your name | `what is my name?` | `Your name is Ken.` (the name told before) |
-| Name of the bot | `who are you?` | `I am a tiny chatbot made with a Transformer.` |
-| How are you | `how are you?` → `i am tired` | `I am fine, ...` → `You should get some rest.` |
-| Capitals (16 countries) | `what is the capital of Japan?` | `The capital of Japan is Tokyo.` |
-| Colors, animal sounds, food | `what color is the sky?` | `The sky is blue.` |
-| Others | `can you sing?` | `Sorry, I don't know.` |
-| Thanks, goodbye | `thank you`, `bye` | `You are welcome!` |
-
-* The user lines are written in different ways (with or without a capital letter or `?`), as people do.
-* Half of the names are random letters such as `Tvcadug`. The bot cannot memorize such names, so it has to learn to **copy the name** from the earlier line. This is a typical job of the attention.
-
-### Code
-* Only three parts are changed from step 5. First, two hyperparameters are changed.
-  - The text is longer (`block_size`), so that the model can look at the earlier lines of the conversation.
-  - The learning rate is larger. With the learning rate of step 5, the bot learned to copy the names much more slowly.
-
-```{literalinclude} ../transformer/textgen06.py
-:language: python
-:start-at: "block_size = 128"
-:end-at: "learning_rate = 2e-3"
-:emphasize-lines: 1,3
-```
-
-* The text for the training is `data/chat.txt`.
-
-```{literalinclude} ../transformer/textgen06.py
-:language: python
-:start-at: "# ----- 2. Data -----"
-:end-at: "text = f.read()"
-```
-
-* The `5. Generation` part is replaced with the chat.
-  - `reply` is similar to `generate` of step 5. The differences are:
-    1. It takes the character with the highest score (`torch.argmax`) instead of a random choice, so the softmax is not needed. With the random choice, the bot sometimes chose a wrong character: asked about France, it once said "The capital of Brazil is Brasilia." (`keepdim=True` keeps the shape [1, 1], the same as the output of `torch.multinomial`, so `torch.cat` works as before.)
-    2. It stops at the end of the line, because the answer of the bot is one line (100 characters at most).
-    3. It returns only the new part of the text (the answer): the first `len(history)` characters are removed.
-  - `history` keeps the conversation in the same format as `data/chat.txt`. The input of the user and `BOT: ` are added to it, and the model continues it.
-  - `input()` shows a box to type in, both in Google Colab and in the terminal.
-  - `while True:` repeats until `break` (see [If, for, and while](./if_for.md)). The chat ends when an empty line is entered.
-  - The characters not used in `data/chat.txt` (e.g. Japanese characters) are removed from the input, because the model does not know them.
-
-```{literalinclude} ../transformer/textgen06.py
-:language: python
-:start-at: "# ----- 5. Chat -----"
-```
-
-* Execute the script. It takes about 13 minutes with CPU, and is much faster with GPU.
-  ```
-  %run textgen06.py
-  ```
-* After the training, type a message and press Enter. Enter an empty line to finish. The following is an example.
-
-```{code-block} text
-:class: wrap
-
-Using device: cpu
-Number of parameters: 626876
-Step 1/3000: train loss = 3.626, test loss = 3.621
-Step 500/3000: train loss = 0.272, test loss = 0.280
-Step 1000/3000: train loss = 0.234, test loss = 0.225
-Step 1500/3000: train loss = 0.192, test loss = 0.205
-Step 2000/3000: train loss = 0.187, test loss = 0.196
-Step 2500/3000: train loss = 0.183, test loss = 0.196
-Step 3000/3000: train loss = 0.176, test loss = 0.194
---------------------------------------------------
-Talk to the bot. Enter an empty line to finish.
-USER: hi
-BOT: Hello! How can I help you?
-USER: my name is Ken
-BOT: Nice to meet you, Ken!
-USER: what is my name?
-BOT: Your name is Ken.
-USER: how are you?
-BOT: I am fine, thank you. How about you?
-USER: i am tired
-BOT: You should get some rest.
-USER: what is the capital of France?
-BOT: The capital of France is Paris.
-USER: what sound does a cat make?
-BOT: A cat says meow.
-USER: tell me a joke
-BOT: Nice to meet you, Rjoke!
-USER: thank you
-BOT: You are welcome!
-```
-
-* The loss is very small (about 0.2) compared with step 5, because the answers of the bot are always the same for the same question. Most of the loss comes from the lines of the user, which cannot be predicted.
-* The bot answers correctly to the kinds of questions in `data/chat.txt`, and remembers the name told before: when the bot writes `Your name is`, the attention looks back at the name in the earlier line.
-* However, it cannot answer other questions. To `tell me a joke`, which is not in the data, it wrote a strange answer.
-* The following is another conversation with the same bot, which shows two more limitations.
-
-```
-USER: hello
-BOT: Hello! How can I help you?
-USER: my name is Mika
-BOT: Nice to meet you, Mika!
-USER: what color is a banana?
-BOT: A bananana is yellow.
-USER: do you like ramen?
-BOT: Yes! I love ramen.
-USER: what is the capital of Germany?
-BOT: The capital of Germany is Berlin.
-USER: what is my name?
-BOT: Your name is Berlin.
-```
-
-* **New words**: `Mika` is not in `data/chat.txt`. The bot copied it correctly here, but in another conversation it answered `Your name is Miks.`, and it wrote `Daike` for `Daisuke`. The bot learned to copy names to some extent (thanks to the random names), but not perfectly. Names such as `Ken` and `Yuki`, which are in the data, are almost always correct. Even a known word can be wrong, as in `bananana`.
-* **Length of the text**: the model looks at the last `block_size` = 128 characters only. When `what is my name?` was asked, the line with the name was already out of the 128 characters, so the bot could not find it. Large language models also have such a limit (called the *context length*), but it is much longer (tens of thousands of tokens or more).
-* The bot always chooses the character with the highest score, so the same question always gets the same answer in your environment, but it may be different from this page.
-
-## Comparison with GAN
-
-| | GAN | Transformer (language model) |
-|---|-----|------------------------------|
-| **Generates** | Image (all the pixels at once) | Text (one token by one) |
-| **Networks** | Two (Generator and Discriminator) | One |
-| **Training** | Two networks compete | Predict the next token |
-| **Loss** | BCE (+ L1) | Cross entropy |
-| **Randomness** | Random noise as the input | Random choice of the next token |
 
 ## Summary
 
@@ -738,86 +516,11 @@ BOT: Your name is Berlin.
 - **Self-attention**: each character collects the information from the earlier characters
 - **Transformer**: stack of the blocks of the self-attention and the MLP
 - The program was made in the order of data → minimal model → generation → training, and then only the model was improved
-- **Chatbot**: the same language model trained with conversations; the conversation is written as one text, and the model continues it
 
 ### Things to try
-* Change `prompt` in the last line of `textgen05.py` to some words (e.g. `prompt="One day, a little dog"`), and see how the text continues. Only the characters contained in the training text can be used.
-* Change `steps`, `embed_dim`, `num_heads`, or `num_layers` in `textgen05.py`, and see how the loss and the generated text change.
-* Change `block_size` to a small value (e.g. 4). The model can look at fewer characters, so the text becomes poor.
-* Remove `+ self.position_embedding(position)` in `textgen04.py`. The loss becomes close to that of step 3, which shows that the order of the characters is important.
-* Use other text you like instead of `data/stories.txt`. You can also change `num_characters` in `data/make_stories.py` to use more stories.
-* Add your own topics to `data/make_chat.py`, make `data/chat.txt` again, and train the chatbot of step 6. In Google Colab, `data/chat.txt` is made again by the following line (`cd data && python make_chat.py` moves to `data` and then runs the script; the directory of the notebook is not changed). On your own computer, run the same command (without `!`) in the terminal, and then go back to the `transformer` directory by `cd ..`.
-  ```
-  !cd data && python make_chat.py
-  ```
+* Change `prompt` in the last line of `textgen04.py` to some words (e.g. `prompt="One day, a little dog"`), and see how the text continues. Only the characters contained in the training text can be used.
+* Change `steps`, `embed_dim`, `num_heads`, or `num_layers` in `textgen04.py`, and see how the loss and the generated text change.
+* Remove `+ self.position_embedding(position)` in `textgen03.py`. The loss becomes close to that of step 2, which shows that the order of the characters is important.
 
-## Appendix: a chatbot with a pretrained model
-* The chatbot of step 6 can answer only the kinds of questions in `data/chat.txt`.
-* Real chatbots use far larger models trained with far more text. Many of such models are published, and they can be used easily with the [transformers](https://huggingface.co/docs/transformers) library of Hugging Face.
-* Here we use **Qwen2.5-0.5B-Instruct**, a small chat model with about 0.5 billion parameters (about 800 times the model of step 6). It was trained with a huge amount of text, and then with conversations.
-
-| | Step 6 | Qwen2.5-0.5B-Instruct |
-|---|---|---|
-| Number of parameters | 0.6 million | 494 million |
-| Token | One character | A part of a word (151,665 kinds) |
-| Training text | 1 MB of simple conversations | Trillions of tokens, then conversations |
-| Can answer | The topics in `data/chat.txt` only | Many topics, also in Japanese |
-
-* The script is `transformer/chatbot_pretrained.py`. The model (about 1 GB) is downloaded automatically at the first run. In Google Colab, `transformers` is already installed. On your own computer, install it by `pip install transformers`.
-
-```{literalinclude} ../transformer/chatbot_pretrained.py
-:language: python
-:start-at: "# ----- 1. Settings -----"
-```
-
-* `AutoModelForCausalLM` loads the model. A *causal language model* is a model that predicts the next token, like our model.
-* `tokenizer(prompt, return_tensors="pt")` converts the text to the IDs of the tokens, as PyTorch tensors (`"pt"`). `**inputs` passes them to `model.generate`.
-* `model.generate` predicts the next token again and again, like `reply` of step 6. It stops when the model outputs the token meaning "end of the answer".
-* `skip_special_tokens=True` removes the special tokens such as `<|im_end|>` from the answer.
-* `tokenizer.apply_chat_template` converts the conversation to one text, like `history` of step 6. For example, the first message `Hello!` becomes the following text (shown with `show_prompt = True`).
-  - `<|im_start|>user` and `<|im_start|>assistant` play the same role as `USER:` and `BOT:` of step 6. The model continues the text after `<|im_start|>assistant`.
-  - The first part (`system`) is an instruction to the bot, which is added automatically.
-
-```
-<|im_start|>system
-You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
-<|im_start|>user
-Hello!<|im_end|>
-<|im_start|>assistant
-```
-
-* Execute the script.
-  ```
-  %run chatbot_pretrained.py
-  ```
-* The following is an example (it took about 15 seconds in total with CPU). The model chooses the next token randomly to some extent, so your answers will be different.
-* In Google Colab, a warning about `HF_TOKEN` may be shown at the first run. You can ignore it.
-
-```{code-block} text
-:class: wrap
-
-Using device: cpu
-Number of parameters: 494032768
-Number of tokens: 151665
-Tokens of 'Transformers are amazing!': ['Transform', 'ers', ' are', ' amazing', '!'] [8963, 388, 525, 7897, 0]
---------------------------------------------------
-Talk to the bot. Enter an empty line to finish.
-USER: Hello!
-BOT: Hello! How can I assist you today?
-USER: My name is Mika.
-BOT: Mika! Nice to meet you. Is there anything specific you'd like to discuss or ask about? I'm here to help with any questions you might have.
-USER: What is the capital of France?
-BOT: The capital of France is Paris. It's a city that has been its seat of government and culture for over 200 years.
-USER: What is my name?
-BOT: Your name is Mika.
-USER: Explain what a Transformer is in two sentences.
-BOT: A Transformer is a type of neural network architecture designed to model sequential data, such as natural language text or audio signals. It consists of multiple layers of transformer blocks that each process the input sequence through several transformations before producing an output sequence. The primary advantage of Transformers is their ability to handle large amounts of sequential data efficiently and accurately.
-USER: 日本語で話せますか？
-BOT: はい、日本語で話すことができます。何をお手伝いできますか？
-USER: ありがとう
-BOT: どういたしまして！他に何かお手伝いできることはありますか？
-```
-
-* The tokens are parts of words: `Transformers` is divided into `Transform` and `ers`. The model has 151,665 kinds of tokens, while the model of step 6 has 60 kinds of characters.
-* The bot answers various questions, remembers the name, and also speaks Japanese.
-* However, the answers are not always right. For example, "for over 200 years" in the answer about Paris is wrong, and the explanation of the Transformer has three sentences, not two. Small models often make such mistakes.
+### Next
+* In the [next page](./transformer_chatbot.md), the Transformer of step 4 is trained with conversations, and becomes a chatbot.

@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="search" title="Search" href="../search.html"><link rel="next" title="Making a plot in Python" href="plot.html"><link rel="prev" title="Class in python" href="class.html">
+<link rel="search" title="Search" href="../search.html"><link rel="next" title="PyTorch Basics" href="pytorch.html"><link rel="prev" title="Making a plot in Python" href="plot.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Neural networks - Python Introduction</title>
@@ -209,9 +209,9 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Deep learning basics</span></p>
 <ul class="current">
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Neural network</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Neural network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
@@ -222,6 +222,7 @@
 <p class="caption" role="heading"><span class="caption-text">Transformer</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="transformer.html">Transformer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transformer_chatbot.html">Transformer (chatbot)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Answers</span></p>
 <ul>
@@ -360,6 +361,81 @@ abruptly, which can make gradient descent bounce around). However, in practice, 
 <li><p>Here, <span class="math notranslate nohighlight">\(y_i\)</span> is the actual class label (e.g. 0 or 1) obtained from the labeled data. <span class="math notranslate nohighlight">\(p(y_i)\)</span> is the probability of that class, calculated from the model. When <span class="math notranslate nohighlight">\(p(y_i)\)</span> is close to <span class="math notranslate nohighlight">\(y_i\)</span>, the BCE loss is small.</p></li>
 </ul>
 </section>
+</section>
+<section id="example-a-small-neural-network-with-pytorch">
+<h2>Example: a small neural network with PyTorch<a class="headerlink" href="#example-a-small-neural-network-with-pytorch" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The following is the simplest example of a neural network with PyTorch. The network learns the curve <span class="math notranslate nohighlight">\(y = \sin x\)</span> from 100 points.</p></li>
+<li><p>It can be executed by itself in a code cell of Google Colab (it takes a few seconds). PyTorch is explained in detail in <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>, and the graph in <a class="reference internal" href="plot.html"><span class="std std-doc">Plot</span></a>. Here, just see the flow of the training.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Adam</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="c1"># Data: 100 points of y = sin(x)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># shape [100, 1]: 100 data, 1 input each</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                            <span class="c1"># the answer</span>
+
+<span class="c1"># Model: input (1) -&gt; hidden layer (16 neurons, tanh) -&gt; output (1)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Tanh</span><span class="p">(),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<span class="p">)</span>
+
+<span class="n">mse_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>  <span class="c1"># mean squared error</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+
+<span class="n">y_before</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span>  <span class="c1"># prediction before the training</span>
+
+<span class="c1"># Training</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">501</span><span class="p">):</span>
+    <span class="n">prediction</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>               <span class="c1"># 1. forward: calculate the output</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">mse_loss</span><span class="p">(</span><span class="n">prediction</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>      <span class="c1"># 2. loss: how far from the answer</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                     <span class="c1"># 3. backpropagation: calculate the gradients</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                    <span class="c1"># 4. update the weights</span>
+    <span class="k">if</span> <span class="n">step</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Step </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2">: loss = </span><span class="si">{</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Result</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"data (answer)"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y_before</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"before training"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">detach</span><span class="p">(),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"after training"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"y"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>What the code does:</p>
+<ul>
+<li><p><strong>Data</strong>: <code class="docutils literal notranslate"><span class="pre">x</span></code> is 100 numbers from -3 to 3, and <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">sin(x)</span></code> is the answer for each of them. <code class="docutils literal notranslate"><span class="pre">.view(-1,</span> <span class="pre">1)</span></code> makes the shape [100, 1]: 100 data with 1 input each.</p></li>
+<li><p><strong>Model</strong>: an MLP with one hidden layer of 16 neurons. <code class="docutils literal notranslate"><span class="pre">nn.Linear</span></code> calculates the weighted sums (with the biases), and <code class="docutils literal notranslate"><span class="pre">nn.Tanh</span></code> is the activation function. <code class="docutils literal notranslate"><span class="pre">nn.Sequential</span></code> connects them in order.</p></li>
+<li><p><strong>Loss</strong>: this is not a classification but a <em>regression</em> (predicting a number), so the mean squared error (MSE) is used instead of the BCE: the average of (prediction − answer)².</p></li>
+<li><p><strong>Training</strong>: the four numbered lines in the loop are repeated. <code class="docutils literal notranslate"><span class="pre">optimizer.zero_grad()</span></code> clears the gradients of the previous step. Adam is an improved version of the gradient descent.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.detach()</span></code> is needed to give the output of the model to matplotlib.</p></li>
+</ul>
+</li>
+<li><p>The following is printed, and the graph is shown.</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Step 100: loss = 0.0107
+Step 200: loss = 0.0036
+Step 300: loss = 0.0009
+Step 400: loss = 0.0003
+Step 500: loss = 0.0002
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../_images/nn_example.png"><img alt="../_images/nn_example.png" class="align-center" src="../_images/nn_example.png" style="width: 70%;" />
+</a>
+<ul class="simple">
+<li><p>Before the training, the weights are random, so the output (orange) is far from the data. After 500 steps, the loss is almost 0, and the output (green) is on the data.</p></li>
+<li><p>The GAN and the Transformer in the later pages are trained with the same four steps, only with larger models and data.</p></li>
+</ul>
 </section>
 <section id="convolutional-neural-networks">
 <h2>Convolutional Neural Networks<a class="headerlink" href="#convolutional-neural-networks" title="Link to this heading">¶</a></h2>
@@ -543,23 +619,23 @@ y_i = \gamma \hat{x}_i + \beta
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="plot.html">
+          <a class="next-page" href="pytorch.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Making a plot in Python</div>
+                <div class="title">PyTorch Basics</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="class.html">
+          <a class="prev-page" href="plot.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Class in python</div>
+                <div class="title">Making a plot in Python</div>
                 
               </div>
             </a>
@@ -608,6 +684,7 @@ y_i = \gamma \hat{x}_i + \beta
 <li><a class="reference internal" href="#loss-function">Loss function</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#example-a-small-neural-network-with-pytorch">Example: a small neural network with PyTorch</a></li>
 <li><a class="reference internal" href="#convolutional-neural-networks">Convolutional Neural Networks</a><ul>
 <li><a class="reference internal" href="#convolutional-layer">Convolutional Layer</a></li>
 <li><a class="reference internal" href="#pooling-layers">Pooling Layers</a></li>

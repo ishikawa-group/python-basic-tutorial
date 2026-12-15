@@ -1,4 +1,4 @@
-# Text generation, step 5: the model of step 4 is extended to the Transformer (GPT-like model)
+# Chatbot: the Transformer of textgen04.py is trained with conversations, and used as a chatbot
 import math
 import torch
 from torch import nn
@@ -8,9 +8,9 @@ torch.manual_seed(0)
 
 # ----- 1. Hyperparameters -----
 batch_size = 64        # Number of texts in one batch
-block_size = 64        # Length of each text (number of characters)
+block_size = 128       # Length of each text (number of characters): longer, to remember the conversation
 steps = 3000           # Number of training steps (one batch is used in one step)
-learning_rate = 1e-3
+learning_rate = 2e-3   # larger than textgen04.py, so that the bot learns to copy the names faster
 embed_dim = 128        # Size of the vector expressing each character
 num_heads = 4          # Number of heads in the self-attention
 num_layers = 3         # Number of Transformer blocks
@@ -20,8 +20,8 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 # ----- 2. Data -----
-# Short stories for small children, from TinyStories (about 1.1 million characters)
-with open("data/stories.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
+# Simple conversations made by data/make_chat.py (about 1 million characters)
+with open("data/chat.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
     text = f.read()
 
 chars = sorted(set(text))   # all the characters used in the text
@@ -150,7 +150,25 @@ class Transformer(nn.Module):
 model = Transformer().to(device)
 print(f"Number of parameters: {sum([p.numel() for p in model.parameters()])}")
 
-# ----- 4. Training -----
+# ----- 4. Generation -----
+def reply(history):
+    """Generate the answer of the bot: the next characters until the end of the line."""
+    model.eval()
+    ids = torch.tensor([encode(history)], device=device)  # [1, T]
+
+    with torch.no_grad():
+        for _ in range(100):                         # 100 characters at most
+            logits = model(ids[:, -block_size:])     # use the last block_size characters
+            logits = logits[:, -1, :]                # scores of the next character
+            next_id = torch.argmax(logits, dim=-1, keepdim=True)  # choose the character with the highest score
+            if decode([next_id.item()]) == "\n":
+                break                                # the answer ends at the end of the line
+            ids = torch.cat([ids, next_id], dim=1)   # add it to the text
+
+    return decode(ids[0].tolist())[len(history):]   # only the new part (the answer)
+
+
+# ----- 5. Training -----
 criterion = nn.CrossEntropyLoss()
 optimizer = Adam(model.parameters(), lr=learning_rate)
 
@@ -185,22 +203,16 @@ for step in range(1, steps + 1):
         test_loss = evaluate(test_data)
         print(f"Step {step}/{steps}: train loss = {train_loss:.3f}, test loss = {test_loss:.3f}")
 
-# ----- 5. Generation -----
-def generate(prompt, length):
-    """Generate text by predicting the next character again and again."""
-    model.eval()
-    ids = torch.tensor([encode(prompt)], device=device)  # [1, T]
-
-    with torch.no_grad():
-        for _ in range(length):
-            logits = model(ids[:, -block_size:])     # use the last block_size characters
-            logits = logits[:, -1, :]                # scores of the next character
-            probs = torch.softmax(logits, dim=-1)    # scores -> probabilities
-            next_id = torch.multinomial(probs, num_samples=1)  # choose one according to the probabilities
-            ids = torch.cat([ids, next_id], dim=1)   # add it to the text
-
-    return decode(ids[0].tolist())
-
-
+# Chat with the trained model
 print("-" * 50)
-print(generate(prompt="\n", length=500))
+print("Talk to the bot. Enter an empty line to finish.")
+history = "\n"   # the conversation so far, in the same format as data/chat.txt
+while True:
+    user = input("USER: ")
+    if user == "":
+        break
+    user = "".join([c for c in user if c in chars])  # remove the characters the bot does not know
+    history += "USER: " + user + "\nBOT: "
+    answer = reply(history)
+    print("BOT: " + answer)
+    history += answer + "\n"

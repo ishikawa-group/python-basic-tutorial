@@ -1,12 +1,15 @@
-# Text generation, step 2: step 1 + minimal model and generation (no training yet)
+# Text generation, step 2: step 1 + minimal model, generation, and training
 import torch
 from torch import nn
+from torch.optim import Adam
 
 torch.manual_seed(0)
 
 # ----- 1. Hyperparameters -----
 batch_size = 64        # Number of texts in one batch
 block_size = 64        # Length of each text (number of characters)
+steps = 3000           # Number of training steps (one batch is used in one step)
+learning_rate = 1e-2
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
@@ -67,7 +70,7 @@ class BigramModel(nn.Module):
 
 model = BigramModel().to(device)
 
-# ----- 5. Generation -----
+# ----- 4. Generation -----
 def generate(prompt, length):
     """Generate text by predicting the next character again and again."""
     model.eval()
@@ -84,10 +87,47 @@ def generate(prompt, length):
     return decode(ids[0].tolist())
 
 
-# ----- Check: output of the model, and text generated before the training -----
-x, y = get_batch(train_data)
-logits = model(x)
-print(f"Shape of the input: {x.shape}")
-print(f"Shape of the output: {logits.shape}")
+# ----- Check: text generated before the training -----
+print("Text generated before the training:")
+print(generate(prompt="\n", length=100))
 print("-" * 50)
+
+# ----- 5. Training -----
+criterion = nn.CrossEntropyLoss()
+optimizer = Adam(model.parameters(), lr=learning_rate)
+
+
+def evaluate(data, num_batches=20):
+    """Average loss over several random batches (the model is not updated)."""
+    model.eval()
+    total = 0.0
+    with torch.no_grad():
+        for _ in range(num_batches):
+            x, y = get_batch(data)
+            logits = model(x)
+            loss = criterion(logits.view(-1, vocab_size), y.view(-1))
+            total += loss.item()
+    return total / num_batches
+
+
+for step in range(1, steps + 1):
+    model.train()
+    x, y = get_batch(train_data)
+
+    # logits: [B, T, vocab_size] -> [B*T, vocab_size], y: [B, T] -> [B*T]
+    logits = model(x)
+    loss = criterion(logits.view(-1, vocab_size), y.view(-1))
+
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    if step == 1 or step % 500 == 0:
+        train_loss = evaluate(train_data)
+        test_loss = evaluate(test_data)
+        print(f"Step {step}/{steps}: train loss = {train_loss:.3f}, test loss = {test_loss:.3f}")
+
+# Text generated after the training
+print("-" * 50)
+print("Text generated after the training:")
 print(generate(prompt="\n", length=300))

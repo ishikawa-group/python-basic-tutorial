@@ -55,7 +55,7 @@ print("-" * 50)
 
 # Characters <-> integers
 print(f"Number of kinds of the characters (vocab_size): {vocab_size}")
-print(f"Characters: {chars}")
+print("Characters:", repr("".join(chars)))
 ids = encode("Hello")
 print(f"encode('Hello') -> {ids}")
 print(f"decode({ids}) -> {decode(ids)}")
@@ -68,7 +68,7 @@ print(f"x[0] (first 8): {x[0, :8].tolist()} = {repr(decode(x[0, :8].tolist()))}"
 print(f"y[0] (first 8): {y[0, :8].tolist()} = {repr(decode(y[0, :8].tolist()))}")
 
 # The model learns to predict the next character at every position
-for t in range(8):
+for t in range(4):
     context = decode(x[0, :t + 1].tolist())
     target = decode([y[0, t].item()])
     print(f"when the input is {repr(context)}, the next character is {repr(target)}")

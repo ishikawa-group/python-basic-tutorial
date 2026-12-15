@@ -26,9 +26,9 @@ Class <markdown/class>
 :caption: Deep learning basics
 :hidden:
 
-Neural network <markdown/neural_network>
-Plot <markdown/plot>
 Numpy <markdown/numpy>
+Plot <markdown/plot>
+Neural network <markdown/neural_network>
 PyTorch <markdown/pytorch>
 ```
 
@@ -45,6 +45,7 @@ Generative adversarial network (advanced) <markdown/gan_advanced>
 :hidden:
 
 Transformer <markdown/transformer>
+Transformer (chatbot) <markdown/transformer_chatbot>
 ```
 
 ```{toctree}

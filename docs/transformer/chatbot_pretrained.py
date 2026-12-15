@@ -33,12 +33,12 @@ while True:
         break
     messages.append({"role": "user", "content": user})
 
-    # The conversation is converted to one text, like data/chat.txt of textgen06.py
+    # The conversation is converted to one text, like data/chat.txt of textgen05.py
     prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     if show_prompt:
         print(prompt)
 
-    # The model predicts the next token again and again, like reply() of textgen06.py
+    # The model predicts the next token again and again, like reply() of textgen05.py
     inputs = tokenizer(prompt, return_tensors="pt").to(device)
     with torch.no_grad():
         output = model.generate(**inputs, max_new_tokens=max_new_tokens)

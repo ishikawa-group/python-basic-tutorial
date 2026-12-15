@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="search" title="Search" href="../search.html"><link rel="next" title="Answers" href="answer.html"><link rel="prev" title="GAN advanced topics" href="gan_advanced.html">
+<link rel="search" title="Search" href="../search.html"><link rel="next" title="Transformer (chatbot)" href="transformer_chatbot.html"><link rel="prev" title="GAN advanced topics" href="gan_advanced.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Transformer - Python Introduction</title>
@@ -209,9 +209,9 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Deep learning basics</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
-<li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
@@ -222,6 +222,7 @@
 <p class="caption" role="heading"><span class="caption-text">Transformer</span></p>
 <ul class="current">
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Transformer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transformer_chatbot.html">Transformer (chatbot)</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Answers</span></p>
 <ul>
@@ -268,6 +269,7 @@
 <li><p>It is the basis of the large language models such as ChatGPT (GPT means <em>Generative Pre-trained Transformer</em>).</p></li>
 <li><p>Like GAN, it can generate something new. Here we generate text instead of images.</p></li>
 <li><p><strong>Before this page</strong>, read <a class="reference internal" href="neural_network.html"><span class="std std-doc">Neural networks</span></a> and <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>. The GAN pages are not needed, but some parts are compared with them.</p></li>
+<li><p>In the <a class="reference internal" href="transformer_chatbot.html"><span class="std std-doc">next page</span></a>, the model of this page is made into a chatbot.</p></li>
 </ul>
 <section id="text-generation">
 <h2>Text generation<a class="headerlink" href="#text-generation" title="Link to this heading">¶</a></h2>
@@ -294,7 +296,7 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <section id="building-the-program-step-by-step">
 <h2>Building the program step by step<a class="headerlink" href="#building-the-program-step-by-step" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>In this page, we make the program of the text generation <strong>little by little</strong>, in six steps. In the last step it becomes a chatbot.</p></li>
+<li><p>In this page, we make the program of the text generation <strong>little by little</strong>, in four steps. The complete program has five parts.</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -308,50 +310,29 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <tbody>
 <tr class="row-even"><td><p>1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">textgen01.py</span></code></p></td>
-<td><p>Data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.</span> <span class="pre">Hyperparameters</span></code>, <code class="docutils literal notranslate"><span class="pre">2.</span> <span class="pre">Data</span></code></p></td>
 <td><p>Text converted to integers, pairs of input and target</p></td>
 </tr>
 <tr class="row-odd"><td><p>2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">textgen02.py</span></code></p></td>
-<td><p>Minimal model and generation</p></td>
-<td><p>Text generated before the training (random characters)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Model</span></code> (the simplest one), <code class="docutils literal notranslate"><span class="pre">4.</span> <span class="pre">Generation</span></code>, <code class="docutils literal notranslate"><span class="pre">5.</span> <span class="pre">Training</span></code></p></td>
+<td><p>Text generated before and after the training</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">textgen03.py</span></code></p></td>
-<td><p>Training</p></td>
-<td><p>Text generated after the training</p></td>
-</tr>
-<tr class="row-odd"><td><p>4</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">textgen04.py</span></code></p></td>
 <td><p>Self-attention (in the model)</p></td>
 <td><p>Lower loss</p></td>
 </tr>
-<tr class="row-even"><td><p>5</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">textgen05.py</span></code></p></td>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">textgen04.py</span></code></p></td>
 <td><p>Transformer blocks (in the model)</p></td>
 <td><p>Text that looks like English</p></td>
-</tr>
-<tr class="row-odd"><td><p>6</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">textgen06.py</span></code></p></td>
-<td><p>Conversations (as the data), chat (instead of generation)</p></td>
-<td><p>A conversation with the bot</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <ul class="simple">
-<li><p>The complete program has the following five parts.</p></li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1. Hyperparameters    &lt;- each step adds or changes what it needs
-2. Data               &lt;- Step 1 (conversations in Step 6)
-3. Model              &lt;- Step 2 (minimal model), improved in Steps 4 and 5
-4. Training           &lt;- Step 3
-5. Generation         &lt;- Step 2 (chat in Step 6)
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>Steps 1-3 make a complete program with the simplest model. Steps 4 and 5 <strong>only replace the model</strong> (and change a few hyperparameters).</p></li>
-<li><p>In step 6, the data and the generation are changed (and two hyperparameters). The model is the same as step 5.</p></li>
+<li><p>Steps 1 and 2 make a complete program with the simplest model. Steps 3 and 4 <strong>only replace the model</strong> (and change a few hyperparameters).</p></li>
 </ul>
 <section id="preparation">
 <h3>Preparation<a class="headerlink" href="#preparation" title="Link to this heading">¶</a></h3>
@@ -361,7 +342,7 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <li><p>The stories were taken from the <a class="reference external" href="https://huggingface.co/datasets/roneneldan/TinyStories">TinyStories</a> dataset (license: <a class="reference external" href="https://cdla.dev/sharing-1-0/">CDLA-Sharing-1.0</a>) with <code class="docutils literal notranslate"><span class="pre">data/make_stories.py</span></code>.</p></li>
 </ul>
 </li>
-<li><p>The training in steps 4-6 is much faster with GPU. In Google Colab, choose the GPU runtime <strong>first</strong> (see <a class="reference internal" href="setup.html"><span class="std std-doc">Environment setup</span></a>). Changing the runtime later deletes the downloaded files.</p></li>
+<li><p>Step 4 takes about 6 minutes with CPU, and is much faster with GPU. In Google Colab, choose the GPU runtime <strong>first</strong> (see <a class="reference internal" href="setup.html"><span class="std std-doc">Environment setup</span></a>). Changing the runtime later deletes the downloaded files.</p></li>
 <li><p>Then execute the scripts in the <a class="reference external" href="https://github.com/ishikawa-group/python-basic-tutorial/tree/main/transformer">transformer</a> directory (see <a class="reference internal" href="pytorch.html#running-the-scripts-of-the-following-pages"><span class="std std-ref">Running the scripts</span></a>). In Google Colab:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>!git clone https://github.com/ishikawa-group/python-basic-tutorial.git
 %cd python-basic-tutorial/transformer
@@ -376,49 +357,18 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <h2>Step 1: Data<a class="headerlink" href="#step-1-data" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>First, we only prepare the data: read the text, convert it to integers, and make the pairs of input and target.</p></li>
-</ul>
-<section id="from-characters-to-vectors">
-<h3>From characters to vectors<a class="headerlink" href="#from-characters-to-vectors" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>A neural network cannot treat the characters directly, so we convert them in two steps.</p>
+<li><p>A neural network cannot treat the characters directly, so they are converted in two steps.</p>
 <ol class="arabic simple">
-<li><p><strong>Tokenization</strong>: give an integer (ID) to each character.</p></li>
-<li><p><strong>Embedding</strong>: convert each ID to a vector. The vectors are learned during the training. In PyTorch, <code class="docutils literal notranslate"><span class="pre">nn.Embedding</span></code> is used.</p></li>
+<li><p><strong>Tokenization</strong>: give an integer (ID) to each character. This is done in this step.</p></li>
+<li><p><strong>Embedding</strong>: convert each ID to a vector. The vectors are learned during the training, so this is a part of the model (from step 2).</p></li>
 </ol>
 </li>
-<li><p>Very small example:</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
-
-<span class="n">text</span> <span class="o">=</span> <span class="s2">"hello world"</span>
-<span class="n">chars</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>               <span class="c1"># characters used in the text</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">chars</span><span class="p">)</span>                            <span class="c1"># [' ', 'd', 'e', 'h', 'l', 'o', 'r', 'w']</span>
-
-<span class="n">ids</span> <span class="o">=</span> <span class="p">[</span><span class="n">chars</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">text</span><span class="p">]</span>    <span class="c1"># tokenization</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span>                              <span class="c1"># [3, 2, 4, 4, 5, 0, 7, 5, 6, 4, 1]</span>
-
-<span class="n">embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">chars</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># each character becomes a vector of size 4</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">embedding</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">ids</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>                          <span class="c1"># torch.Size([11, 4])</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>Python notes:</p>
+<li><p>Two hyperparameters are needed for the data. One batch has <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> texts, each of which has <code class="docutils literal notranslate"><span class="pre">block_size</span></code> characters.</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">set(text)</span></code> makes the set of the characters (without duplicates), and <code class="docutils literal notranslate"><span class="pre">sorted</span></code> sorts them.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">[chars.index(c)</span> <span class="pre">for</span> <span class="pre">c</span> <span class="pre">in</span> <span class="pre">text]</span></code> is a <em>list comprehension</em> (see <a class="reference internal" href="if_for.html"><span class="std std-doc">If, for, and while</span></a>). It makes a list by repeating <code class="docutils literal notranslate"><span class="pre">chars.index(c)</span></code> for each character <code class="docutils literal notranslate"><span class="pre">c</span></code> in <code class="docutils literal notranslate"><span class="pre">text</span></code>. <code class="docutils literal notranslate"><span class="pre">chars.index(c)</span></code> is the position of <code class="docutils literal notranslate"><span class="pre">c</span></code> in <code class="docutils literal notranslate"><span class="pre">chars</span></code>.</p></li>
-</ul>
-</li>
-<li><p>The tokenization is done in this step. The embedding is a part of the model, so it appears from step 2.</p></li>
-</ul>
-</section>
-<section id="code">
-<h3>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>Two hyperparameters are needed for the data. One batch has <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> texts, each of which has <code class="docutils literal notranslate"><span class="pre">block_size</span></code> characters.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">torch.manual_seed(0)</span></code> fixes the random numbers, so that the same result is obtained when the script is executed again.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">device</span></code> is GPU when it is available.</p></li>
+</ul>
+</li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
@@ -434,8 +384,10 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The text file is read as one string. <code class="docutils literal notranslate"><span class="pre">chars</span></code> is the list of all the characters used in the text, as in the small example above. <code class="docutils literal notranslate"><span class="pre">encode</span></code> converts a string to a list of integers, and <code class="docutils literal notranslate"><span class="pre">decode</span></code> converts it back.</p>
+<li><p>The text file is read as one string. <code class="docutils literal notranslate"><span class="pre">chars</span></code> is the list of all the characters used in the text. <code class="docutils literal notranslate"><span class="pre">encode</span></code> converts a string to a list of integers (the position of each character in <code class="docutils literal notranslate"><span class="pre">chars</span></code>), and <code class="docutils literal notranslate"><span class="pre">decode</span></code> converts it back.</p>
 <ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">set(text)</span></code> makes the set of the characters (without duplicates), and <code class="docutils literal notranslate"><span class="pre">sorted</span></code> sorts them.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[chars.index(c)</span> <span class="pre">for</span> <span class="pre">c</span> <span class="pre">in</span> <span class="pre">string]</span></code> is a <em>list comprehension</em> (see <a class="reference internal" href="if_for.html"><span class="std std-doc">If, for, and while</span></a>). It makes a list by repeating <code class="docutils literal notranslate"><span class="pre">chars.index(c)</span></code> for each character <code class="docutils literal notranslate"><span class="pre">c</span></code> in <code class="docutils literal notranslate"><span class="pre">string</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">&quot;&quot;.join(...)</span></code> connects a list of characters to one string.</p></li>
 </ul>
 </li>
@@ -501,7 +453,7 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 
 <span class="c1"># Characters &lt;-&gt; integers</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of kinds of the characters (vocab_size): </span><span class="si">{</span><span class="n">vocab_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Characters: </span><span class="si">{</span><span class="n">chars</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Characters:"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chars</span><span class="p">)))</span>
 <span class="n">ids</span> <span class="o">=</span> <span class="n">encode</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"encode('Hello') -&gt; </span><span class="si">{</span><span class="n">ids</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"decode(</span><span class="si">{</span><span class="n">ids</span><span class="si">}</span><span class="s2">) -&gt; </span><span class="si">{</span><span class="n">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -514,7 +466,7 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"y[0] (first 8): </span><span class="si">{</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">decode</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()))</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># The model learns to predict the next character at every position</span>
-<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">):</span>
+<span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
     <span class="n">context</span> <span class="o">=</span> <span class="n">decode</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
     <span class="n">target</span> <span class="o">=</span> <span class="n">decode</span><span class="p">([</span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()])</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"when the input is </span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">context</span><span class="p">)</span><span class="si">}</span><span class="s2">, the next character is </span><span class="si">{</span><span class="nb">repr</span><span class="p">(</span><span class="n">target</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -534,7 +486,7 @@ First 100 characters:
 Once upon a time, in a warm and sunny place, there was a big pit. A little boy named Tom liked to pl
 --------------------------------------------------
 Number of kinds of the characters (vocab_size): 67
-Characters: ['\n', ' ', '!', '"', "'", ',', '-', '.', '1', '2', '3', '5', '9', ':', ';', '?', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'Y', 'Z', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z']
+Characters: '\n !"\',-.12359:;?ABCDEFGHIJKLMNOPQRSTUVWYZabcdefghijklmnopqrstuvwxyz'
 encode('Hello') -&gt; [23, 45, 52, 52, 55]
 decode([23, 45, 52, 52, 55]) -&gt; Hello
 --------------------------------------------------
@@ -545,10 +497,6 @@ when the input is 'o', the next character is ' '
 when the input is 'o ', the next character is 'b'
 when the input is 'o b', the next character is 'e'
 when the input is 'o be', the next character is ','
-when the input is 'o be,', the next character is ' '
-when the input is 'o be, ', the next character is 'c'
-when the input is 'o be, c', the next character is 'a'
-when the input is 'o be, ca', the next character is 'n'
 </pre></div>
 </div>
 <ul class="simple">
@@ -557,13 +505,16 @@ when the input is 'o be, ca', the next character is 'n'
 <li><p>There is a target at every position of the input, so the model learns to predict the next character from the first 1, 2, …, 64 characters at the same time.</p></li>
 </ul>
 </section>
-</section>
-<section id="step-2-minimal-model-and-generation">
-<h2>Step 2: Minimal model and generation<a class="headerlink" href="#step-2-minimal-model-and-generation" title="Link to this heading">¶</a></h2>
+<section id="step-2-minimal-model-generation-and-training">
+<h2>Step 2: Minimal model, generation, and training<a class="headerlink" href="#step-2-minimal-model-generation-and-training" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Next, we add a model and the function to generate text. The model is not trained yet in this step.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">torch</span> <span class="pre">import</span> <span class="pre">nn</span></code> is added at the top.</p></li>
+<li><p>Next, we add the three remaining parts: a model, the function to generate text, and the training. With this step, the program has all the five parts.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">torch</span> <span class="pre">import</span> <span class="pre">nn</span></code> and <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">torch.optim</span> <span class="pre">import</span> <span class="pre">Adam</span></code> are added at the top, and two hyperparameters for the training are added.</p></li>
 </ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">steps</span> <span class="o">=</span> <span class="mi">3000</span>           <span class="c1"># Number of training steps (one batch is used in one step)</span>
+<span class="n">learning_rate</span> <span class="o">=</span> <span class="mf">1e-2</span>
+</pre></div>
+</div>
 <section id="bigram-model">
 <h3>Bigram model<a class="headerlink" href="#bigram-model" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -593,7 +544,7 @@ when the input is 'o be, ca', the next character is 'n'
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>In the comments of the scripts, <code class="docutils literal notranslate"><span class="pre">B</span></code> means the batch size and <code class="docutils literal notranslate"><span class="pre">T</span></code> means the text length.</p></li>
+<li><p>In the comments of the scripts, <code class="docutils literal notranslate"><span class="pre">B</span></code> means the batch size and <code class="docutils literal notranslate"><span class="pre">T</span></code> means the text length. The model gives 67 scores at each of the 64 positions of the 64 texts: [64, 64] → [64, 64, 67].</p></li>
 </ul>
 </section>
 <section id="generating-text">
@@ -610,7 +561,7 @@ when the input is 'o be, ca', the next character is 'n'
 <li><p>The <strong>softmax function</strong> converts the scores to the probabilities: each score <span class="math notranslate nohighlight">\(z\)</span> is converted to <span class="math notranslate nohighlight">\(e^z\)</span>, and divided by their sum so that the total is one. For example, the scores [2.0, 1.0, 0.1] become the probabilities [0.66, 0.24, 0.10]. A higher score gives a higher probability.</p></li>
 <li><p>Because the character is chosen randomly according to the probabilities, different text is generated every time.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 5. Generation -----</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 4. Generation -----</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Generate text by predicting the next character again and again."""</span>
     <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
@@ -634,49 +585,16 @@ when the input is 'o be, ca', the next character is 'n'
 <li><p><code class="docutils literal notranslate"><span class="pre">logits[:,</span> <span class="pre">-1,</span> <span class="pre">:]</span></code> takes the scores at the last position, which are the scores of the next character.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> adds the chosen character to the end of the text.</p></li>
 <li><p>The text given first is called the <strong>prompt</strong>, and the generated text continues from it.</p></li>
-<li><p>To check them, we give one batch to the model, and generate 300 characters from the prompt of a line break (<code class="docutils literal notranslate"><span class="pre">&quot;\n&quot;</span></code>).</p></li>
+<li><p>To check it, 100 characters are generated <strong>before the training</strong>, from the prompt of a line break (<code class="docutils literal notranslate"><span class="pre">&quot;\n&quot;</span></code>).</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- Check: output of the model, and text generated before the training -----</span>
-<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">get_batch</span><span class="p">(</span><span class="n">train_data</span><span class="p">)</span>
-<span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape of the input: </span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shape of the output: </span><span class="si">{</span><span class="n">logits</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- Check: text generated before the training -----</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Text generated before the training:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">generate</span><span class="p">(</span><span class="n">prompt</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">100</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">generate</span><span class="p">(</span><span class="n">prompt</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">300</span><span class="p">))</span>
-</pre></div>
-</div>
-<ul>
-<li><p>Execute the script.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen02.py
-</pre></div>
-</div>
-</li>
-<li><p>The following is printed.</p></li>
-</ul>
-<div class="wrap highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
-Shape of the input: torch.Size([64, 64])
-Shape of the output: torch.Size([64, 64, 67])
---------------------------------------------------
 
-s?u9tg,a-BHfAr-9tZNCq5MTv!;-jaaMgR
-RYHe!Vgt-yrp1b xqaC o;zw UyTovcRSId2nbDNUiO2upq-STr!
-oWyKJq"Q;ga1!""zenIw;.pYw"wSaJvGOz.PUwuTYH;"3eFyv3w,!tHSvdtwG1
-MTYQ?J9trUIJcarJ,:Hv!:WPo G:suTiePBHSYb
-MgOBruPBpB;'!Vw1JctfWTLwH-'D.qbyiCg.2BhWr3eP-OJw.AH;u
-g--JN.pPeV;qq"iUpYquYynGjyWwOJNNwrLIdYOAL5tmzItNoun2B'"
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>The model gives 67 scores at each of the 64 positions of the 64 texts.</p></li>
-<li><p>The model is <strong>not trained yet</strong>, so the generated text is just a row of random characters.</p></li>
-</ul>
 </section>
-</section>
-<section id="step-3-training">
-<h2>Step 3: Training<a class="headerlink" href="#step-3-training" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Then we train the model. With this step, the program has all the five parts.</p></li>
-</ul>
 <section id="loss-function">
 <h3>Loss function<a class="headerlink" href="#loss-function" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -692,22 +610,16 @@ g--JN.pPeV;qq"iUpYquYynGjyWwOJNNwrLIdYOAL5tmzItNoun2B'"
 <li><p>The softmax function is included in <code class="docutils literal notranslate"><span class="pre">nn.CrossEntropyLoss</span></code>, so the model outputs the scores before the softmax (logits).</p></li>
 </ul>
 </section>
-<section id="id1">
-<span id="code-1"></span><h3>Code<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">torch.optim</span> <span class="pre">import</span> <span class="pre">Adam</span></code> is added at the top, and two hyperparameters for the training are added.</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">steps</span> <span class="o">=</span> <span class="mi">3000</span>           <span class="c1"># Number of training steps (one batch is used in one step)</span>
-<span class="n">learning_rate</span> <span class="o">=</span> <span class="mf">1e-2</span>
-</pre></div>
-</div>
+<section id="training">
+<h3>Training<a class="headerlink" href="#training" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>In each step of the training, one batch is given to the model, the loss between the output and the target is calculated, and the model is updated. This is the same as the training of the other neural networks.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">nn.CrossEntropyLoss</span></code> takes the scores of the shape [number of data, number of classes], so the output and the target are reshaped with <code class="docutils literal notranslate"><span class="pre">view</span></code>: [64, 64, 67] → [4096, 67], and [64, 64] → [4096]. (<code class="docutils literal notranslate"><span class="pre">-1</span></code> in <code class="docutils literal notranslate"><span class="pre">view</span></code> means “calculate this size automatically”.)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">model.train()</span></code> and <code class="docutils literal notranslate"><span class="pre">model.eval()</span></code> switch the model between the training mode and the evaluation mode (see <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>).</p></li>
 <li><p>Every 500 steps, the function <code class="docutils literal notranslate"><span class="pre">evaluate</span></code> calculates the average loss for the training data and for the test data.</p></li>
+<li><p>After the training, 300 characters are generated with the same function.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 4. Training -----</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 5. Training -----</span>
 <span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
 <span class="n">optimizer</span> <span class="o">=</span> <span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">)</span>
 
@@ -742,49 +654,56 @@ g--JN.pPeV;qq"iUpYquYynGjyWwOJNNwrLIdYOAL5tmzItNoun2B'"
         <span class="n">test_loss</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">(</span><span class="n">test_data</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Step </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">steps</span><span class="si">}</span><span class="s2">: train loss = </span><span class="si">{</span><span class="n">train_loss</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, test loss = </span><span class="si">{</span><span class="n">test_loss</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>After the training, the text is generated with the same function as step 2.</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+<span class="c1"># Text generated after the training</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Text generated after the training:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">generate</span><span class="p">(</span><span class="n">prompt</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">300</span><span class="p">))</span>
 </pre></div>
 </div>
 <ul>
-<li><p>Execute the script. It takes about 10 seconds.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen03.py
+<li><p>Execute the script. It takes about 15 seconds.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen02.py
 </pre></div>
 </div>
 </li>
 <li><p>The following is printed (the generated text is different in every environment).</p></li>
 </ul>
 <div class="wrap highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
-Step 1/3000: train loss = 4.715, test loss = 4.714
-Step 500/3000: train loss = 2.353, test loss = 2.360
-Step 1000/3000: train loss = 2.292, test loss = 2.303
-Step 1500/3000: train loss = 2.292, test loss = 2.294
-Step 2000/3000: train loss = 2.289, test loss = 2.281
-Step 2500/3000: train loss = 2.275, test loss = 2.285
-Step 3000/3000: train loss = 2.278, test loss = 2.288
+Text generated before the training:
+
+:gJ!:U9H-OZL5SH;h2lji
+vtGLmW
+TVtoWQyK'"3x!9JrOnFH.ItGw;"fs5M9 NyEh1zpY2sk
+Vn ;j3KFyji
+sFLE"aqWTxay G
 --------------------------------------------------
+Step 1/3000: train loss = 4.709, test loss = 4.714
+Step 500/3000: train loss = 2.360, test loss = 2.356
+Step 1000/3000: train loss = 2.295, test loss = 2.297
+Step 1500/3000: train loss = 2.291, test loss = 2.290
+Step 2000/3000: train loss = 2.282, test loss = 2.289
+Step 2500/3000: train loss = 2.279, test loss = 2.288
+Step 3000/3000: train loss = 2.286, test loss = 2.287
+--------------------------------------------------
+Text generated after the training:
 
+On ende Luner d anorinesor. d r. wand mplllirewe, bNoute he, s tedis. yes th they haly loorig t sinoong br anothery tidane hed?" ane fan ted ne oga ow bid The l.
 
-
-Sachen lendedsap bererenan tther he ast Tunda lk toknd lo hera ur itind saimomar. sends a Andetavend ende Luner d anorinesor. d r. ir p mplllirewe, bNoute he, s tedis. yes th they haly loorig t sinoong br anothery tidane hed?" ane fr " ugene oga ow bikis l l.
-Oned, is anke walshey Thale. f giry to
+Ameysis anke wal?"
+Wharbin. f giry toonga y t, d lpund fan fthe Splor averbe Tid as tollindacknd Thealousogaix tad. aik. ttoutotied, t be
 </pre></div>
 </div>
 <ul class="simple">
+<li><p>Before the training, the model gives random scores, so the generated text is just a row of random characters.</p></li>
 <li><p>At the first step the loss is about 4.7. If the model gave the same probability 1/67 to all the characters, the loss would be <span class="math notranslate nohighlight">\(-\ln(1/67) = \ln 67 = 4.20\)</span>. The untrained model gives random scores, so the loss is a little larger than that: it knows nothing yet.</p></li>
 <li><p>The loss decreases to about 2.3, and does not become lower than that, because the model looks at one character only.</p></li>
-<li><p>The generated text still has no words, but it is clearly different from that of step 2: the frequent pairs of characters such as “th” and “he” appear, and the lengths of the “words” and the lines are similar to those of the original text.</p></li>
-<li><p>Now we have a complete program: data → model → training → generation. In the following steps, we improve the model only.</p></li>
+<li><p>The text generated after the training still has almost no words, but it is clearly different from that before the training: the frequent pairs of characters such as “th” and “he” appear, and the lengths of the “words” are similar to those of English.</p></li>
+<li><p>Now we have a complete program: data → model → generation → training. In the following steps, we improve the model only.</p></li>
 </ul>
 </section>
 </section>
-<section id="step-4-self-attention">
-<h2>Step 4: Self-attention<a class="headerlink" href="#step-4-self-attention" title="Link to this heading">¶</a></h2>
+<section id="step-3-self-attention">
+<h2>Step 3: Self-attention<a class="headerlink" href="#step-3-self-attention" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>To predict the next character, the model should look at the characters before it. For example, after “Once upon a ti” the next character is probably “m”, but we cannot know it from the last “i” only.</p></li>
 <li><p><strong>Attention</strong> is the mechanism for it: each character collects the information from the other characters, and how much it looks at each character is learned.</p></li>
@@ -898,10 +817,10 @@ Oned, is anke walshey Thale. f giry to
 </pre></div>
 </div>
 </section>
-<section id="id2">
-<span id="code-2"></span><h3>Code<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<section id="code">
+<h3>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>The hyperparameters are as follows. <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> is the size of the vector of each character. The learning rate is made smaller than that of step 3, because the model becomes larger.</p></li>
+<li><p>The hyperparameters are as follows. <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> is the size of the vector of each character. The learning rate is made smaller than that of step 2, because the model becomes larger.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 1. Hyperparameters -----</span>
 <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">64</span>        <span class="c1"># Number of texts in one batch</span>
@@ -916,7 +835,7 @@ Oned, is anke walshey Thale. f giry to
 <li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">math</span></code> is added at the top (for <code class="docutils literal notranslate"><span class="pre">math.sqrt</span></code>).</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Model</span></code> part is replaced with the following. The <code class="docutils literal notranslate"><span class="pre">SelfAttention</span></code> class is the same calculation as the example above.</p>
 <ul>
-<li><p>The argument <code class="docutils literal notranslate"><span class="pre">head_size</span></code> is the size of the query, key, and value vectors. In this step it is the same as <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> (<code class="docutils literal notranslate"><span class="pre">SelfAttention(embed_dim)</span></code>); in step 5 it becomes smaller.</p></li>
+<li><p>The argument <code class="docutils literal notranslate"><span class="pre">head_size</span></code> is the size of the query, key, and value vectors. In this step it is the same as <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> (<code class="docutils literal notranslate"><span class="pre">SelfAttention(embed_dim)</span></code>); in step 4 it becomes smaller.</p></li>
 </ul>
 </li>
 <li><p>In <code class="docutils literal notranslate"><span class="pre">AttentionModel</span></code>, each character is converted to a vector of size <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> (not to the scores as in the bigram model), and the vector of its position is added. After the self-attention, the last linear layer (<code class="docutils literal notranslate"><span class="pre">output</span></code>) converts the vectors to the scores of the next character.</p></li>
@@ -981,8 +900,8 @@ Oned, is anke walshey Thale. f giry to
 </pre></div>
 </div>
 <ul>
-<li><p>The other parts are the same as step 3. Execute the script. It takes about 40 seconds with CPU.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen04.py
+<li><p>The other parts are the same as step 2, except that the check (the text before the training) is removed. Execute the script. It takes about 40 seconds with CPU.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen03.py
 </pre></div>
 </div>
 </li>
@@ -998,6 +917,7 @@ Step 2000/3000: train loss = 2.021, test loss = 2.022
 Step 2500/3000: train loss = 2.019, test loss = 2.006
 Step 3000/3000: train loss = 2.008, test loss = 2.019
 --------------------------------------------------
+Text generated after the training:
 
 Once. I was lifle wes permy gont torowther, Asid thep lakn't the so ay sin, hand ase red torun! Thery lowwa it thenda fur Ms awas itth therey.
 
@@ -1005,16 +925,16 @@ Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the th
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The loss becomes lower than that of step 3 (test loss: 2.29 → 2.02), because each character can now look at the characters before it.</p></li>
+<li><p>The loss becomes lower than that of step 2 (test loss: 2.29 → 2.02), because each character can now look at the characters before it.</p></li>
 <li><p>The generated text is still far from English, but some short words such as “was”, “the”, “and”, and “her” start to appear.</p></li>
 <li><p>However, the attention is used only once, and its result is directly converted to the scores by one linear layer. This is too simple to use the collected information well.</p></li>
 </ul>
 </section>
 </section>
-<section id="step-5-transformer">
-<h2>Step 5: Transformer<a class="headerlink" href="#step-5-transformer" title="Link to this heading">¶</a></h2>
+<section id="step-4-transformer">
+<h2>Step 4: Transformer<a class="headerlink" href="#step-4-transformer" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Finally, we extend the model of step 4 to the Transformer, by adding the following.</p></li>
+<li><p>Finally, we extend the model of step 3 to the Transformer, by adding the following.</p></li>
 </ul>
 <section id="multi-head-attention">
 <h3>Multi-head attention<a class="headerlink" href="#multi-head-attention" title="Link to this heading">¶</a></h3>
@@ -1089,8 +1009,8 @@ Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the th
 </pre></div>
 </div>
 </section>
-<section id="id3">
-<span id="code-3"></span><h3>Code<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<section id="id1">
+<span id="code-1"></span><h3>Code<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>Three hyperparameters are added.</p></li>
 </ul>
@@ -1100,7 +1020,7 @@ Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the th
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">SelfAttention</span></code> class is the same as step 4. The new <code class="docutils literal notranslate"><span class="pre">MultiHeadAttention</span></code> class has <code class="docutils literal notranslate"><span class="pre">num_heads</span></code> of them, each with vectors of size <code class="docutils literal notranslate"><span class="pre">embed_dim</span> <span class="pre">//</span> <span class="pre">num_heads</span></code> (= 128 // 4 = 32). Their outputs ([B, T, 32] each) are connected with <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> into [B, T, 128] and passed to a linear layer (<code class="docutils literal notranslate"><span class="pre">proj</span></code>).</p>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">SelfAttention</span></code> class is the same as step 3. The new <code class="docutils literal notranslate"><span class="pre">MultiHeadAttention</span></code> class has <code class="docutils literal notranslate"><span class="pre">num_heads</span></code> of them, each with vectors of size <code class="docutils literal notranslate"><span class="pre">embed_dim</span> <span class="pre">//</span> <span class="pre">num_heads</span></code> (= 128 // 4 = 32). Their outputs ([B, T, 32] each) are connected with <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> into [B, T, 128] and passed to a linear layer (<code class="docutils literal notranslate"><span class="pre">proj</span></code>).</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">nn.ModuleList</span></code> is a list of layers. A normal Python list cannot be used here, because PyTorch would not find (and not train) the parameters of the layers in it.</p></li>
 </ul>
@@ -1145,7 +1065,7 @@ Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the th
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">Transformer</span></code> class is the whole model. Compared with <code class="docutils literal notranslate"><span class="pre">AttentionModel</span></code> of step 4, the self-attention is replaced with <code class="docutils literal notranslate"><span class="pre">num_layers</span></code> blocks, and the layer normalization is added before the last linear layer.</p>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">Transformer</span></code> class is the whole model. Compared with <code class="docutils literal notranslate"><span class="pre">AttentionModel</span></code> of step 3, the self-attention is replaced with <code class="docutils literal notranslate"><span class="pre">num_layers</span></code> blocks, and the layer normalization is added before the last linear layer.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">nn.ModuleList</span></code> is the list of layers (see <code class="docutils literal notranslate"><span class="pre">MultiHeadAttention</span></code> above). In <code class="docutils literal notranslate"><span class="pre">forward</span></code>, the blocks are applied one by one.</p></li>
 </ul>
@@ -1180,8 +1100,8 @@ Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the th
 </pre></div>
 </div>
 <ul>
-<li><p>The other parts are the same as step 4 (500 characters are generated instead of 300). Execute the script. It takes about 6 minutes with CPU, and is much faster with GPU.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen05.py
+<li><p>The other parts are the same as step 3 (500 characters are generated instead of 300). Execute the script. It takes about 6 minutes with CPU, and is much faster with GPU.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen04.py
 </pre></div>
 </div>
 </li>
@@ -1197,6 +1117,7 @@ Step 2000/3000: train loss = 1.072, test loss = 1.151
 Step 2500/3000: train loss = 1.045, test loss = 1.110
 Step 3000/3000: train loss = 1.005, test loss = 1.084
 --------------------------------------------------
+Text generated after the training:
 
 
 Once upon a time things. One day, there was a longlace of a pond of a box. The fat took a rock boy. The dog was very happy and said, "You're playing. I can give the true and her form to dim. I am Tandy taning good bite. The old them. The calerar and said fancy laughed. Tim laughed and careful. Tom did not want to him, she would reple invite turn drove if I is good dry. But But, they thought Yevi would clap content. Zoom. Grandmy played for their back!"
@@ -1217,17 +1138,17 @@ The cat smiled and looked for her mom. Tim
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>3</p></td>
+<tr class="row-even"><td><p>2</p></td>
 <td><p>Bigram model</p></td>
 <td><p>4,489</p></td>
 <td><p>2.29</p></td>
 </tr>
-<tr class="row-odd"><td><p>4</p></td>
+<tr class="row-odd"><td><p>3</p></td>
 <td><p>Self-attention (once)</p></td>
 <td><p>74,947</p></td>
 <td><p>2.02</p></td>
 </tr>
-<tr class="row-even"><td><p>5</p></td>
+<tr class="row-even"><td><p>4</p></td>
 <td><p>Transformer</p></td>
 <td><p>620,483</p></td>
 <td><p>1.08</p></td>
@@ -1240,270 +1161,6 @@ The cat smiled and looked for her mom. Tim
 </ul>
 </section>
 </section>
-<section id="step-6-chatbot">
-<h2>Step 6: Chatbot<a class="headerlink" href="#step-6-chatbot" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>The model of step 5 is not a chatbot. It only continues the given text: even if we give a question, it continues the text as a story.</p></li>
-<li><p>However, a chatbot is also a language model. The conversation so far is written as one text, and the model writes the continuation of the text, which is used as the answer of the bot.</p></li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>USER: hi                               ┐
-BOT: Hello! How can I help you?        │ the text so far
-USER: what is the capital of France?   │ (given to the model)
-BOT:                                   ┘
-     The capital of France is Paris.   &lt;- continued by the model
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>Therefore we can make a chatbot only by changing the text for the training to conversations. <strong>The model is the same as step 5.</strong></p></li>
-<li><p>ChatGPT etc. also work in this way, although the models and the training data are far larger.</p></li>
-</ul>
-<section id="conversation-data">
-<h3>Conversation data<a class="headerlink" href="#conversation-data" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> has about 4,000 short conversations (about 1 million characters). It was made by the script <code class="docutils literal notranslate"><span class="pre">data/make_chat.py</span></code>.</p></li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>USER: i'm Fred
-BOT: Nice to meet you, Fred!
-USER: What's the capital of Canada?
-BOT: The capital of Canada is Ottawa.
-USER: how's it going?
-BOT: I am fine, thank you. How about you?
-USER: i am happy
-BOT: Glad to hear that!
-USER: thank you
-BOT: You are welcome!
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>The conversations are made by combining the following topics randomly.</p></li>
-</ul>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Topic</p></th>
-<th class="head"><p>Example of the user</p></th>
-<th class="head"><p>Answer of the bot</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Greeting</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">hi</span></code>, <code class="docutils literal notranslate"><span class="pre">good</span> <span class="pre">morning</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Hello!</span> <span class="pre">How</span> <span class="pre">can</span> <span class="pre">I</span> <span class="pre">help</span> <span class="pre">you?</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Your name</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">my</span> <span class="pre">name</span> <span class="pre">is</span> <span class="pre">Ken</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Nice</span> <span class="pre">to</span> <span class="pre">meet</span> <span class="pre">you,</span> <span class="pre">Ken!</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Asking your name</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">what</span> <span class="pre">is</span> <span class="pre">my</span> <span class="pre">name?</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">name</span> <span class="pre">is</span> <span class="pre">Ken.</span></code> (the name told before)</p></td>
-</tr>
-<tr class="row-odd"><td><p>Name of the bot</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">who</span> <span class="pre">are</span> <span class="pre">you?</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">I</span> <span class="pre">am</span> <span class="pre">a</span> <span class="pre">tiny</span> <span class="pre">chatbot</span> <span class="pre">made</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">Transformer.</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>How are you</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">how</span> <span class="pre">are</span> <span class="pre">you?</span></code> → <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">am</span> <span class="pre">tired</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">I</span> <span class="pre">am</span> <span class="pre">fine,</span> <span class="pre">...</span></code> → <code class="docutils literal notranslate"><span class="pre">You</span> <span class="pre">should</span> <span class="pre">get</span> <span class="pre">some</span> <span class="pre">rest.</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Capitals (16 countries)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">what</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">capital</span> <span class="pre">of</span> <span class="pre">Japan?</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">capital</span> <span class="pre">of</span> <span class="pre">Japan</span> <span class="pre">is</span> <span class="pre">Tokyo.</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Colors, animal sounds, food</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">what</span> <span class="pre">color</span> <span class="pre">is</span> <span class="pre">the</span> <span class="pre">sky?</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">sky</span> <span class="pre">is</span> <span class="pre">blue.</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Others</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">can</span> <span class="pre">you</span> <span class="pre">sing?</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Sorry,</span> <span class="pre">I</span> <span class="pre">don't</span> <span class="pre">know.</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>Thanks, goodbye</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">thank</span> <span class="pre">you</span></code>, <code class="docutils literal notranslate"><span class="pre">bye</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">You</span> <span class="pre">are</span> <span class="pre">welcome!</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<ul class="simple">
-<li><p>The user lines are written in different ways (with or without a capital letter or <code class="docutils literal notranslate"><span class="pre">?</span></code>), as people do.</p></li>
-<li><p>Half of the names are random letters such as <code class="docutils literal notranslate"><span class="pre">Tvcadug</span></code>. The bot cannot memorize such names, so it has to learn to <strong>copy the name</strong> from the earlier line. This is a typical job of the attention.</p></li>
-</ul>
-</section>
-<section id="id4">
-<span id="code-4"></span><h3>Code<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>Only three parts are changed from step 5. First, two hyperparameters are changed.</p>
-<ul>
-<li><p>The text is longer (<code class="docutils literal notranslate"><span class="pre">block_size</span></code>), so that the model can look at the earlier lines of the conversation.</p></li>
-<li><p>The learning rate is larger. With the learning rate of step 5, the bot learned to copy the names much more slowly.</p></li>
-</ul>
-</li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="hll"><span class="n">block_size</span> <span class="o">=</span> <span class="mi">128</span>       <span class="c1"># Length of each text (number of characters): longer, to remember the conversation</span>
-</span><span class="n">steps</span> <span class="o">=</span> <span class="mi">3000</span>           <span class="c1"># Number of training steps (one batch is used in one step)</span>
-<span class="hll"><span class="n">learning_rate</span> <span class="o">=</span> <span class="mf">2e-3</span>   <span class="c1"># larger than step 5, so that the bot learns to copy the names faster</span>
-</span></pre></div>
-</div>
-<ul class="simple">
-<li><p>The text for the training is <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>.</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 2. Data -----</span>
-<span class="c1"># Simple conversations made by data/make_chat.py (about 1 million characters)</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"data/chat.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># path from the "transformer" directory</span>
-    <span class="n">text</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">5.</span> <span class="pre">Generation</span></code> part is replaced with the chat.</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">reply</span></code> is similar to <code class="docutils literal notranslate"><span class="pre">generate</span></code> of step 5. The differences are:</p>
-<ol class="arabic simple">
-<li><p>It takes the character with the highest score (<code class="docutils literal notranslate"><span class="pre">torch.argmax</span></code>) instead of a random choice, so the softmax is not needed. With the random choice, the bot sometimes chose a wrong character: asked about France, it once said “The capital of Brazil is Brasilia.” (<code class="docutils literal notranslate"><span class="pre">keepdim=True</span></code> keeps the shape [1, 1], the same as the output of <code class="docutils literal notranslate"><span class="pre">torch.multinomial</span></code>, so <code class="docutils literal notranslate"><span class="pre">torch.cat</span></code> works as before.)</p></li>
-<li><p>It stops at the end of the line, because the answer of the bot is one line (100 characters at most).</p></li>
-<li><p>It returns only the new part of the text (the answer): the first <code class="docutils literal notranslate"><span class="pre">len(history)</span></code> characters are removed.</p></li>
-</ol>
-</li>
-<li><p><code class="docutils literal notranslate"><span class="pre">history</span></code> keeps the conversation in the same format as <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>. The input of the user and <code class="docutils literal notranslate"><span class="pre">BOT:</span> </code> are added to it, and the model continues it.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">input()</span></code> shows a box to type in, both in Google Colab and in the terminal.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">True:</span></code> repeats until <code class="docutils literal notranslate"><span class="pre">break</span></code> (see <a class="reference internal" href="if_for.html"><span class="std std-doc">If, for, and while</span></a>). The chat ends when an empty line is entered.</p></li>
-<li><p>The characters not used in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> (e.g. Japanese characters) are removed from the input, because the model does not know them.</p></li>
-</ul>
-</li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 5. Chat -----</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">reply</span><span class="p">(</span><span class="n">history</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Generate the answer of the bot: the next characters until the end of the line."""</span>
-    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
-    <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="n">encode</span><span class="p">(</span><span class="n">history</span><span class="p">)],</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>  <span class="c1"># [1, T]</span>
-
-    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>                         <span class="c1"># 100 characters at most</span>
-            <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">ids</span><span class="p">[:,</span> <span class="o">-</span><span class="n">block_size</span><span class="p">:])</span>     <span class="c1"># use the last block_size characters</span>
-            <span class="n">logits</span> <span class="o">=</span> <span class="n">logits</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>                <span class="c1"># scores of the next character</span>
-            <span class="n">next_id</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># choose the character with the highest score</span>
-            <span class="k">if</span> <span class="n">decode</span><span class="p">([</span><span class="n">next_id</span><span class="o">.</span><span class="n">item</span><span class="p">()])</span> <span class="o">==</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">:</span>
-                <span class="k">break</span>                                <span class="c1"># the answer ends at the end of the line</span>
-            <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">ids</span><span class="p">,</span> <span class="n">next_id</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># add it to the text</span>
-
-    <span class="k">return</span> <span class="n">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())[</span><span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">):]</span>   <span class="c1"># only the new part (the answer)</span>
-
-
-<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Talk to the bot. Enter an empty line to finish."</span><span class="p">)</span>
-<span class="n">history</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>   <span class="c1"># the conversation so far, in the same format as data/chat.txt</span>
-<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-    <span class="n">user</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"USER: "</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">user</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
-        <span class="k">break</span>
-    <span class="n">user</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">user</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">chars</span><span class="p">])</span>  <span class="c1"># remove the characters the bot does not know</span>
-    <span class="n">history</span> <span class="o">+=</span> <span class="s2">"USER: "</span> <span class="o">+</span> <span class="n">user</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">BOT: "</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="n">reply</span><span class="p">(</span><span class="n">history</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"BOT: "</span> <span class="o">+</span> <span class="n">answer</span><span class="p">)</span>
-    <span class="n">history</span> <span class="o">+=</span> <span class="n">answer</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
-</pre></div>
-</div>
-<ul>
-<li><p>Execute the script. It takes about 13 minutes with CPU, and is much faster with GPU.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run textgen06.py
-</pre></div>
-</div>
-</li>
-<li><p>After the training, type a message and press Enter. Enter an empty line to finish. The following is an example.</p></li>
-</ul>
-<div class="wrap highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
-Number of parameters: 626876
-Step 1/3000: train loss = 3.626, test loss = 3.621
-Step 500/3000: train loss = 0.272, test loss = 0.280
-Step 1000/3000: train loss = 0.234, test loss = 0.225
-Step 1500/3000: train loss = 0.192, test loss = 0.205
-Step 2000/3000: train loss = 0.187, test loss = 0.196
-Step 2500/3000: train loss = 0.183, test loss = 0.196
-Step 3000/3000: train loss = 0.176, test loss = 0.194
---------------------------------------------------
-Talk to the bot. Enter an empty line to finish.
-USER: hi
-BOT: Hello! How can I help you?
-USER: my name is Ken
-BOT: Nice to meet you, Ken!
-USER: what is my name?
-BOT: Your name is Ken.
-USER: how are you?
-BOT: I am fine, thank you. How about you?
-USER: i am tired
-BOT: You should get some rest.
-USER: what is the capital of France?
-BOT: The capital of France is Paris.
-USER: what sound does a cat make?
-BOT: A cat says meow.
-USER: tell me a joke
-BOT: Nice to meet you, Rjoke!
-USER: thank you
-BOT: You are welcome!
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>The loss is very small (about 0.2) compared with step 5, because the answers of the bot are always the same for the same question. Most of the loss comes from the lines of the user, which cannot be predicted.</p></li>
-<li><p>The bot answers correctly to the kinds of questions in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>, and remembers the name told before: when the bot writes <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">name</span> <span class="pre">is</span></code>, the attention looks back at the name in the earlier line.</p></li>
-<li><p>However, it cannot answer other questions. To <code class="docutils literal notranslate"><span class="pre">tell</span> <span class="pre">me</span> <span class="pre">a</span> <span class="pre">joke</span></code>, which is not in the data, it wrote a strange answer.</p></li>
-<li><p>The following is another conversation with the same bot, which shows two more limitations.</p></li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>USER: hello
-BOT: Hello! How can I help you?
-USER: my name is Mika
-BOT: Nice to meet you, Mika!
-USER: what color is a banana?
-BOT: A bananana is yellow.
-USER: do you like ramen?
-BOT: Yes! I love ramen.
-USER: what is the capital of Germany?
-BOT: The capital of Germany is Berlin.
-USER: what is my name?
-BOT: Your name is Berlin.
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><strong>New words</strong>: <code class="docutils literal notranslate"><span class="pre">Mika</span></code> is not in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>. The bot copied it correctly here, but in another conversation it answered <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">name</span> <span class="pre">is</span> <span class="pre">Miks.</span></code>, and it wrote <code class="docutils literal notranslate"><span class="pre">Daike</span></code> for <code class="docutils literal notranslate"><span class="pre">Daisuke</span></code>. The bot learned to copy names to some extent (thanks to the random names), but not perfectly. Names such as <code class="docutils literal notranslate"><span class="pre">Ken</span></code> and <code class="docutils literal notranslate"><span class="pre">Yuki</span></code>, which are in the data, are almost always correct. Even a known word can be wrong, as in <code class="docutils literal notranslate"><span class="pre">bananana</span></code>.</p></li>
-<li><p><strong>Length of the text</strong>: the model looks at the last <code class="docutils literal notranslate"><span class="pre">block_size</span></code> = 128 characters only. When <code class="docutils literal notranslate"><span class="pre">what</span> <span class="pre">is</span> <span class="pre">my</span> <span class="pre">name?</span></code> was asked, the line with the name was already out of the 128 characters, so the bot could not find it. Large language models also have such a limit (called the <em>context length</em>), but it is much longer (tens of thousands of tokens or more).</p></li>
-<li><p>The bot always chooses the character with the highest score, so the same question always gets the same answer in your environment, but it may be different from this page.</p></li>
-</ul>
-</section>
-</section>
-<section id="comparison-with-gan">
-<h2>Comparison with GAN<a class="headerlink" href="#comparison-with-gan" title="Link to this heading">¶</a></h2>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>GAN</p></th>
-<th class="head"><p>Transformer (language model)</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>Generates</strong></p></td>
-<td><p>Image (all the pixels at once)</p></td>
-<td><p>Text (one token by one)</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Networks</strong></p></td>
-<td><p>Two (Generator and Discriminator)</p></td>
-<td><p>One</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Training</strong></p></td>
-<td><p>Two networks compete</p></td>
-<td><p>Predict the next token</p></td>
-</tr>
-<tr class="row-odd"><td><p><strong>Loss</strong></p></td>
-<td><p>BCE (+ L1)</p></td>
-<td><p>Cross entropy</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Randomness</strong></p></td>
-<td><p>Random noise as the input</p></td>
-<td><p>Random choice of the next token</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
 <section id="summary">
 <h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">¶</a></h2>
 <p><strong>Key points:</strong></p>
@@ -1513,161 +1170,21 @@ BOT: Your name is Berlin.
 <li><p><strong>Self-attention</strong>: each character collects the information from the earlier characters</p></li>
 <li><p><strong>Transformer</strong>: stack of the blocks of the self-attention and the MLP</p></li>
 <li><p>The program was made in the order of data → minimal model → generation → training, and then only the model was improved</p></li>
-<li><p><strong>Chatbot</strong>: the same language model trained with conversations; the conversation is written as one text, and the model continues it</p></li>
 </ul>
 <section id="things-to-try">
 <h3>Things to try<a class="headerlink" href="#things-to-try" title="Link to this heading">¶</a></h3>
-<ul>
-<li><p>Change <code class="docutils literal notranslate"><span class="pre">prompt</span></code> in the last line of <code class="docutils literal notranslate"><span class="pre">textgen05.py</span></code> to some words (e.g. <code class="docutils literal notranslate"><span class="pre">prompt=&quot;One</span> <span class="pre">day,</span> <span class="pre">a</span> <span class="pre">little</span> <span class="pre">dog&quot;</span></code>), and see how the text continues. Only the characters contained in the training text can be used.</p></li>
-<li><p>Change <code class="docutils literal notranslate"><span class="pre">steps</span></code>, <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code>, <code class="docutils literal notranslate"><span class="pre">num_heads</span></code>, or <code class="docutils literal notranslate"><span class="pre">num_layers</span></code> in <code class="docutils literal notranslate"><span class="pre">textgen05.py</span></code>, and see how the loss and the generated text change.</p></li>
-<li><p>Change <code class="docutils literal notranslate"><span class="pre">block_size</span></code> to a small value (e.g. 4). The model can look at fewer characters, so the text becomes poor.</p></li>
-<li><p>Remove <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">self.position_embedding(position)</span></code> in <code class="docutils literal notranslate"><span class="pre">textgen04.py</span></code>. The loss becomes close to that of step 3, which shows that the order of the characters is important.</p></li>
-<li><p>Use other text you like instead of <code class="docutils literal notranslate"><span class="pre">data/stories.txt</span></code>. You can also change <code class="docutils literal notranslate"><span class="pre">num_characters</span></code> in <code class="docutils literal notranslate"><span class="pre">data/make_stories.py</span></code> to use more stories.</p></li>
-<li><p>Add your own topics to <code class="docutils literal notranslate"><span class="pre">data/make_chat.py</span></code>, make <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> again, and train the chatbot of step 6. In Google Colab, <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> is made again by the following line (<code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">data</span> <span class="pre">&amp;&amp;</span> <span class="pre">python</span> <span class="pre">make_chat.py</span></code> moves to <code class="docutils literal notranslate"><span class="pre">data</span></code> and then runs the script; the directory of the notebook is not changed). On your own computer, run the same command (without <code class="docutils literal notranslate"><span class="pre">!</span></code>) in the terminal, and then go back to the <code class="docutils literal notranslate"><span class="pre">transformer</span></code> directory by <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">..</span></code>.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>!cd data &amp;&amp; python make_chat.py
-</pre></div>
-</div>
-</li>
+<ul class="simple">
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">prompt</span></code> in the last line of <code class="docutils literal notranslate"><span class="pre">textgen04.py</span></code> to some words (e.g. <code class="docutils literal notranslate"><span class="pre">prompt=&quot;One</span> <span class="pre">day,</span> <span class="pre">a</span> <span class="pre">little</span> <span class="pre">dog&quot;</span></code>), and see how the text continues. Only the characters contained in the training text can be used.</p></li>
+<li><p>Change <code class="docutils literal notranslate"><span class="pre">steps</span></code>, <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code>, <code class="docutils literal notranslate"><span class="pre">num_heads</span></code>, or <code class="docutils literal notranslate"><span class="pre">num_layers</span></code> in <code class="docutils literal notranslate"><span class="pre">textgen04.py</span></code>, and see how the loss and the generated text change.</p></li>
+<li><p>Remove <code class="docutils literal notranslate"><span class="pre">+</span> <span class="pre">self.position_embedding(position)</span></code> in <code class="docutils literal notranslate"><span class="pre">textgen03.py</span></code>. The loss becomes close to that of step 2, which shows that the order of the characters is important.</p></li>
 </ul>
 </section>
+<section id="next">
+<h3>Next<a class="headerlink" href="#next" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>In the <a class="reference internal" href="transformer_chatbot.html"><span class="std std-doc">next page</span></a>, the Transformer of step 4 is trained with conversations, and becomes a chatbot.</p></li>
+</ul>
 </section>
-<section id="appendix-a-chatbot-with-a-pretrained-model">
-<h2>Appendix: a chatbot with a pretrained model<a class="headerlink" href="#appendix-a-chatbot-with-a-pretrained-model" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>The chatbot of step 6 can answer only the kinds of questions in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>.</p></li>
-<li><p>Real chatbots use far larger models trained with far more text. Many of such models are published, and they can be used easily with the <a class="reference external" href="https://huggingface.co/docs/transformers">transformers</a> library of Hugging Face.</p></li>
-<li><p>Here we use <strong>Qwen2.5-0.5B-Instruct</strong>, a small chat model with about 0.5 billion parameters (about 800 times the model of step 6). It was trained with a huge amount of text, and then with conversations.</p></li>
-</ul>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>Step 6</p></th>
-<th class="head"><p>Qwen2.5-0.5B-Instruct</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Number of parameters</p></td>
-<td><p>0.6 million</p></td>
-<td><p>494 million</p></td>
-</tr>
-<tr class="row-odd"><td><p>Token</p></td>
-<td><p>One character</p></td>
-<td><p>A part of a word (151,665 kinds)</p></td>
-</tr>
-<tr class="row-even"><td><p>Training text</p></td>
-<td><p>1 MB of simple conversations</p></td>
-<td><p>Trillions of tokens, then conversations</p></td>
-</tr>
-<tr class="row-odd"><td><p>Can answer</p></td>
-<td><p>The topics in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> only</p></td>
-<td><p>Many topics, also in Japanese</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<ul class="simple">
-<li><p>The script is <code class="docutils literal notranslate"><span class="pre">transformer/chatbot_pretrained.py</span></code>. The model (about 1 GB) is downloaded automatically at the first run. In Google Colab, <code class="docutils literal notranslate"><span class="pre">transformers</span></code> is already installed. On your own computer, install it by <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">transformers</span></code>.</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 1. Settings -----</span>
-<span class="n">model_name</span> <span class="o">=</span> <span class="s2">"Qwen/Qwen2.5-0.5B-Instruct"</span>  <span class="c1"># A small chat model with about 0.5 billion parameters</span>
-<span class="n">max_new_tokens</span> <span class="o">=</span> <span class="mi">200</span>   <span class="c1"># Maximum number of tokens in one answer</span>
-<span class="n">show_prompt</span> <span class="o">=</span> <span class="kc">False</span>    <span class="c1"># True: show the text given to the model</span>
-
-<span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="c1"># ----- 2. Model -----</span>
-<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of parameters: </span><span class="si">{</span><span class="nb">sum</span><span class="p">([</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">()])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tokenizer</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="c1"># A token is a part of a word, not a character</span>
-<span class="n">ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"Transformers are amazing!"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Tokens of 'Transformers are amazing!':"</span><span class="p">,</span> <span class="p">[</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">([</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">],</span> <span class="n">ids</span><span class="p">)</span>
-
-<span class="c1"># ----- 3. Chat -----</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Talk to the bot. Enter an empty line to finish."</span><span class="p">)</span>
-<span class="n">messages</span> <span class="o">=</span> <span class="p">[]</span>   <span class="c1"># the conversation so far</span>
-<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-    <span class="n">user</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"USER: "</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">user</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
-        <span class="k">break</span>
-    <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">user</span><span class="p">})</span>
-
-    <span class="c1"># The conversation is converted to one text, like data/chat.txt of textgen06.py</span>
-    <span class="n">prompt</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">apply_chat_template</span><span class="p">(</span><span class="n">messages</span><span class="p">,</span> <span class="n">tokenize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_generation_prompt</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">show_prompt</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
-
-    <span class="c1"># The model predicts the next token again and again, like reply() of textgen06.py</span>
-    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-        <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">,</span> <span class="n">max_new_tokens</span><span class="o">=</span><span class="n">max_new_tokens</span><span class="p">)</span>
-    <span class="n">new_tokens</span> <span class="o">=</span> <span class="n">output</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:]</span>   <span class="c1"># only the generated part</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">new_tokens</span><span class="p">,</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"BOT: "</span> <span class="o">+</span> <span class="n">answer</span><span class="p">)</span>
-    <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"assistant"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">answer</span><span class="p">})</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">AutoModelForCausalLM</span></code> loads the model. A <em>causal language model</em> is a model that predicts the next token, like our model.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">tokenizer(prompt,</span> <span class="pre">return_tensors=&quot;pt&quot;)</span></code> converts the text to the IDs of the tokens, as PyTorch tensors (<code class="docutils literal notranslate"><span class="pre">&quot;pt&quot;</span></code>). <code class="docutils literal notranslate"><span class="pre">**inputs</span></code> passes them to <code class="docutils literal notranslate"><span class="pre">model.generate</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">model.generate</span></code> predicts the next token again and again, like <code class="docutils literal notranslate"><span class="pre">reply</span></code> of step 6. It stops when the model outputs the token meaning “end of the answer”.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">skip_special_tokens=True</span></code> removes the special tokens such as <code class="docutils literal notranslate"><span class="pre">&lt;|im_end|&gt;</span></code> from the answer.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">tokenizer.apply_chat_template</span></code> converts the conversation to one text, like <code class="docutils literal notranslate"><span class="pre">history</span></code> of step 6. For example, the first message <code class="docutils literal notranslate"><span class="pre">Hello!</span></code> becomes the following text (shown with <code class="docutils literal notranslate"><span class="pre">show_prompt</span> <span class="pre">=</span> <span class="pre">True</span></code>).</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">&lt;|im_start|&gt;user</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;|im_start|&gt;assistant</span></code> play the same role as <code class="docutils literal notranslate"><span class="pre">USER:</span></code> and <code class="docutils literal notranslate"><span class="pre">BOT:</span></code> of step 6. The model continues the text after <code class="docutils literal notranslate"><span class="pre">&lt;|im_start|&gt;assistant</span></code>.</p></li>
-<li><p>The first part (<code class="docutils literal notranslate"><span class="pre">system</span></code>) is an instruction to the bot, which is added automatically.</p></li>
-</ul>
-</li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;|im_start|&gt;system
-You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
-&lt;|im_start|&gt;user
-Hello!&lt;|im_end|&gt;
-&lt;|im_start|&gt;assistant
-</pre></div>
-</div>
-<ul>
-<li><p>Execute the script.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run chatbot_pretrained.py
-</pre></div>
-</div>
-</li>
-<li><p>The following is an example (it took about 15 seconds in total with CPU). The model chooses the next token randomly to some extent, so your answers will be different.</p></li>
-<li><p>In Google Colab, a warning about <code class="docutils literal notranslate"><span class="pre">HF_TOKEN</span></code> may be shown at the first run. You can ignore it.</p></li>
-</ul>
-<div class="wrap highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
-Number of parameters: 494032768
-Number of tokens: 151665
-Tokens of 'Transformers are amazing!': ['Transform', 'ers', ' are', ' amazing', '!'] [8963, 388, 525, 7897, 0]
---------------------------------------------------
-Talk to the bot. Enter an empty line to finish.
-USER: Hello!
-BOT: Hello! How can I assist you today?
-USER: My name is Mika.
-BOT: Mika! Nice to meet you. Is there anything specific you'd like to discuss or ask about? I'm here to help with any questions you might have.
-USER: What is the capital of France?
-BOT: The capital of France is Paris. It's a city that has been its seat of government and culture for over 200 years.
-USER: What is my name?
-BOT: Your name is Mika.
-USER: Explain what a Transformer is in two sentences.
-BOT: A Transformer is a type of neural network architecture designed to model sequential data, such as natural language text or audio signals. It consists of multiple layers of transformer blocks that each process the input sequence through several transformations before producing an output sequence. The primary advantage of Transformers is their ability to handle large amounts of sequential data efficiently and accurately.
-USER: 日本語で話せますか？
-BOT: はい、日本語で話すことができます。何をお手伝いできますか？
-USER: ありがとう
-BOT: どういたしまして！他に何かお手伝いできることはありますか？
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>The tokens are parts of words: <code class="docutils literal notranslate"><span class="pre">Transformers</span></code> is divided into <code class="docutils literal notranslate"><span class="pre">Transform</span></code> and <code class="docutils literal notranslate"><span class="pre">ers</span></code>. The model has 151,665 kinds of tokens, while the model of step 6 has 60 kinds of characters.</p></li>
-<li><p>The bot answers various questions, remembers the name, and also speaks Japanese.</p></li>
-<li><p>However, the answers are not always right. For example, “for over 200 years” in the answer about Paris is wrong, and the explanation of the Transformer has three sentences, not two. Small models often make such mistakes.</p></li>
-</ul>
 </section>
 </section>
 
@@ -1676,12 +1193,12 @@ BOT: どういたしまして！他に何かお手伝いできることはあり
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="answer.html">
+          <a class="next-page" href="transformer_chatbot.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Answers</div>
+                <div class="title">Transformer (chatbot)</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -1739,47 +1256,34 @@ BOT: どういたしまして！他に何かお手伝いできることはあり
 <li><a class="reference internal" href="#preparation">Preparation</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#step-1-data">Step 1: Data</a><ul>
-<li><a class="reference internal" href="#from-characters-to-vectors">From characters to vectors</a></li>
-<li><a class="reference internal" href="#code">Code</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#step-2-minimal-model-and-generation">Step 2: Minimal model and generation</a><ul>
+<li><a class="reference internal" href="#step-1-data">Step 1: Data</a></li>
+<li><a class="reference internal" href="#step-2-minimal-model-generation-and-training">Step 2: Minimal model, generation, and training</a><ul>
 <li><a class="reference internal" href="#bigram-model">Bigram model</a></li>
 <li><a class="reference internal" href="#generating-text">Generating text</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#step-3-training">Step 3: Training</a><ul>
 <li><a class="reference internal" href="#loss-function">Loss function</a></li>
-<li><a class="reference internal" href="#id1">Code</a></li>
+<li><a class="reference internal" href="#training">Training</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#step-4-self-attention">Step 4: Self-attention</a><ul>
+<li><a class="reference internal" href="#step-3-self-attention">Step 3: Self-attention</a><ul>
 <li><a class="reference internal" href="#query-key-and-value">Query, key, and value</a></li>
 <li><a class="reference internal" href="#mask">Mask</a></li>
 <li><a class="reference internal" href="#example">Example</a></li>
 <li><a class="reference internal" href="#position-embedding">Position embedding</a></li>
-<li><a class="reference internal" href="#id2">Code</a></li>
+<li><a class="reference internal" href="#code">Code</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#step-5-transformer">Step 5: Transformer</a><ul>
+<li><a class="reference internal" href="#step-4-transformer">Step 4: Transformer</a><ul>
 <li><a class="reference internal" href="#multi-head-attention">Multi-head attention</a></li>
 <li><a class="reference internal" href="#transformer-block">Transformer block</a></li>
 <li><a class="reference internal" href="#whole-model">Whole model</a></li>
-<li><a class="reference internal" href="#id3">Code</a></li>
+<li><a class="reference internal" href="#id1">Code</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#step-6-chatbot">Step 6: Chatbot</a><ul>
-<li><a class="reference internal" href="#conversation-data">Conversation data</a></li>
-<li><a class="reference internal" href="#id4">Code</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#comparison-with-gan">Comparison with GAN</a></li>
 <li><a class="reference internal" href="#summary">Summary</a><ul>
 <li><a class="reference internal" href="#things-to-try">Things to try</a></li>
+<li><a class="reference internal" href="#next">Next</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#appendix-a-chatbot-with-a-pretrained-model">Appendix: a chatbot with a pretrained model</a></li>
 </ul>
 </li>
 </ul>
