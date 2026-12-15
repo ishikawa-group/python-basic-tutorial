@@ -4,6 +4,8 @@
 import shutil
 from pathlib import Path
 
+from docutils import nodes
+
 project = "Python Introduction"
 author = "Ishikawa group"
 copyright = "Ishikawa group"
@@ -69,5 +71,15 @@ def copy_scripts(app, exception):
             shutil.copy(script, outdir)
 
 
+def strip_blank_lines(app, doctree):
+    """Remove the blank lines at the end of each code block (left by literalinclude etc.)."""
+    for node in doctree.findall(nodes.literal_block):
+        text = node.astext().rstrip()
+        if text != node.astext():
+            node.rawsource = text
+            node[:] = [nodes.Text(text)]
+
+
 def setup(app):
+    app.connect("doctree-read", strip_blank_lines)
     app.connect("build-finished", copy_scripts)

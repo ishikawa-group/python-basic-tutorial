@@ -4,17 +4,21 @@ import torch
 torch.manual_seed(0)
 
 # ----- 1. Hyperparameters -----
+# Values we choose by ourselves (size of one batch, length of the text, ...)
 batch_size = 64        # Number of texts in one batch
 block_size = 64        # Length of each text (number of characters)
 
+# Use GPU if it is available
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 # ----- 2. Data -----
-# Short stories for small children, from TinyStories (about 1.1 million characters)
+# Read the text
+# (short stories for small children, from TinyStories: about 1.1 million characters)
 with open("data/stories.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
     text = f.read()
 
+# Characters <-> integers (encode, decode)
 chars = sorted(set(text))   # all the characters used in the text
 vocab_size = len(chars)     # Number of kinds of the characters
 
@@ -29,12 +33,13 @@ def decode(ids):
     return "".join([chars[i] for i in ids])
 
 
-# The whole text as integers: the first 90% is for the training, the last 10% is for the test
+# The whole text as integers (the first 90%: training data, the last 10%: test data)
 data = torch.tensor(encode(text))
 n = int(0.9 * len(data))
 train_data, test_data = data[:n], data[n:]
 
 
+# get_batch: random parts of the text (input) and their next characters (target)
 def get_batch(data):
     """Pick up random parts of the text.
 
@@ -46,6 +51,18 @@ def get_batch(data):
     y = torch.stack([data[i + 1:i + block_size + 1] for i in starts])
     return x.to(device), y.to(device)
 
+
+# ----- 3. Model -----
+# Network: characters (integers) -> scores of the next character
+
+# ----- 4. Generation -----
+# generate: make text by predicting the next character again and again
+
+# ----- 5. Training -----
+# Loss function and optimizer
+# evaluate: average loss for the training data or the test data
+# Training loop: one batch -> loss -> update the model
+# Text generated after the training
 
 # ----- Check: look at the data -----
 print(f"Number of characters: {len(text)}")

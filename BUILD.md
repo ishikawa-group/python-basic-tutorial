@@ -25,6 +25,6 @@
   ```{literalinclude} ../gan/mnist_gan02.py
   :language: python
   :start-at: "# ----- 3. Generator -----"
-  :end-before: "# ----- Check"
+  :end-before: "# ----- 4. Discriminator -----"
   ```
   ````

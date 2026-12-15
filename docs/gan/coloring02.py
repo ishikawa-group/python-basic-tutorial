@@ -10,14 +10,17 @@ from torchvision import transforms
 torch.manual_seed(42)  # the same random numbers every time
 
 # ----- 1. Hyperparameters -----
+# Values we choose by ourselves (size of one batch, size of the images, ...)
 batch_size = 16      # Number of images in one batch
 image_size = 64      # The images are resized to image_size x image_size pixels
 
+# Use GPU if it is available
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 # ----- 2. Dataset -----
-# Pixel values are converted from [0, 1] to [-1, 1], as in the GAN basics page
+# Transform: resize the image, and convert the pixel values to [-1, 1]
+# (the same range as in the GAN basics page)
 transform = transforms.Compose([
     transforms.Resize((image_size, image_size)),
     transforms.ToTensor(),
@@ -25,8 +28,9 @@ transform = transforms.Compose([
 ])
 
 
+# ColoringDataset: pairs of (grayscale image, color image) from the image files
 class ColoringDataset(Dataset):
-    """Pairs of (grayscale image, color image) made from the images in a directory."""
+    """Pairs of (grayscale image, color image) made from the image files."""
 
     def __init__(self, root):
         self.paths = []
@@ -56,6 +60,7 @@ test_gray, test_real = next(iter(test_loader))
 test_gray, test_real = test_gray.to(device), test_real.to(device)
 
 
+# show_images: a function to show the images, one batch in one row
 def show_images(image_rows, title):
     """Show the first 8 images of each batch in image_rows (one batch in one row)."""
     n_rows = len(image_rows)
@@ -73,8 +78,9 @@ def show_images(image_rows, title):
 
 
 # ----- 3. Generator -----
+# Network: grayscale image -> color image
 class Generator(nn.Module):
-    """Grayscale image (1 channel) -> color image (3 channels). Simple encoder-decoder."""
+    """Grayscale image (1 channel) -> color image (3 channels)."""
 
     def __init__(self):
         super().__init__()
@@ -93,6 +99,24 @@ class Generator(nn.Module):
 
 
 generator = Generator().to(device)
+
+# ----- 4. Discriminator -----
+# Network: grayscale image + color image -> probability that the color image is real
+
+# ----- 5. Loss functions and optimizers -----
+# BCE loss: how far the output of D is from the label (1: real, 0: fake)
+# L1 loss: average difference between the pixels of two images
+# Optimizers: one for each network
+
+# ----- 6. Training loop -----
+# Repeat for each batch of the pairs (grayscale image, real color image):
+#   1. colorize the grayscale images with the Generator (fake color images)
+#   2. train the Discriminator (real -> 1, fake -> 0)
+#   3. train the Generator (to make the Discriminator say "real" to the fake images,
+#      and to make the fake images close to the real images)
+
+# ----- 7. Colorize the test images -----
+# Colorize the test images with the trained Generator, and show them
 
 # ----- Check: colorize the test images (before training) -----
 with torch.no_grad():

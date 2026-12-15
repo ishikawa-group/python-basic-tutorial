@@ -306,53 +306,84 @@ handwritten digits (0-9).</p></li>
 <section id="building-the-program-step-by-step">
 <h2>Building the program step by step<a class="headerlink" href="#building-the-program-step-by-step" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>In this page, we make the GAN program <strong>little by little</strong>, in four steps.</p></li>
+<li><p>In this page, we make the GAN program <strong>little by little</strong>.</p></li>
+<li><p>First, only the flow of the program is written, as comments (<code class="docutils literal notranslate"><span class="pre">mnist_gan00.py</span></code>). Such a program is called a <strong>skeleton</strong>. It has seven parts. Nothing happens when it is executed, because it has no code yet.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># GAN for MNIST, step 0: skeleton (only the flow of the program, as comments)</span>
+
+<span class="c1"># ----- 1. Hyperparameters -----</span>
+<span class="c1"># Values we choose by ourselves (size of one batch, size of the noise, ...)</span>
+
+<span class="c1"># ----- 2. Dataset -----</span>
+<span class="c1"># Load the MNIST dataset: 60,000 images of handwritten digits</span>
+<span class="c1"># show_images: a function to show the first 16 images</span>
+
+<span class="c1"># ----- 3. Generator -----</span>
+<span class="c1"># Network: random noise -&gt; image</span>
+
+<span class="c1"># ----- 4. Discriminator -----</span>
+<span class="c1"># Network: image -&gt; probability that the image is real</span>
+
+<span class="c1"># ----- 5. Loss function and optimizers -----</span>
+<span class="c1"># BCE loss: how far the output of D is from the label (1: real, 0: fake)</span>
+<span class="c1"># Optimizers: one for each network</span>
+<span class="c1"># The same noise is used before and after the training, to see the change</span>
+
+<span class="c1"># ----- 6. Training loop -----</span>
+<span class="c1"># Repeat for each batch of the real images:</span>
+<span class="c1">#   1. make fake images with the Generator</span>
+<span class="c1">#   2. train the Discriminator (real -&gt; 1, fake -&gt; 0)</span>
+<span class="c1">#   3. train the Generator (to make the Discriminator say "real" to the fake images)</span>
+
+<span class="c1"># ----- 7. Generate images -----</span>
+<span class="c1"># Show the images generated from the same noise, after the training</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Then the code is added below the comments of the skeleton, in four steps. The parts that are not written yet stay as comments.</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Step</p></th>
 <th class="head"><p>Script</p></th>
-<th class="head"><p>What is added</p></th>
+<th class="head"><p>Parts that are written</p></th>
 <th class="head"><p>What you see</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>1</p></td>
+<tr class="row-even"><td><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mnist_gan00.py</span></code></p></td>
+<td><p>None (skeleton)</p></td>
+<td><p>Nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mnist_gan01.py</span></code></p></td>
-<td><p>Dataset</p></td>
+<td><p>1 and 2 (dataset)</p></td>
 <td><p>Real images of MNIST</p></td>
 </tr>
-<tr class="row-odd"><td><p>2</p></td>
+<tr class="row-even"><td><p>2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mnist_gan02.py</span></code></p></td>
-<td><p>Generator</p></td>
+<td><p>3 (Generator)</p></td>
 <td><p>Images made from random noise (before training)</p></td>
 </tr>
-<tr class="row-even"><td><p>3</p></td>
+<tr class="row-odd"><td><p>3</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mnist_gan03.py</span></code></p></td>
-<td><p>Discriminator</p></td>
+<td><p>4 (Discriminator)</p></td>
 <td><p>Real/fake judgement (before training)</p></td>
 </tr>
-<tr class="row-odd"><td><p>4</p></td>
+<tr class="row-even"><td><p>4</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">mnist_gan04.py</span></code></p></td>
-<td><p>Training</p></td>
+<td><p>5, 6, and 7 (training)</p></td>
 <td><p>Images generated after the training</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <ul class="simple">
-<li><p>The complete program (step 4) has the following seven parts. Each step fills in some of them.</p></li>
+<li><p>The hyperparameters (part 1) are added in each step, when they are needed.</p></li>
+<li><p>In steps 1-3, a part named <code class="docutils literal notranslate"><span class="pre">Check</span></code> is written at the end of the script, to see the result of the step. It is replaced in the next step.</p></li>
 </ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1. Hyperparameters                  &lt;- each step adds what it needs
-2. Dataset                          &lt;- Step 1
-3. Generator                        &lt;- Step 2
-4. Discriminator                    &lt;- Step 3
-5. Loss function and optimizers     &lt;- Step 4
-6. Training loop                    &lt;- Step 4
-7. Generate images                  &lt;- Step 4
-</pre></div>
-</div>
 <section id="preparation">
 <h3>Preparation<a class="headerlink" href="#preparation" title="Link to this heading">¶</a></h3>
 <ul>
@@ -371,7 +402,7 @@ handwritten digits (0-9).</p></li>
 <section id="step-1-dataset">
 <h2>Step 1: Dataset<a class="headerlink" href="#step-1-dataset" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>First, we only load the MNIST dataset and look at the images.</p></li>
+<li><p>First, we write the parts <code class="docutils literal notranslate"><span class="pre">1.</span> <span class="pre">Hyperparameters</span></code> and <code class="docutils literal notranslate"><span class="pre">2.</span> <span class="pre">Dataset</span></code> of the skeleton: we only load the MNIST dataset and look at the images.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">transforms.ToTensor()</span></code> converts the images to tensors with pixel values in [0, 1].</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">transforms.Normalize((0.5,),</span> <span class="pre">(0.5,))</span></code> then converts the pixel values to [-1, 1] by (x - 0.5) / 0.5. This range is commonly used in GAN, and makes the training stable.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">train_loader</span></code> (a <code class="docutils literal notranslate"><span class="pre">DataLoader</span></code>) divides the 60,000 images into batches of <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> images.</p></li>
@@ -382,10 +413,11 @@ handwritten digits (0-9).</p></li>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
 <span class="c1"># ----- 1. Hyperparameters -----</span>
+<span class="c1"># Values we choose by ourselves (size of one batch, size of the noise, ...)</span>
 <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">64</span>      <span class="c1"># Number of images in one batch</span>
 
 <span class="c1"># ----- 2. Dataset -----</span>
-<span class="c1"># 60,000 images of handwritten digits.</span>
+<span class="c1"># Load the MNIST dataset: 60,000 images of handwritten digits</span>
 <span class="c1"># Pixel values are converted from [0, 1] to [-1, 1], which makes the training of GAN stable.</span>
 <span class="n">transform</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
     <span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span>
@@ -393,15 +425,14 @@ handwritten digits (0-9).</p></li>
 <span class="p">])</span>
 <span class="n">train_dataset</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">MNIST</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s2">"./data"</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">transform</span><span class="p">)</span>
 <span class="n">train_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">train_dataset</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-
 </pre></div>
 </div>
 <ul class="simple">
 <li><p>The libraries are imported at the top. In the following steps, the new imports are mentioned in the text.</p></li>
 <li><p>We also make a function to show 16 images, which is used in all the steps.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">show_images</span><span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="n">title</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># show_images: a function to show the first 16 images</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">show_images</span><span class="p">(</span><span class="n">images</span><span class="p">,</span> <span class="n">title</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Show the first 16 images."""</span>
     <span class="n">images</span> <span class="o">=</span> <span class="n">images</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">)</span>
     <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
@@ -422,7 +453,7 @@ handwritten digits (0-9).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">plt.subplot(4,</span> <span class="pre">4,</span> <span class="pre">i</span> <span class="pre">+</span> <span class="pre">1)</span></code>: draws in the (i+1)-th place of a 4x4 grid.</p></li>
 </ul>
 </li>
-<li><p>Then we take one batch from <code class="docutils literal notranslate"><span class="pre">train_loader</span></code> and show it.</p>
+<li><p>The parts 3-7 are still only the comments of the skeleton. After them, the <code class="docutils literal notranslate"><span class="pre">Check</span></code> part is written: we take one batch from <code class="docutils literal notranslate"><span class="pre">train_loader</span></code> and show it.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">next(iter(train_loader))</span></code> takes the first batch. Each batch has the images and the labels (which digit it is). The labels are not used in GAN, so they are received by <code class="docutils literal notranslate"><span class="pre">_</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">.item()</span></code> converts a tensor of one value to a Python number.</p></li>
@@ -457,7 +488,7 @@ Range of the pixel values: -1.0 to 1.0
 <section id="step-2-generator">
 <h2>Step 2: Generator<a class="headerlink" href="#step-2-generator" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Next, we add the Generator, which makes an image from random noise.</p>
+<li><p>Next, we write the part <code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Generator</span></code>, which makes an image from random noise.</p>
 <ul>
 <li><p>random noise (<code class="docutils literal notranslate"><span class="pre">latent_dim</span> <span class="pre">=</span> <span class="pre">64</span></code>) → hidden layers with LeakyReLU → image (28x28 = 784 pixels) with Tanh</p></li>
 </ul>
@@ -466,6 +497,7 @@ Range of the pixel values: -1.0 to 1.0
 <li><p>The hyperparameters for the networks are added. <code class="docutils literal notranslate"><span class="pre">device</span></code> is GPU (<code class="docutils literal notranslate"><span class="pre">&quot;cuda&quot;</span></code>) when it is available, and CPU otherwise.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 1. Hyperparameters -----</span>
+<span class="c1"># Values we choose by ourselves (size of one batch, size of the noise, ...)</span>
 <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">64</span>      <span class="c1"># Number of images in one batch</span>
 <span class="n">latent_dim</span> <span class="o">=</span> <span class="mi">64</span>      <span class="c1"># Size of the random noise given to the Generator</span>
 <span class="n">hidden_dim</span> <span class="o">=</span> <span class="mi">256</span>     <span class="c1"># Number of neurons in the hidden layers</span>
@@ -473,7 +505,6 @@ Range of the pixel values: -1.0 to 1.0
 
 <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
 </pre></div>
 </div>
 <ul class="simple">
@@ -485,6 +516,7 @@ Range of the pixel values: -1.0 to 1.0
 </li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 3. Generator -----</span>
+<span class="c1"># Network: random noise -&gt; image</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Generator</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Random noise (latent_dim) -&gt; image (image_dim)."""</span>
 
@@ -504,11 +536,10 @@ Range of the pixel values: -1.0 to 1.0
 
 
 <span class="n">generator</span> <span class="o">=</span> <span class="n">Generator</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>To check it, we give 16 random noises to the Generator and show the generated images.</p></li>
+<li><p>To check it, the <code class="docutils literal notranslate"><span class="pre">Check</span></code> part is replaced: we give 16 random noises to the Generator and show the generated images.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- Check: generate images from random noise -----</span>
 <span class="n">noise</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">latent_dim</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
@@ -540,7 +571,7 @@ Shape of the generated images: torch.Size([16, 784])
 <section id="step-3-discriminator">
 <h2>Step 3: Discriminator<a class="headerlink" href="#step-3-discriminator" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Then we add the Discriminator, which judges if an image is real or fake.</p>
+<li><p>Then we write the part <code class="docutils literal notranslate"><span class="pre">4.</span> <span class="pre">Discriminator</span></code>, which judges if an image is real or fake.</p>
 <ul>
 <li><p>image (784 pixels) → hidden layers with LeakyReLU → one value with Sigmoid</p></li>
 <li><p><strong>Sigmoid</strong> in the last layer: the output is in [0, 1], the probability that the image is real.</p></li>
@@ -548,6 +579,7 @@ Shape of the generated images: torch.Size([16, 784])
 </li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 4. Discriminator -----</span>
+<span class="c1"># Network: image -&gt; probability that the image is real</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Discriminator</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Image (image_dim) -&gt; probability that the image is real (1 value)."""</span>
 
@@ -567,7 +599,6 @@ Shape of the generated images: torch.Size([16, 784])
 
 
 <span class="n">discriminator</span> <span class="o">=</span> <span class="n">Discriminator</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-
 </pre></div>
 </div>
 <ul class="simple">
@@ -613,7 +644,7 @@ Output for the fake images (average): 0.514
 <section id="step-4-training">
 <h2>Step 4: Training<a class="headerlink" href="#step-4-training" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Now we have the Generator and the Discriminator. The last step is to train them.</p></li>
+<li><p>Now we have the Generator and the Discriminator. The last step is to train them: we write the remaining parts 5, 6, and 7, and the <code class="docutils literal notranslate"><span class="pre">Check</span></code> part is removed.</p></li>
 </ul>
 <section id="how-the-training-works">
 <h3>How the training works<a class="headerlink" href="#how-the-training-works" title="Link to this heading">¶</a></h3>
@@ -642,15 +673,15 @@ Output for the fake images (average): 0.514
 <li><p>To see the effect of the training, the images are generated from the same noise (<code class="docutils literal notranslate"><span class="pre">fixed_noise</span></code>) before and after the training.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 5. Loss function and optimizers -----</span>
-<span class="c1"># Binary Cross Entropy (BCE) loss: how far the output of D is from the label (1: real, 0: fake)</span>
+<span class="c1"># BCE loss: how far the output of D is from the label (1: real, 0: fake)</span>
 <span class="n">bce_loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
+<span class="c1"># Optimizers: one for each network</span>
 <span class="n">optimizer_g</span> <span class="o">=</span> <span class="n">Adam</span><span class="p">(</span><span class="n">generator</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">))</span>
 <span class="n">optimizer_d</span> <span class="o">=</span> <span class="n">Adam</span><span class="p">(</span><span class="n">discriminator</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">))</span>
 
 <span class="c1"># The same noise is used before and after the training, to see the change</span>
 <span class="n">fixed_noise</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="n">latent_dim</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
 <span class="n">show_images</span><span class="p">(</span><span class="n">generator</span><span class="p">(</span><span class="n">fixed_noise</span><span class="p">),</span> <span class="s2">"Generated images (before training)"</span><span class="p">)</span>
-
 </pre></div>
 </div>
 </section>
@@ -663,6 +694,10 @@ Output for the fake images (average): 0.514
 <li><p>When the Generator is trained, the same fake images are given to the Discriminator again (without <code class="docutils literal notranslate"><span class="pre">detach()</span></code>), and the label is 1 (real), because the Generator wants the Discriminator to say “real”.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 6. Training loop -----</span>
+<span class="c1"># Repeat for each batch of the real images:</span>
+<span class="c1">#   1. make fake images with the Generator</span>
+<span class="c1">#   2. train the Discriminator (real -&gt; 1, fake -&gt; 0)</span>
+<span class="c1">#   3. train the Generator (to make the Discriminator say "real" to the fake images)</span>
 <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">):</span>
     <span class="k">for</span> <span class="n">real_images</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
         <span class="n">real_images</span> <span class="o">=</span> <span class="n">real_images</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">image_dim</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>      <span class="c1"># [64, 1, 28, 28] -&gt; [64, 784]</span>
@@ -691,6 +726,7 @@ Output for the fake images (average): 0.514
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Epoch </span><span class="si">{</span><span class="n">epoch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">epochs</span><span class="si">}</span><span class="s2">: loss_d = </span><span class="si">{</span><span class="n">loss_d</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, loss_g = </span><span class="si">{</span><span class="n">loss_g</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="c1"># ----- 7. Generate images -----</span>
+<span class="c1"># Show the images generated from the same noise, after the training</span>
 <span class="n">show_images</span><span class="p">(</span><span class="n">generator</span><span class="p">(</span><span class="n">fixed_noise</span><span class="p">),</span> <span class="s2">"Generated images (after training)"</span><span class="p">)</span>
 </pre></div>
 </div>

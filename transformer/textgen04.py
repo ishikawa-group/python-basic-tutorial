@@ -7,6 +7,7 @@ from torch.optim import Adam
 torch.manual_seed(0)
 
 # ----- 1. Hyperparameters -----
+# Values we choose by ourselves (size of one batch, length of the text, ...)
 batch_size = 64        # Number of texts in one batch
 block_size = 64        # Length of each text (number of characters)
 steps = 3000           # Number of training steps (one batch is used in one step)
@@ -16,14 +17,17 @@ num_heads = 4          # Number of heads in the self-attention
 num_layers = 3         # Number of Transformer blocks
 dropout = 0.1          # Ratio of the values set to zero randomly during the training
 
+# Use GPU if it is available
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 # ----- 2. Data -----
-# Short stories for small children, from TinyStories (about 1.1 million characters)
+# Read the text
+# (short stories for small children, from TinyStories: about 1.1 million characters)
 with open("data/stories.txt", "r", encoding="utf-8") as f:  # path from the "transformer" directory
     text = f.read()
 
+# Characters <-> integers (encode, decode)
 chars = sorted(set(text))   # all the characters used in the text
 vocab_size = len(chars)     # Number of kinds of the characters
 
@@ -38,12 +42,13 @@ def decode(ids):
     return "".join([chars[i] for i in ids])
 
 
-# The whole text as integers: the first 90% is for the training, the last 10% is for the test
+# The whole text as integers (the first 90%: training data, the last 10%: test data)
 data = torch.tensor(encode(text))
 n = int(0.9 * len(data))
 train_data, test_data = data[:n], data[n:]
 
 
+# get_batch: random parts of the text (input) and their next characters (target)
 def get_batch(data):
     """Pick up random parts of the text.
 
@@ -57,6 +62,7 @@ def get_batch(data):
 
 
 # ----- 3. Model -----
+# Network: characters (integers) -> scores of the next character
 class SelfAttention(nn.Module):
     """Self-attention.
 
@@ -151,6 +157,7 @@ model = Transformer().to(device)
 print(f"Number of parameters: {sum([p.numel() for p in model.parameters()])}")
 
 # ----- 4. Generation -----
+# generate: make text by predicting the next character again and again
 def generate(prompt, length):
     """Generate text by predicting the next character again and again."""
     model.eval()
@@ -168,10 +175,12 @@ def generate(prompt, length):
 
 
 # ----- 5. Training -----
+# Loss function and optimizer
 criterion = nn.CrossEntropyLoss()
 optimizer = Adam(model.parameters(), lr=learning_rate)
 
 
+# evaluate: average loss for the training data or the test data
 def evaluate(data, num_batches=20):
     """Average loss over several random batches (the model is not updated)."""
     model.eval()
@@ -185,6 +194,7 @@ def evaluate(data, num_batches=20):
     return total / num_batches
 
 
+# Training loop: one batch -> loss -> update the model
 for step in range(1, steps + 1):
     model.train()
     x, y = get_batch(train_data)

@@ -33,26 +33,25 @@ handwritten digits (0-9).
 3. Both are trained in turn. After training, the Generator makes digit-like images from any random noise.
 
 ## Building the program step by step
-* In this page, we make the GAN program **little by little**, in four steps.
+* In this page, we make the GAN program **little by little**.
+* First, only the flow of the program is written, as comments (`mnist_gan00.py`). Such a program is called a **skeleton**. It has seven parts. Nothing happens when it is executed, because it has no code yet.
 
-| Step | Script | What is added | What you see |
-|------|--------|---------------|--------------|
-| 1 | `mnist_gan01.py` | Dataset | Real images of MNIST |
-| 2 | `mnist_gan02.py` | Generator | Images made from random noise (before training) |
-| 3 | `mnist_gan03.py` | Discriminator | Real/fake judgement (before training) |
-| 4 | `mnist_gan04.py` | Training | Images generated after the training |
-
-* The complete program (step 4) has the following seven parts. Each step fills in some of them.
-
+```{literalinclude} ../gan/mnist_gan00.py
+:language: python
 ```
-1. Hyperparameters                  <- each step adds what it needs
-2. Dataset                          <- Step 1
-3. Generator                        <- Step 2
-4. Discriminator                    <- Step 3
-5. Loss function and optimizers     <- Step 4
-6. Training loop                    <- Step 4
-7. Generate images                  <- Step 4
-```
+
+* Then the code is added below the comments of the skeleton, in four steps. The parts that are not written yet stay as comments.
+
+| Step | Script | Parts that are written | What you see |
+|------|--------|------------------------|--------------|
+| 0 | `mnist_gan00.py` | None (skeleton) | Nothing |
+| 1 | `mnist_gan01.py` | 1 and 2 (dataset) | Real images of MNIST |
+| 2 | `mnist_gan02.py` | 3 (Generator) | Images made from random noise (before training) |
+| 3 | `mnist_gan03.py` | 4 (Discriminator) | Real/fake judgement (before training) |
+| 4 | `mnist_gan04.py` | 5, 6, and 7 (training) | Images generated after the training |
+
+* The hyperparameters (part 1) are added in each step, when they are needed.
+* In steps 1-3, a part named `Check` is written at the end of the script, to see the result of the step. It is replaced in the next step.
 
 ### Preparation
 * The training in step 4 is much faster with GPU. In Google Colab, choose the GPU runtime **first** (see [Environment setup](./setup.md)). Changing the runtime later deletes the downloaded files.
@@ -65,7 +64,7 @@ handwritten digits (0-9).
 * Your printed values and images can be different from this page.
 
 ## Step 1: Dataset
-* First, we only load the MNIST dataset and look at the images.
+* First, we write the parts `1. Hyperparameters` and `2. Dataset` of the skeleton: we only load the MNIST dataset and look at the images.
 * `transforms.ToTensor()` converts the images to tensors with pixel values in [0, 1].
 * `transforms.Normalize((0.5,), (0.5,))` then converts the pixel values to [-1, 1] by (x - 0.5) / 0.5. This range is commonly used in GAN, and makes the training stable.
 * `train_loader` (a `DataLoader`) divides the 60,000 images into batches of `batch_size` images.
@@ -73,7 +72,7 @@ handwritten digits (0-9).
 ```{literalinclude} ../gan/mnist_gan01.py
 :language: python
 :start-at: "import torch"
-:end-before: "def show_images"
+:end-before: "# show_images:"
 ```
 
 * The libraries are imported at the top. In the following steps, the new imports are mentioned in the text.
@@ -82,7 +81,8 @@ handwritten digits (0-9).
 
 ```{literalinclude} ../gan/mnist_gan01.py
 :language: python
-:pyobject: show_images
+:start-at: "# show_images:"
+:end-before: "# ----- 3. Generator -----"
 ```
 
 * You don't need to understand all the details of this function. The main points are:
@@ -90,7 +90,7 @@ handwritten digits (0-9).
   - `view(-1, 28, 28)`: changes the shape to images of 28x28 pixels. `-1` means "calculate this size automatically" (here, the number of images).
   - `plt.subplot(4, 4, i + 1)`: draws in the (i+1)-th place of a 4x4 grid.
 
-* Then we take one batch from `train_loader` and show it.
+* The parts 3-7 are still only the comments of the skeleton. After them, the `Check` part is written: we take one batch from `train_loader` and show it.
   - `next(iter(train_loader))` takes the first batch. Each batch has the images and the labels (which digit it is). The labels are not used in GAN, so they are received by `_`.
   - `.item()` converts a tensor of one value to a Python number.
 
@@ -111,7 +111,7 @@ handwritten digits (0-9).
   - One batch has 64 images. Each image has 1 channel (gray scale) and 28x28 pixels.
 
 ## Step 2: Generator
-* Next, we add the Generator, which makes an image from random noise.
+* Next, we write the part `3. Generator`, which makes an image from random noise.
   - random noise (`latent_dim = 64`) → hidden layers with LeakyReLU → image (28x28 = 784 pixels) with Tanh
 * `from torch import nn` is added at the top (as in the [PyTorch](./pytorch.md) page).
 * The hyperparameters for the networks are added. `device` is GPU (`"cuda"`) when it is available, and CPU otherwise.
@@ -129,10 +129,10 @@ handwritten digits (0-9).
 ```{literalinclude} ../gan/mnist_gan02.py
 :language: python
 :start-at: "# ----- 3. Generator -----"
-:end-before: "# ----- Check"
+:end-before: "# ----- 4. Discriminator -----"
 ```
 
-* To check it, we give 16 random noises to the Generator and show the generated images.
+* To check it, the `Check` part is replaced: we give 16 random noises to the Generator and show the generated images.
 
 ```{literalinclude} ../gan/mnist_gan02.py
 :language: python
@@ -153,14 +153,14 @@ handwritten digits (0-9).
 * The Generator is **not trained yet**, so the generated images are just noise.
 
 ## Step 3: Discriminator
-* Then we add the Discriminator, which judges if an image is real or fake.
+* Then we write the part `4. Discriminator`, which judges if an image is real or fake.
   - image (784 pixels) → hidden layers with LeakyReLU → one value with Sigmoid
   - **Sigmoid** in the last layer: the output is in [0, 1], the probability that the image is real.
 
 ```{literalinclude} ../gan/mnist_gan03.py
 :language: python
 :start-at: "# ----- 4. Discriminator -----"
-:end-before: "# ----- Check"
+:end-before: "# ----- 5. Loss function and optimizers -----"
 ```
 
 * To check it, we give one batch of real images, and fake images made by the Generator, to the Discriminator.
@@ -186,7 +186,7 @@ handwritten digits (0-9).
 * The Discriminator is **not trained yet**, so the outputs are about 0.5 for both: it cannot distinguish the real and fake images.
 
 ## Step 4: Training
-* Now we have the Generator and the Discriminator. The last step is to train them.
+* Now we have the Generator and the Discriminator. The last step is to train them: we write the remaining parts 5, 6, and 7, and the `Check` part is removed.
 
 ### How the training works
 * For each batch, the Discriminator (D) and the Generator (G) are trained in turn:

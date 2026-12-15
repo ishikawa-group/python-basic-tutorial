@@ -259,7 +259,7 @@ print(dataset[0])
 * The `__len__` and `__getitem__` methods are what `DataLoader` uses internally.
 
 ## Running the scripts of the following pages
-* The pages [GAN basics](./gan_basic.md), [GAN advanced](./gan_advanced.md) and [Transformer](./transformer.md) make a program **step by step**. The script of each step (e.g. `mnist_gan01.py`, `mnist_gan02.py`, ...) is the previous script with one part added or changed. Each script can be executed by itself.
+* The pages [GAN basics](./gan_basic.md), [GAN advanced](./gan_advanced.md) and [Transformer](./transformer.md) make a program **step by step**. The first script (e.g. `mnist_gan00.py`) is a **skeleton**: only the flow of the program is written, as comments. The script of each step (`mnist_gan01.py`, `mnist_gan02.py`, ...) is the previous script with some code added or changed. Each script can be executed by itself.
 * Only this part is shown in the pages. It does not work when only it is pasted into a code cell, so execute the whole script with `%run`. (The small examples in the pages can be executed by themselves.)
 * The first scripts end with a short part named `Check`, which shows the result of that step. The next step replaces it.
 * In Google Colab:

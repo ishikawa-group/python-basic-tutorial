@@ -265,8 +265,7 @@
 <h1>Transformer (chatbot)<a class="headerlink" href="#transformer-chatbot" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p>In the <a class="reference internal" href="transformer.html"><span class="std std-doc">previous page</span></a>, we made a Transformer that generates text. In this page, we make it a <strong>chatbot</strong>.</p></li>
-<li><p>In the last part, we also use a much larger chatbot model that is already trained.</p></li>
-<li><p>The scripts are in the same <code class="docutils literal notranslate"><span class="pre">transformer</span></code> directory as the previous page, and they are executed in the same way (see <a class="reference internal" href="transformer.html#preparation"><span class="std std-ref">Preparation</span></a>). The GPU runtime is recommended.</p></li>
+<li><p>The script is in the same <code class="docutils literal notranslate"><span class="pre">transformer</span></code> directory as the previous page, and it is executed in the same way (see <a class="reference internal" href="transformer.html#preparation"><span class="std std-ref">Preparation</span></a>). The GPU runtime is recommended.</p></li>
 </ul>
 <section id="from-text-generation-to-a-chatbot">
 <h2>From text generation to a chatbot<a class="headerlink" href="#from-text-generation-to-a-chatbot" title="Link to this heading">¶</a></h2>
@@ -350,6 +349,30 @@ BOT: You are welcome!
 <li><p>The user lines are written in different ways (with or without a capital letter or <code class="docutils literal notranslate"><span class="pre">?</span></code>), as people do.</p></li>
 <li><p>Half of the names are random letters such as <code class="docutils literal notranslate"><span class="pre">Tvcadug</span></code>. The bot cannot memorize such names, so it has to learn to <strong>copy the name</strong> from the earlier line. This is a typical job of the attention.</p></li>
 </ul>
+<section id="how-to-put-data-chat-txt-in-google-colab">
+<span id="how-to-put-datachattxt-in-google-colab"></span><h3>How to put <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> in Google Colab<a class="headerlink" href="#how-to-put-data-chat-txt-in-google-colab" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The script reads the file <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>: the file <code class="docutils literal notranslate"><span class="pre">chat.txt</span></code> must be in the directory <code class="docutils literal notranslate"><span class="pre">data</span></code>, in the current directory.</p></li>
+<li><p>When the repository was downloaded with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span></code> as in the previous page, the file is already there. When you write the program by yourself in a new notebook, or when you made your own <code class="docutils literal notranslate"><span class="pre">chat.txt</span></code>, download the file to your computer and upload it to Google Colab as follows.</p></li>
+</ul>
+<ol class="arabic">
+<li><p>Open <a class="reference external" href="https://github.com/ishikawa-group/python-basic-tutorial/blob/main/transformer/data/chat.txt">transformer/data/chat.txt</a> of the repository in the web browser.</p></li>
+<li><p>Click the download button (“Download raw file”, the icon of a downward arrow) at the upper right of the file. <code class="docutils literal notranslate"><span class="pre">chat.txt</span></code> is saved in your computer, usually in the “Downloads” folder.</p></li>
+<li><p>In Google Colab, click the folder button in the left panel. The files in Google Colab are shown (see <a class="reference internal" href="setup.html"><span class="std std-doc">Environment setup</span></a>).</p></li>
+<li><p>Drag and drop <code class="docutils literal notranslate"><span class="pre">chat.txt</span></code> from your computer to the list of the files. (The upload button at the top of the list can also be used.) The file is put in <code class="docutils literal notranslate"><span class="pre">/content</span></code>.</p></li>
+<li><p>Move the file to the directory <code class="docutils literal notranslate"><span class="pre">data</span></code> with the following cell. <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">-p</span> <span class="pre">data</span></code> makes the directory <code class="docutils literal notranslate"><span class="pre">data</span></code> when it does not exist. Then <code class="docutils literal notranslate"><span class="pre">chat.txt</span></code> (about 1 MB) is shown by <code class="docutils literal notranslate"><span class="pre">ls</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>!mkdir -p data
+!mv /content/chat.txt data/
+!ls -l data
+</pre></div>
+</div>
+</li>
+</ol>
+<ul class="simple">
+<li><p><strong>The uploaded files are deleted when the runtime is disconnected or changed</strong> (e.g. from CPU to GPU). So choose the GPU runtime first, and upload the file again when it was deleted.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data/stories.txt</span></code> of the previous page can be put in the same way.</p></li>
+</ul>
+</section>
 </section>
 <section id="code">
 <h2>Code<a class="headerlink" href="#code" title="Link to this heading">¶</a></h2>
@@ -371,7 +394,8 @@ BOT: You are welcome!
 <li><p>Second, the text for the training is <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 2. Data -----</span>
-<span class="c1"># Simple conversations made by data/make_chat.py (about 1 million characters)</span>
+<span class="c1"># Read the text</span>
+<span class="c1"># (simple conversations made by data/make_chat.py: about 1 million characters)</span>
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"data/chat.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># path from the "transformer" directory</span>
     <span class="n">text</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 </pre></div>
@@ -386,6 +410,7 @@ BOT: You are welcome!
 </li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 4. Generation -----</span>
+<span class="c1"># reply: make the answer of the bot by predicting the next character until the end of the line</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">reply</span><span class="p">(</span><span class="n">history</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Generate the answer of the bot: the next characters until the end of the line."""</span>
     <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
@@ -401,8 +426,6 @@ BOT: You are welcome!
             <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">ids</span><span class="p">,</span> <span class="n">next_id</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># add it to the text</span>
 
     <span class="k">return</span> <span class="n">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())[</span><span class="nb">len</span><span class="p">(</span><span class="n">history</span><span class="p">):]</span>   <span class="c1"># only the new part (the answer)</span>
-
-
 </pre></div>
 </div>
 <ul class="simple">
@@ -472,155 +495,27 @@ USER: thank you
 BOT: You are welcome!
 </pre></div>
 </div>
-<ul class="simple">
+<ul>
 <li><p>The loss is very small (about 0.2) compared with the previous page, because the answers of the bot are always the same for the same question. Most of the loss comes from the lines of the user, which cannot be predicted.</p></li>
 <li><p>The bot answers correctly to the kinds of questions in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>, and remembers the name told before: when the bot writes <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">name</span> <span class="pre">is</span></code>, the attention looks back at the name in the earlier line.</p></li>
 <li><p>However, the bot has clear limitations.</p>
-<ul>
+<ul class="simple">
 <li><p><strong>Unknown questions</strong>: to <code class="docutils literal notranslate"><span class="pre">tell</span> <span class="pre">me</span> <span class="pre">a</span> <span class="pre">joke</span></code>, which is not in the data, it wrote a strange answer.</p></li>
 <li><p><strong>New words</strong>: a name that is not in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> is sometimes copied wrongly. For example, the bot wrote <code class="docutils literal notranslate"><span class="pre">Daike</span></code> for <code class="docutils literal notranslate"><span class="pre">Daisuke</span></code>. It learned to copy names to some extent (thanks to the random names), but not perfectly.</p></li>
 <li><p><strong>Length of the text</strong>: the model looks at the last <code class="docutils literal notranslate"><span class="pre">block_size</span></code> = 128 characters only. When the name was told more than 128 characters before, the bot cannot find it: in one conversation, it answered <code class="docutils literal notranslate"><span class="pre">Your</span> <span class="pre">name</span> <span class="pre">is</span> <span class="pre">Berlin.</span></code> just after talking about Germany. Large language models also have such a limit (called the <em>context length</em>), but it is much longer (tens of thousands of tokens or more).</p></li>
 </ul>
 </li>
 <li><p>The bot always chooses the character with the highest score, so the same question always gets the same answer in your environment, but it may be different from this page.</p></li>
-</ul>
-</section>
-<section id="a-chatbot-with-a-pretrained-model">
-<h2>A chatbot with a pretrained model<a class="headerlink" href="#a-chatbot-with-a-pretrained-model" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Our chatbot can answer only the kinds of questions in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code>.</p></li>
-<li><p>Real chatbots use far larger models trained with far more text. Many of such models are published, and they can be used easily with the <a class="reference external" href="https://huggingface.co/docs/transformers">transformers</a> library of Hugging Face.</p></li>
-<li><p>Here we use <strong>Qwen2.5-0.5B-Instruct</strong>, a small chat model with about 0.5 billion parameters (about 800 times our chatbot). It was trained with a huge amount of text, and then with conversations.</p></li>
-</ul>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>Our chatbot</p></th>
-<th class="head"><p>Qwen2.5-0.5B-Instruct</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Number of parameters</p></td>
-<td><p>0.6 million</p></td>
-<td><p>494 million</p></td>
-</tr>
-<tr class="row-odd"><td><p>Token</p></td>
-<td><p>One character</p></td>
-<td><p>A part of a word (151,665 kinds)</p></td>
-</tr>
-<tr class="row-even"><td><p>Training text</p></td>
-<td><p>1 MB of simple conversations</p></td>
-<td><p>Trillions of tokens, then conversations</p></td>
-</tr>
-<tr class="row-odd"><td><p>Can answer</p></td>
-<td><p>The topics in <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> only</p></td>
-<td><p>Many topics, also in Japanese</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<ul class="simple">
-<li><p>The script is <code class="docutils literal notranslate"><span class="pre">transformer/chatbot_pretrained.py</span></code>. The model (about 1 GB) is downloaded automatically at the first run. In Google Colab, <code class="docutils literal notranslate"><span class="pre">transformers</span></code> is already installed. On your own computer, install it by <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">transformers</span></code>.</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 1. Settings -----</span>
-<span class="n">model_name</span> <span class="o">=</span> <span class="s2">"Qwen/Qwen2.5-0.5B-Instruct"</span>  <span class="c1"># A small chat model with about 0.5 billion parameters</span>
-<span class="n">max_new_tokens</span> <span class="o">=</span> <span class="mi">200</span>   <span class="c1"># Maximum number of tokens in one answer</span>
-<span class="n">show_prompt</span> <span class="o">=</span> <span class="kc">False</span>    <span class="c1"># True: show the text given to the model</span>
-
-<span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="c1"># ----- 2. Model -----</span>
-<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of parameters: </span><span class="si">{</span><span class="nb">sum</span><span class="p">([</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">()])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of tokens: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tokenizer</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="c1"># A token is a part of a word, not a character</span>
-<span class="n">ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"Transformers are amazing!"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Tokens of 'Transformers are amazing!':"</span><span class="p">,</span> <span class="p">[</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">([</span><span class="n">i</span><span class="p">])</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">],</span> <span class="n">ids</span><span class="p">)</span>
-
-<span class="c1"># ----- 3. Chat -----</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Talk to the bot. Enter an empty line to finish."</span><span class="p">)</span>
-<span class="n">messages</span> <span class="o">=</span> <span class="p">[]</span>   <span class="c1"># the conversation so far</span>
-<span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-    <span class="n">user</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"USER: "</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">user</span> <span class="o">==</span> <span class="s2">""</span><span class="p">:</span>
-        <span class="k">break</span>
-    <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">user</span><span class="p">})</span>
-
-    <span class="c1"># The conversation is converted to one text, like data/chat.txt of textgen05.py</span>
-    <span class="n">prompt</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">apply_chat_template</span><span class="p">(</span><span class="n">messages</span><span class="p">,</span> <span class="n">tokenize</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">add_generation_prompt</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">show_prompt</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
-
-    <span class="c1"># The model predicts the next token again and again, like reply() of textgen05.py</span>
-    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
-        <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">,</span> <span class="n">max_new_tokens</span><span class="o">=</span><span class="n">max_new_tokens</span><span class="p">)</span>
-    <span class="n">new_tokens</span> <span class="o">=</span> <span class="n">output</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">inputs</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]:]</span>   <span class="c1"># only the generated part</span>
-    <span class="n">answer</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">new_tokens</span><span class="p">,</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"BOT: "</span> <span class="o">+</span> <span class="n">answer</span><span class="p">)</span>
-    <span class="n">messages</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"assistant"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">answer</span><span class="p">})</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">AutoModelForCausalLM</span></code> loads the model. A <em>causal language model</em> is a model that predicts the next token, like our model.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">tokenizer(prompt,</span> <span class="pre">return_tensors=&quot;pt&quot;)</span></code> converts the text to the IDs of the tokens, as PyTorch tensors (<code class="docutils literal notranslate"><span class="pre">&quot;pt&quot;</span></code>). <code class="docutils literal notranslate"><span class="pre">**inputs</span></code> passes them to <code class="docutils literal notranslate"><span class="pre">model.generate</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">model.generate</span></code> predicts the next token again and again, like <code class="docutils literal notranslate"><span class="pre">reply</span></code> of our chatbot. It stops when the model outputs the token meaning “end of the answer”.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">skip_special_tokens=True</span></code> removes the special tokens such as <code class="docutils literal notranslate"><span class="pre">&lt;|im_end|&gt;</span></code> from the answer.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">tokenizer.apply_chat_template</span></code> converts the conversation to one text, like <code class="docutils literal notranslate"><span class="pre">history</span></code> of our chatbot. For example, the first message <code class="docutils literal notranslate"><span class="pre">Hello!</span></code> becomes the following text (shown with <code class="docutils literal notranslate"><span class="pre">show_prompt</span> <span class="pre">=</span> <span class="pre">True</span></code>).</p>
+<li><p><strong>Extension: a pretrained model.</strong> Real chatbots use far larger models, trained with a huge amount of text and then with conversations. Many of such models are published, and they can be used with the <a class="reference external" href="https://huggingface.co/docs/transformers">transformers</a> library of Hugging Face (already installed in Google Colab).</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">&lt;|im_start|&gt;user</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;|im_start|&gt;assistant</span></code> play the same role as <code class="docutils literal notranslate"><span class="pre">USER:</span></code> and <code class="docutils literal notranslate"><span class="pre">BOT:</span></code> of our chatbot. The model continues the text after <code class="docutils literal notranslate"><span class="pre">&lt;|im_start|&gt;assistant</span></code>.</p></li>
-<li><p>The first part (<code class="docutils literal notranslate"><span class="pre">system</span></code>) is an instruction to the bot, which is added automatically.</p></li>
-</ul>
-</li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;|im_start|&gt;system
-You are Qwen, created by Alibaba Cloud. You are a helpful assistant.&lt;|im_end|&gt;
-&lt;|im_start|&gt;user
-Hello!&lt;|im_end|&gt;
-&lt;|im_start|&gt;assistant
-</pre></div>
-</div>
-<ul>
-<li><p>Execute the script.</p>
+<li><p>As an example, <code class="docutils literal notranslate"><span class="pre">chatbot_pretrained.py</span></code> in the same directory is a chatbot with <strong>Qwen2.5-0.5B-Instruct</strong>, a small chat model with about 0.5 billion parameters (about 800 times our chatbot). It answers many kinds of questions, also in Japanese, although the answers are not always right.</p></li>
+<li><p>It also works by predicting the next token again and again, in the same way as our chatbot. The model (about 1 GB) is downloaded automatically at the first run.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>%run chatbot_pretrained.py
 </pre></div>
 </div>
 </li>
-<li><p>The following is an example (it took about 15 seconds in total with CPU). The model chooses the next token randomly to some extent, so your answers will be different.</p></li>
-<li><p>In Google Colab, a warning about <code class="docutils literal notranslate"><span class="pre">HF_TOKEN</span></code> may be shown at the first run. You can ignore it.</p></li>
 </ul>
-<div class="wrap highlight-text notranslate"><div class="highlight"><pre><span></span>Using device: cpu
-Number of parameters: 494032768
-Number of tokens: 151665
-Tokens of 'Transformers are amazing!': ['Transform', 'ers', ' are', ' amazing', '!'] [8963, 388, 525, 7897, 0]
---------------------------------------------------
-Talk to the bot. Enter an empty line to finish.
-USER: Hello!
-BOT: Hello! How can I assist you today?
-USER: My name is Mika.
-BOT: Mika! Nice to meet you. Is there anything specific you'd like to discuss or ask about? I'm here to help with any questions you might have.
-USER: What is the capital of France?
-BOT: The capital of France is Paris. It's a city that has been its seat of government and culture for over 200 years.
-USER: What is my name?
-BOT: Your name is Mika.
-USER: Explain what a Transformer is in two sentences.
-BOT: A Transformer is a type of neural network architecture designed to model sequential data, such as natural language text or audio signals. It consists of multiple layers of transformer blocks that each process the input sequence through several transformations before producing an output sequence. The primary advantage of Transformers is their ability to handle large amounts of sequential data efficiently and accurately.
-USER: 日本語で話せますか？
-BOT: はい、日本語で話すことができます。何をお手伝いできますか？
-USER: ありがとう
-BOT: どういたしまして！他に何かお手伝いできることはありますか？
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>The tokens are parts of words: <code class="docutils literal notranslate"><span class="pre">Transformers</span></code> is divided into <code class="docutils literal notranslate"><span class="pre">Transform</span></code> and <code class="docutils literal notranslate"><span class="pre">ers</span></code>. The model has 151,665 kinds of tokens, while our chatbot has 60 kinds of characters.</p></li>
-<li><p>The bot answers various questions, remembers the name, and also speaks Japanese.</p></li>
-<li><p>However, the answers are not always right. For example, “for over 200 years” in the answer about Paris is wrong, and the explanation of the Transformer has three sentences, not two. Small models often make such mistakes.</p></li>
+</li>
 </ul>
 </section>
 <section id="summary">
@@ -640,7 +535,6 @@ BOT: どういたしまして！他に何かお手伝いできることはあり
 </div>
 </li>
 <li><p>Change <code class="docutils literal notranslate"><span class="pre">block_size</span></code> of <code class="docutils literal notranslate"><span class="pre">textgen05.py</span></code> to a small value (e.g. 32), and see whether the bot still remembers your name.</p></li>
-<li><p>Set <code class="docutils literal notranslate"><span class="pre">show_prompt</span> <span class="pre">=</span> <span class="pre">True</span></code> in <code class="docutils literal notranslate"><span class="pre">chatbot_pretrained.py</span></code>, and see the text given to the pretrained model.</p></li>
 </ul>
 </section>
 </section>
@@ -710,10 +604,12 @@ BOT: どういたしまして！他に何かお手伝いできることはあり
             <ul>
 <li><a class="reference internal" href="#">Transformer (chatbot)</a><ul>
 <li><a class="reference internal" href="#from-text-generation-to-a-chatbot">From text generation to a chatbot</a></li>
-<li><a class="reference internal" href="#conversation-data">Conversation data</a></li>
+<li><a class="reference internal" href="#conversation-data">Conversation data</a><ul>
+<li><a class="reference internal" href="#how-to-put-data-chat-txt-in-google-colab">How to put <code class="docutils literal notranslate"><span class="pre">data/chat.txt</span></code> in Google Colab</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#code">Code</a></li>
 <li><a class="reference internal" href="#result">Result</a></li>
-<li><a class="reference internal" href="#a-chatbot-with-a-pretrained-model">A chatbot with a pretrained model</a></li>
 <li><a class="reference internal" href="#summary">Summary</a><ul>
 <li><a class="reference internal" href="#things-to-try">Things to try</a></li>
 </ul>

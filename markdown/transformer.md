@@ -1,6 +1,6 @@
 # Transformer
 * In this lecture, we will learn the basics of the **Transformer**, and generate text with it.
-* The Transformer is a neural network architecture proposed in 2017 in the article "Attention Is All You Need".
+* The Transformer is a neural network architecture proposed in 2017 in the article "[Attention Is All You Need](https://arxiv.org/abs/1706.03762)".
 * It is the basis of the large language models such as ChatGPT (GPT means *Generative Pre-trained Transformer*).
 * Like GAN, it can generate something new. Here we generate text instead of images.
 * **Before this page**, read [Neural networks](./neural_network.md) and [PyTorch](./pytorch.md). The GAN pages are not needed, but some parts are compared with them.
@@ -27,16 +27,25 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 ```
 
 ## Building the program step by step
-* In this page, we make the program of the text generation **little by little**, in four steps. The complete program has five parts.
+* In this page, we make the program of the text generation **little by little**.
+* First, only the flow of the program is written, as comments (`textgen00.py`). Such a program is called a **skeleton**. It has five parts. Nothing happens when it is executed, because it has no code yet.
 
-| Step | Script | What is added | What you see |
-|------|--------|---------------|--------------|
-| 1 | `textgen01.py` | `1. Hyperparameters`, `2. Data` | Text converted to integers, pairs of input and target |
-| 2 | `textgen02.py` | `3. Model` (the simplest one), `4. Generation`, `5. Training` | Text generated before and after the training |
-| 3 | `textgen03.py` | Self-attention (in the model) | Lower loss |
-| 4 | `textgen04.py` | Transformer blocks (in the model) | Text that looks like English |
+```{literalinclude} ../transformer/textgen00.py
+:language: python
+```
+
+* Then the code is added below the comments of the skeleton, in four steps. The parts that are not written yet stay as comments.
+
+| Step | Script | Parts that are written or changed | What you see |
+|------|--------|-----------------------------------|--------------|
+| 0 | `textgen00.py` | None (skeleton) | Nothing |
+| 1 | `textgen01.py` | 1 and 2 (data) | Text converted to integers, pairs of input and target |
+| 2 | `textgen02.py` | 3, 4, and 5 (the simplest model, generation, training) | Text generated before and after the training |
+| 3 | `textgen03.py` | 3: replaced with self-attention | Lower loss |
+| 4 | `textgen04.py` | 3: replaced with the Transformer | Text that looks like English |
 
 * Steps 1 and 2 make a complete program with the simplest model. Steps 3 and 4 **only replace the model** (and change a few hyperparameters).
+* In steps 1 and 2, a part named `Check` is also written, to see the result on the way.
 
 ### Preparation
 * The text in `transformer/data/stories.txt` is used for the training. It contains about 1,400 short stories for small children (about 1.1 million characters), written with simple words.
@@ -50,7 +59,7 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 * Your printed values and text will be different from this page.
 
 ## Step 1: Data
-* First, we only prepare the data: read the text, convert it to integers, and make the pairs of input and target.
+* First, we write the parts `1. Hyperparameters` and `2. Data` of the skeleton. We only prepare the data: read the text, convert it to integers, and make the pairs of input and target.
 * A neural network cannot treat the characters directly, so they are converted in two steps.
   1. **Tokenization**: give an integer (ID) to each character. This is done in this step.
   2. **Embedding**: convert each ID to a vector. The vectors are learned during the training, so this is a part of the model (from step 2).
@@ -83,10 +92,10 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 ```{literalinclude} ../transformer/textgen01.py
 :language: python
 :start-at: "# The whole text as integers"
-:end-before: "# ----- Check"
+:end-before: "# ----- 3. Model -----"
 ```
 
-* To check them, we print the text, the result of the tokenization, and one batch.
+* The parts 3-5 are still only the comments of the skeleton. After them, the `Check` part is written: we print the text, the result of the tokenization, and one batch.
 
 ```{literalinclude} ../transformer/textgen01.py
 :language: python
@@ -126,7 +135,7 @@ when the input is 'o be', the next character is ','
 * There is a target at every position of the input, so the model learns to predict the next character from the first 1, 2, ..., 64 characters at the same time.
 
 ## Step 2: Minimal model, generation, and training
-* Next, we add the three remaining parts: a model, the function to generate text, and the training. With this step, the program has all the five parts.
+* Next, we write the three remaining parts: `3. Model`, `4. Generation` (the function to generate text), and `5. Training`. With this step, all the five parts are written.
 * `from torch import nn` and `from torch.optim import Adam` are added at the top, and two hyperparameters for the training are added.
 
 ```{literalinclude} ../transformer/textgen02.py
@@ -330,7 +339,7 @@ x = token_embedding(character) + position_embedding(position)
 ```{literalinclude} ../transformer/textgen03.py
 :language: python
 :start-at: "# ----- 1. Hyperparameters -----"
-:end-before: "device = "
+:end-before: "# Use GPU"
 ```
 
 * `import math` is added at the top (for `math.sqrt`).

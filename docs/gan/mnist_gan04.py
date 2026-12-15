@@ -7,6 +7,7 @@ from torch.utils.data import DataLoader
 import matplotlib.pyplot as plt
 
 # ----- 1. Hyperparameters -----
+# Values we choose by ourselves (size of one batch, size of the noise, ...)
 batch_size = 64      # Number of images in one batch
 latent_dim = 64      # Size of the random noise given to the Generator
 hidden_dim = 256     # Number of neurons in the hidden layers
@@ -18,7 +19,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 # ----- 2. Dataset -----
-# 60,000 images of handwritten digits.
+# Load the MNIST dataset: 60,000 images of handwritten digits
 # Pixel values are converted from [0, 1] to [-1, 1], which makes the training of GAN stable.
 transform = transforms.Compose([
     transforms.ToTensor(),
@@ -28,6 +29,7 @@ train_dataset = datasets.MNIST(root="./data", train=True, download=True, transfo
 train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
 
 
+# show_images: a function to show the first 16 images
 def show_images(images, title):
     """Show the first 16 images."""
     images = images.detach().cpu().view(-1, 28, 28)
@@ -42,6 +44,7 @@ def show_images(images, title):
 
 
 # ----- 3. Generator -----
+# Network: random noise -> image
 class Generator(nn.Module):
     """Random noise (latent_dim) -> image (image_dim)."""
 
@@ -64,6 +67,7 @@ generator = Generator().to(device)
 
 
 # ----- 4. Discriminator -----
+# Network: image -> probability that the image is real
 class Discriminator(nn.Module):
     """Image (image_dim) -> probability that the image is real (1 value)."""
 
@@ -85,8 +89,9 @@ class Discriminator(nn.Module):
 discriminator = Discriminator().to(device)
 
 # ----- 5. Loss function and optimizers -----
-# Binary Cross Entropy (BCE) loss: how far the output of D is from the label (1: real, 0: fake)
+# BCE loss: how far the output of D is from the label (1: real, 0: fake)
 bce_loss = nn.BCELoss()
+# Optimizers: one for each network
 optimizer_g = Adam(generator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
 optimizer_d = Adam(discriminator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
 
@@ -95,6 +100,10 @@ fixed_noise = torch.randn(16, latent_dim).to(device)
 show_images(generator(fixed_noise), "Generated images (before training)")
 
 # ----- 6. Training loop -----
+# Repeat for each batch of the real images:
+#   1. make fake images with the Generator
+#   2. train the Discriminator (real -> 1, fake -> 0)
+#   3. train the Generator (to make the Discriminator say "real" to the fake images)
 for epoch in range(epochs):
     for real_images, _ in train_loader:
         real_images = real_images.view(-1, image_dim).to(device)      # [64, 1, 28, 28] -> [64, 784]
@@ -123,4 +132,5 @@ for epoch in range(epochs):
     print(f"Epoch {epoch + 1}/{epochs}: loss_d = {loss_d.item():.3f}, loss_g = {loss_g.item():.3f}")
 
 # ----- 7. Generate images -----
+# Show the images generated from the same noise, after the training
 show_images(generator(fixed_noise), "Generated images (after training)")

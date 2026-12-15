@@ -265,7 +265,7 @@
 <h1>Transformer<a class="headerlink" href="#transformer" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p>In this lecture, we will learn the basics of the <strong>Transformer</strong>, and generate text with it.</p></li>
-<li><p>The Transformer is a neural network architecture proposed in 2017 in the article “Attention Is All You Need”.</p></li>
+<li><p>The Transformer is a neural network architecture proposed in 2017 in the article “<a class="reference external" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>”.</p></li>
 <li><p>It is the basis of the large language models such as ChatGPT (GPT means <em>Generative Pre-trained Transformer</em>).</p></li>
 <li><p>Like GAN, it can generate something new. Here we generate text instead of images.</p></li>
 <li><p><strong>Before this page</strong>, read <a class="reference internal" href="neural_network.html"><span class="std std-doc">Neural networks</span></a> and <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>. The GAN pages are not needed, but some parts are compared with them.</p></li>
@@ -296,36 +296,70 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <section id="building-the-program-step-by-step">
 <h2>Building the program step by step<a class="headerlink" href="#building-the-program-step-by-step" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>In this page, we make the program of the text generation <strong>little by little</strong>, in four steps. The complete program has five parts.</p></li>
+<li><p>In this page, we make the program of the text generation <strong>little by little</strong>.</p></li>
+<li><p>First, only the flow of the program is written, as comments (<code class="docutils literal notranslate"><span class="pre">textgen00.py</span></code>). Such a program is called a <strong>skeleton</strong>. It has five parts. Nothing happens when it is executed, because it has no code yet.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Text generation, step 0: skeleton (only the flow of the program, as comments)</span>
+
+<span class="c1"># ----- 1. Hyperparameters -----</span>
+<span class="c1"># Values we choose by ourselves (size of one batch, length of the text, ...)</span>
+<span class="c1"># Use GPU if it is available</span>
+
+<span class="c1"># ----- 2. Data -----</span>
+<span class="c1"># Read the text</span>
+<span class="c1"># Characters &lt;-&gt; integers (encode, decode)</span>
+<span class="c1"># The whole text as integers (the first 90%: training data, the last 10%: test data)</span>
+<span class="c1"># get_batch: random parts of the text (input) and their next characters (target)</span>
+
+<span class="c1"># ----- 3. Model -----</span>
+<span class="c1"># Network: characters (integers) -&gt; scores of the next character</span>
+
+<span class="c1"># ----- 4. Generation -----</span>
+<span class="c1"># generate: make text by predicting the next character again and again</span>
+
+<span class="c1"># ----- 5. Training -----</span>
+<span class="c1"># Loss function and optimizer</span>
+<span class="c1"># evaluate: average loss for the training data or the test data</span>
+<span class="c1"># Training loop: one batch -&gt; loss -&gt; update the model</span>
+<span class="c1"># Text generated after the training</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Then the code is added below the comments of the skeleton, in four steps. The parts that are not written yet stay as comments.</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Step</p></th>
 <th class="head"><p>Script</p></th>
-<th class="head"><p>What is added</p></th>
+<th class="head"><p>Parts that are written or changed</p></th>
 <th class="head"><p>What you see</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>1</p></td>
+<tr class="row-even"><td><p>0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">textgen00.py</span></code></p></td>
+<td><p>None (skeleton)</p></td>
+<td><p>Nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p>1</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">textgen01.py</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">1.</span> <span class="pre">Hyperparameters</span></code>, <code class="docutils literal notranslate"><span class="pre">2.</span> <span class="pre">Data</span></code></p></td>
+<td><p>1 and 2 (data)</p></td>
 <td><p>Text converted to integers, pairs of input and target</p></td>
 </tr>
-<tr class="row-odd"><td><p>2</p></td>
+<tr class="row-even"><td><p>2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">textgen02.py</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Model</span></code> (the simplest one), <code class="docutils literal notranslate"><span class="pre">4.</span> <span class="pre">Generation</span></code>, <code class="docutils literal notranslate"><span class="pre">5.</span> <span class="pre">Training</span></code></p></td>
+<td><p>3, 4, and 5 (the simplest model, generation, training)</p></td>
 <td><p>Text generated before and after the training</p></td>
 </tr>
-<tr class="row-even"><td><p>3</p></td>
+<tr class="row-odd"><td><p>3</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">textgen03.py</span></code></p></td>
-<td><p>Self-attention (in the model)</p></td>
+<td><p>3: replaced with self-attention</p></td>
 <td><p>Lower loss</p></td>
 </tr>
-<tr class="row-odd"><td><p>4</p></td>
+<tr class="row-even"><td><p>4</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">textgen04.py</span></code></p></td>
-<td><p>Transformer blocks (in the model)</p></td>
+<td><p>3: replaced with the Transformer</p></td>
 <td><p>Text that looks like English</p></td>
 </tr>
 </tbody>
@@ -333,6 +367,7 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 </div>
 <ul class="simple">
 <li><p>Steps 1 and 2 make a complete program with the simplest model. Steps 3 and 4 <strong>only replace the model</strong> (and change a few hyperparameters).</p></li>
+<li><p>In steps 1 and 2, a part named <code class="docutils literal notranslate"><span class="pre">Check</span></code> is also written, to see the result on the way.</p></li>
 </ul>
 <section id="preparation">
 <h3>Preparation<a class="headerlink" href="#preparation" title="Link to this heading">¶</a></h3>
@@ -356,7 +391,7 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <section id="step-1-data">
 <h2>Step 1: Data<a class="headerlink" href="#step-1-data" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>First, we only prepare the data: read the text, convert it to integers, and make the pairs of input and target.</p></li>
+<li><p>First, we write the parts <code class="docutils literal notranslate"><span class="pre">1.</span> <span class="pre">Hyperparameters</span></code> and <code class="docutils literal notranslate"><span class="pre">2.</span> <span class="pre">Data</span></code> of the skeleton. We only prepare the data: read the text, convert it to integers, and make the pairs of input and target.</p></li>
 <li><p>A neural network cannot treat the characters directly, so they are converted in two steps.</p>
 <ol class="arabic simple">
 <li><p><strong>Tokenization</strong>: give an integer (ID) to each character. This is done in this step.</p></li>
@@ -375,12 +410,13 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 
 <span class="c1"># ----- 1. Hyperparameters -----</span>
+<span class="c1"># Values we choose by ourselves (size of one batch, length of the text, ...)</span>
 <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">64</span>        <span class="c1"># Number of texts in one batch</span>
 <span class="n">block_size</span> <span class="o">=</span> <span class="mi">64</span>        <span class="c1"># Length of each text (number of characters)</span>
 
+<span class="c1"># Use GPU if it is available</span>
 <span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Using device: </span><span class="si">{</span><span class="n">device</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
 </pre></div>
 </div>
 <ul class="simple">
@@ -393,10 +429,12 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 </li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 2. Data -----</span>
-<span class="c1"># Short stories for small children, from TinyStories (about 1.1 million characters)</span>
+<span class="c1"># Read the text</span>
+<span class="c1"># (short stories for small children, from TinyStories: about 1.1 million characters)</span>
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"data/stories.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>  <span class="c1"># path from the "transformer" directory</span>
     <span class="n">text</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 
+<span class="c1"># Characters &lt;-&gt; integers (encode, decode)</span>
 <span class="n">chars</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>   <span class="c1"># all the characters used in the text</span>
 <span class="n">vocab_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">chars</span><span class="p">)</span>     <span class="c1"># Number of kinds of the characters</span>
 
@@ -409,8 +447,6 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 <span class="k">def</span><span class="w"> </span><span class="nf">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""List of integers -&gt; string."""</span>
     <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">chars</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">ids</span><span class="p">])</span>
-
-
 </pre></div>
 </div>
 <ul class="simple">
@@ -422,12 +458,13 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
 </ul>
 </li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The whole text as integers: the first 90% is for the training, the last 10% is for the test</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># The whole text as integers (the first 90%: training data, the last 10%: test data)</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="p">))</span>
 <span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="mf">0.9</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
 <span class="n">train_data</span><span class="p">,</span> <span class="n">test_data</span> <span class="o">=</span> <span class="n">data</span><span class="p">[:</span><span class="n">n</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="n">n</span><span class="p">:]</span>
 
 
+<span class="c1"># get_batch: random parts of the text (input) and their next characters (target)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_batch</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Pick up random parts of the text.</span>
 
@@ -438,12 +475,10 @@ Target:  n  c  e     u  p  o  n    (input shifted by one character)
     <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">block_size</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">starts</span><span class="p">])</span>
     <span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">data</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">block_size</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">starts</span><span class="p">])</span>
     <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">),</span> <span class="n">y</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-
-
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>To check them, we print the text, the result of the tokenization, and one batch.</p></li>
+<li><p>The parts 3-5 are still only the comments of the skeleton. After them, the <code class="docutils literal notranslate"><span class="pre">Check</span></code> part is written: we print the text, the result of the tokenization, and one batch.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- Check: look at the data -----</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of characters: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -508,7 +543,7 @@ when the input is 'o be', the next character is ','
 <section id="step-2-minimal-model-generation-and-training">
 <h2>Step 2: Minimal model, generation, and training<a class="headerlink" href="#step-2-minimal-model-generation-and-training" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Next, we add the three remaining parts: a model, the function to generate text, and the training. With this step, the program has all the five parts.</p></li>
+<li><p>Next, we write the three remaining parts: <code class="docutils literal notranslate"><span class="pre">3.</span> <span class="pre">Model</span></code>, <code class="docutils literal notranslate"><span class="pre">4.</span> <span class="pre">Generation</span></code> (the function to generate text), and <code class="docutils literal notranslate"><span class="pre">5.</span> <span class="pre">Training</span></code>. With this step, all the five parts are written.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">torch</span> <span class="pre">import</span> <span class="pre">nn</span></code> and <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">torch.optim</span> <span class="pre">import</span> <span class="pre">Adam</span></code> are added at the top, and two hyperparameters for the training are added.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">steps</span> <span class="o">=</span> <span class="mi">3000</span>           <span class="c1"># Number of training steps (one batch is used in one step)</span>
@@ -523,6 +558,7 @@ when the input is 'o be', the next character is ','
 <li><p><code class="docutils literal notranslate"><span class="pre">nn.Embedding(vocab_size,</span> <span class="pre">vocab_size)</span></code> is used as the table: each character (ID) is converted to a vector of 67 numbers, and the vector is used as the scores as it is.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 3. Model -----</span>
+<span class="c1"># Network: characters (integers) -&gt; scores of the next character</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">BigramModel</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Predict the next character from the current character only.</span>
 
@@ -540,7 +576,6 @@ when the input is 'o be', the next character is ','
 
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">BigramModel</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
-
 </pre></div>
 </div>
 <ul class="simple">
@@ -562,6 +597,7 @@ when the input is 'o be', the next character is ','
 <li><p>Because the character is chosen randomly according to the probabilities, different text is generated every time.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 4. Generation -----</span>
+<span class="c1"># generate: make text by predicting the next character again and again</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Generate text by predicting the next character again and again."""</span>
     <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
@@ -576,8 +612,6 @@ when the input is 'o be', the next character is ','
             <span class="n">ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">ids</span><span class="p">,</span> <span class="n">next_id</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># add it to the text</span>
 
     <span class="k">return</span> <span class="n">decode</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
-
-
 </pre></div>
 </div>
 <ul class="simple">
@@ -591,7 +625,6 @@ when the input is 'o be', the next character is ','
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Text generated before the training:"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">generate</span><span class="p">(</span><span class="n">prompt</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">100</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
-
 </pre></div>
 </div>
 </section>
@@ -620,10 +653,12 @@ when the input is 'o be', the next character is ','
 <li><p>After the training, 300 characters are generated with the same function.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 5. Training -----</span>
+<span class="c1"># Loss function and optimizer</span>
 <span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">CrossEntropyLoss</span><span class="p">()</span>
 <span class="n">optimizer</span> <span class="o">=</span> <span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">learning_rate</span><span class="p">)</span>
 
 
+<span class="c1"># evaluate: average loss for the training data or the test data</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">num_batches</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Average loss over several random batches (the model is not updated)."""</span>
     <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
@@ -637,6 +672,7 @@ when the input is 'o be', the next character is ','
     <span class="k">return</span> <span class="n">total</span> <span class="o">/</span> <span class="n">num_batches</span>
 
 
+<span class="c1"># Training loop: one batch -&gt; loss -&gt; update the model</span>
 <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">steps</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
     <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
     <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">get_batch</span><span class="p">(</span><span class="n">train_data</span><span class="p">)</span>
@@ -823,12 +859,12 @@ Wharbin. f giry toonga y t, d lpund fan fthe Splor averbe Tid as tollindacknd Th
 <li><p>The hyperparameters are as follows. <code class="docutils literal notranslate"><span class="pre">embed_dim</span></code> is the size of the vector of each character. The learning rate is made smaller than that of step 2, because the model becomes larger.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 1. Hyperparameters -----</span>
+<span class="c1"># Values we choose by ourselves (size of one batch, length of the text, ...)</span>
 <span class="n">batch_size</span> <span class="o">=</span> <span class="mi">64</span>        <span class="c1"># Number of texts in one batch</span>
 <span class="n">block_size</span> <span class="o">=</span> <span class="mi">64</span>        <span class="c1"># Length of each text (number of characters)</span>
 <span class="n">steps</span> <span class="o">=</span> <span class="mi">3000</span>           <span class="c1"># Number of training steps (one batch is used in one step)</span>
 <span class="n">learning_rate</span> <span class="o">=</span> <span class="mf">1e-3</span>
 <span class="n">embed_dim</span> <span class="o">=</span> <span class="mi">128</span>        <span class="c1"># Size of the vector expressing each character</span>
-
 </pre></div>
 </div>
 <ul class="simple">
@@ -842,6 +878,7 @@ Wharbin. f giry toonga y t, d lpund fan fthe Splor averbe Tid as tollindacknd Th
 <li><p><code class="docutils literal notranslate"><span class="pre">p.numel()</span></code> is the number of values in the parameter <code class="docutils literal notranslate"><span class="pre">p</span></code>, so the printed sum is the number of all the parameters of the model.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># ----- 3. Model -----</span>
+<span class="c1"># Network: characters (integers) -&gt; scores of the next character</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">SelfAttention</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Self-attention.</span>
 
@@ -896,7 +933,6 @@ Wharbin. f giry toonga y t, d lpund fan fthe Splor averbe Tid as tollindacknd Th
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">AttentionModel</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of parameters: </span><span class="si">{</span><span class="nb">sum</span><span class="p">([</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">()])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
 </pre></div>
 </div>
 <ul>
@@ -1096,7 +1132,6 @@ Onecu tool. The abew atins w Oned,t as nokle. He cap all reat thof me and the th
 
 <span class="n">model</span> <span class="o">=</span> <span class="n">Transformer</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of parameters: </span><span class="si">{</span><span class="nb">sum</span><span class="p">([</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">()])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
 </pre></div>
 </div>
 <ul>

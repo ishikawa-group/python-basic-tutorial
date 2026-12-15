@@ -1,4 +1,4 @@
-# GAN for colorization, step 5: L1 loss is added to the loss of the Generator
+# GAN for colorization, step 5: the Generator of step 4 is replaced with U-Net
 import os
 import matplotlib.pyplot as plt
 from PIL import Image
@@ -11,17 +11,20 @@ from torchvision import transforms
 torch.manual_seed(42)  # the same random numbers every time
 
 # ----- 1. Hyperparameters -----
+# Values we choose by ourselves (size of one batch, size of the images, ...)
 batch_size = 16      # Number of images in one batch
 image_size = 64      # The images are resized to image_size x image_size pixels
 epochs = 10          # Number of times the whole training set is used
 learning_rate = 2e-4
 lambda_l1 = 100      # Weight of the L1 loss
 
+# Use GPU if it is available
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"Using device: {device}")
 
 # ----- 2. Dataset -----
-# Pixel values are converted from [0, 1] to [-1, 1], as in the GAN basics page
+# Transform: resize the image, and convert the pixel values to [-1, 1]
+# (the same range as in the GAN basics page)
 transform = transforms.Compose([
     transforms.Resize((image_size, image_size)),
     transforms.ToTensor(),
@@ -29,8 +32,9 @@ transform = transforms.Compose([
 ])
 
 
+# ColoringDataset: pairs of (grayscale image, color image) from the image files
 class ColoringDataset(Dataset):
-    """Pairs of (grayscale image, color image) made from the images in a directory."""
+    """Pairs of (grayscale image, color image) made from the image files."""
 
     def __init__(self, root):
         self.paths = []
@@ -60,6 +64,7 @@ test_gray, test_real = next(iter(test_loader))
 test_gray, test_real = test_gray.to(device), test_real.to(device)
 
 
+# show_images: a function to show the images, one batch in one row
 def show_images(image_rows, title):
     """Show the first 8 images of each batch in image_rows (one batch in one row)."""
     n_rows = len(image_rows)
@@ -77,34 +82,74 @@ def show_images(image_rows, title):
 
 
 # ----- 3. Generator -----
+# Network: grayscale image -> color image
 class Generator(nn.Module):
-    """Grayscale image (1 channel) -> color image (3 channels). Simple encoder-decoder."""
+    """Grayscale image (1 channel) -> color image (3 channels). U-Net.
+
+    - Encoder: makes the image smaller step by step
+    - Decoder: makes it larger again
+    - Skip connections: the outputs of the encoder are also given to the decoder
+    """
 
     def __init__(self):
         super().__init__()
-        self.model = nn.Sequential(
-            # Encoder: 64x64 -> 32x32
-            nn.Conv2d(1, 32, kernel_size=4, stride=2, padding=1),
+        # Encoder
+        self.enc1 = nn.Sequential(  # 64x64 -> 32x32
+            nn.Conv2d(1, 64, kernel_size=4, stride=2, padding=1),
             nn.ReLU(),
+        )
+        self.enc2 = nn.Sequential(  # 32x32 -> 16x16
+            nn.Conv2d(64, 128, kernel_size=4, stride=2, padding=1),
+            nn.BatchNorm2d(128),
+            nn.ReLU(),
+        )
+        self.enc3 = nn.Sequential(  # 16x16 -> 8x8 (bottleneck)
+            nn.Conv2d(128, 256, kernel_size=4, stride=2, padding=1),
+            nn.BatchNorm2d(256),
+            nn.ReLU(),
+        )
 
-            # Decoder: 32x32 -> 64x64
-            nn.ConvTranspose2d(32, 3, kernel_size=4, stride=2, padding=1),
+        # Decoder
+        self.dec3 = nn.Sequential(  # 8x8 -> 16x16
+            nn.ConvTranspose2d(256, 128, kernel_size=4, stride=2, padding=1),
+            nn.BatchNorm2d(128),
+            nn.ReLU(),
+        )
+        # Input: 128 (from dec3) + 128 (skip connection from enc2) = 256 channels
+        self.dec2 = nn.Sequential(  # 16x16 -> 32x32
+            nn.ConvTranspose2d(256, 64, kernel_size=4, stride=2, padding=1),
+            nn.BatchNorm2d(64),
+            nn.ReLU(),
+        )
+        # Input: 64 (from dec2) + 64 (skip connection from enc1) = 128 channels
+        self.dec1 = nn.Sequential(  # 32x32 -> 64x64
+            nn.ConvTranspose2d(128, 3, kernel_size=4, stride=2, padding=1),
             nn.Tanh(),  # Pixel values in [-1, 1]
         )
 
     def forward(self, gray):
-        return self.model(gray)
+        # Encoder
+        e1 = self.enc1(gray)  # [B, 64, 32, 32]
+        e2 = self.enc2(e1)    # [B, 128, 16, 16]
+        e3 = self.enc3(e2)    # [B, 256, 8, 8]
+
+        # Decoder with skip connections
+        d3 = self.dec3(e3)                          # [B, 128, 16, 16]
+        d2 = self.dec2(torch.cat([d3, e2], dim=1))  # [B, 64, 32, 32]
+        d1 = self.dec1(torch.cat([d2, e1], dim=1))  # [B, 3, 64, 64]
+        return d1
 
 
 generator = Generator().to(device)
 
 # ----- 4. Discriminator -----
+# Network: grayscale image + color image -> probability that the color image is real
 class Discriminator(nn.Module):
-    """Pair of (grayscale image, color image) -> probability that the color image is real."""
+    """(grayscale image, color image) -> probability that the color image is real."""
 
     def __init__(self):
         super().__init__()
-        input_dim = (1 + 3) * image_size * image_size  # grayscale (1 channel) + color (3 channels)
+        input_dim = (1 + 3) * image_size * image_size  # channels: gray 1 + color 3
         self.model = nn.Sequential(
             nn.Flatten(),
             nn.Linear(input_dim, 256),
@@ -123,14 +168,20 @@ class Discriminator(nn.Module):
 discriminator = Discriminator().to(device)
 
 # ----- 5. Loss functions and optimizers -----
-# Binary Cross Entropy (BCE) loss: how far the output of D is from the label (1: real, 0: fake)
+# BCE loss: how far the output of D is from the label (1: real, 0: fake)
 bce_loss = nn.BCELoss()
 # L1 loss: average difference between the pixels of two images
 l1_loss = nn.L1Loss()
+# Optimizers: one for each network
 optimizer_g = Adam(generator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
 optimizer_d = Adam(discriminator.parameters(), lr=learning_rate, betas=(0.5, 0.999))
 
 # ----- 6. Training loop -----
+# Repeat for each batch of the pairs (grayscale image, real color image):
+#   1. colorize the grayscale images with the Generator (fake color images)
+#   2. train the Discriminator (real -> 1, fake -> 0)
+#   3. train the Generator (to make the Discriminator say "real" to the fake images,
+#      and to make the fake images close to the real images)
 for epoch in range(epochs):
     for gray, real in train_loader:
         gray = gray.to(device)
@@ -150,17 +201,21 @@ for epoch in range(epochs):
 
         # --- Train the Generator ---
         pred_fake = discriminator(gray, fake)
-        loss_gan = bce_loss(pred_fake, torch.ones_like(pred_fake))    # want D to say "real"
-        loss_l1 = l1_loss(fake, real)                                 # want the image close to the original
+        # BCE loss: want D to say "real"
+        loss_gan = bce_loss(pred_fake, torch.ones_like(pred_fake))
+        # L1 loss: want the image close to the original
+        loss_l1 = l1_loss(fake, real)
         loss_g = loss_gan + lambda_l1 * loss_l1
 
         optimizer_g.zero_grad()
         loss_g.backward()
         optimizer_g.step()
 
-    print(f"Epoch {epoch + 1}/{epochs}: loss_d = {loss_d.item():.3f}, loss_g = {loss_g.item():.3f}")
+    print(f"Epoch {epoch + 1}/{epochs}: "
+          f"loss_d = {loss_d.item():.3f}, loss_g = {loss_g.item():.3f}")
 
 # ----- 7. Colorize the test images -----
+# Colorize the test images with the trained Generator, and show them
 generator.eval()
 with torch.no_grad():
     fake = generator(test_gray)

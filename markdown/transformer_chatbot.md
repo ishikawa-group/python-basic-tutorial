@@ -1,7 +1,6 @@
 # Transformer (chatbot)
 * In the [previous page](./transformer.md), we made a Transformer that generates text. In this page, we make it a **chatbot**.
-* In the last part, we also use a much larger chatbot model that is already trained.
-* The scripts are in the same `transformer` directory as the previous page, and they are executed in the same way (see [Preparation](./transformer.md#preparation)). The GPU runtime is recommended.
+* The script is in the same `transformer` directory as the previous page, and it is executed in the same way (see [Preparation](./transformer.md#preparation)). The GPU runtime is recommended.
 
 ## From text generation to a chatbot
 * The model of the previous page is not a chatbot. It only continues the given text: even if we give a question, it continues the text as a story.
@@ -48,6 +47,22 @@ BOT: You are welcome!
 
 * The user lines are written in different ways (with or without a capital letter or `?`), as people do.
 * Half of the names are random letters such as `Tvcadug`. The bot cannot memorize such names, so it has to learn to **copy the name** from the earlier line. This is a typical job of the attention.
+
+### How to put `data/chat.txt` in Google Colab
+* The script reads the file `data/chat.txt`: the file `chat.txt` must be in the directory `data`, in the current directory.
+* When the repository was downloaded with `git clone` as in the previous page, the file is already there. When you write the program by yourself in a new notebook, or when you made your own `chat.txt`, download the file to your computer and upload it to Google Colab as follows.
+1. Open [transformer/data/chat.txt](https://github.com/ishikawa-group/python-basic-tutorial/blob/main/transformer/data/chat.txt) of the repository in the web browser.
+2. Click the download button ("Download raw file", the icon of a downward arrow) at the upper right of the file. `chat.txt` is saved in your computer, usually in the "Downloads" folder.
+3. In Google Colab, click the folder button in the left panel. The files in Google Colab are shown (see [Environment setup](./setup.md)).
+4. Drag and drop `chat.txt` from your computer to the list of the files. (The upload button at the top of the list can also be used.) The file is put in `/content`.
+5. Move the file to the directory `data` with the following cell. `mkdir -p data` makes the directory `data` when it does not exist. Then `chat.txt` (about 1 MB) is shown by `ls`.
+   ```
+   !mkdir -p data
+   !mv /content/chat.txt data/
+   !ls -l data
+   ```
+* **The uploaded files are deleted when the runtime is disconnected or changed** (e.g. from CPU to GPU). So choose the GPU runtime first, and upload the file again when it was deleted.
+* `data/stories.txt` of the previous page can be put in the same way.
 
 ## Code
 * The script is `textgen05.py`. It is the same as `textgen04.py` of the previous page except the following four parts.
@@ -140,78 +155,12 @@ BOT: You are welcome!
   - **New words**: a name that is not in `data/chat.txt` is sometimes copied wrongly. For example, the bot wrote `Daike` for `Daisuke`. It learned to copy names to some extent (thanks to the random names), but not perfectly.
   - **Length of the text**: the model looks at the last `block_size` = 128 characters only. When the name was told more than 128 characters before, the bot cannot find it: in one conversation, it answered `Your name is Berlin.` just after talking about Germany. Large language models also have such a limit (called the *context length*), but it is much longer (tens of thousands of tokens or more).
 * The bot always chooses the character with the highest score, so the same question always gets the same answer in your environment, but it may be different from this page.
-
-## A chatbot with a pretrained model
-* Our chatbot can answer only the kinds of questions in `data/chat.txt`.
-* Real chatbots use far larger models trained with far more text. Many of such models are published, and they can be used easily with the [transformers](https://huggingface.co/docs/transformers) library of Hugging Face.
-* Here we use **Qwen2.5-0.5B-Instruct**, a small chat model with about 0.5 billion parameters (about 800 times our chatbot). It was trained with a huge amount of text, and then with conversations.
-
-| | Our chatbot | Qwen2.5-0.5B-Instruct |
-|---|---|---|
-| Number of parameters | 0.6 million | 494 million |
-| Token | One character | A part of a word (151,665 kinds) |
-| Training text | 1 MB of simple conversations | Trillions of tokens, then conversations |
-| Can answer | The topics in `data/chat.txt` only | Many topics, also in Japanese |
-
-* The script is `transformer/chatbot_pretrained.py`. The model (about 1 GB) is downloaded automatically at the first run. In Google Colab, `transformers` is already installed. On your own computer, install it by `pip install transformers`.
-
-```{literalinclude} ../transformer/chatbot_pretrained.py
-:language: python
-:start-at: "# ----- 1. Settings -----"
-```
-
-* `AutoModelForCausalLM` loads the model. A *causal language model* is a model that predicts the next token, like our model.
-* `tokenizer(prompt, return_tensors="pt")` converts the text to the IDs of the tokens, as PyTorch tensors (`"pt"`). `**inputs` passes them to `model.generate`.
-* `model.generate` predicts the next token again and again, like `reply` of our chatbot. It stops when the model outputs the token meaning "end of the answer".
-* `skip_special_tokens=True` removes the special tokens such as `<|im_end|>` from the answer.
-* `tokenizer.apply_chat_template` converts the conversation to one text, like `history` of our chatbot. For example, the first message `Hello!` becomes the following text (shown with `show_prompt = True`).
-  - `<|im_start|>user` and `<|im_start|>assistant` play the same role as `USER:` and `BOT:` of our chatbot. The model continues the text after `<|im_start|>assistant`.
-  - The first part (`system`) is an instruction to the bot, which is added automatically.
-
-```
-<|im_start|>system
-You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
-<|im_start|>user
-Hello!<|im_end|>
-<|im_start|>assistant
-```
-
-* Execute the script.
-  ```
-  %run chatbot_pretrained.py
-  ```
-* The following is an example (it took about 15 seconds in total with CPU). The model chooses the next token randomly to some extent, so your answers will be different.
-* In Google Colab, a warning about `HF_TOKEN` may be shown at the first run. You can ignore it.
-
-```{code-block} text
-:class: wrap
-
-Using device: cpu
-Number of parameters: 494032768
-Number of tokens: 151665
-Tokens of 'Transformers are amazing!': ['Transform', 'ers', ' are', ' amazing', '!'] [8963, 388, 525, 7897, 0]
---------------------------------------------------
-Talk to the bot. Enter an empty line to finish.
-USER: Hello!
-BOT: Hello! How can I assist you today?
-USER: My name is Mika.
-BOT: Mika! Nice to meet you. Is there anything specific you'd like to discuss or ask about? I'm here to help with any questions you might have.
-USER: What is the capital of France?
-BOT: The capital of France is Paris. It's a city that has been its seat of government and culture for over 200 years.
-USER: What is my name?
-BOT: Your name is Mika.
-USER: Explain what a Transformer is in two sentences.
-BOT: A Transformer is a type of neural network architecture designed to model sequential data, such as natural language text or audio signals. It consists of multiple layers of transformer blocks that each process the input sequence through several transformations before producing an output sequence. The primary advantage of Transformers is their ability to handle large amounts of sequential data efficiently and accurately.
-USER: 日本語で話せますか？
-BOT: はい、日本語で話すことができます。何をお手伝いできますか？
-USER: ありがとう
-BOT: どういたしまして！他に何かお手伝いできることはありますか？
-```
-
-* The tokens are parts of words: `Transformers` is divided into `Transform` and `ers`. The model has 151,665 kinds of tokens, while our chatbot has 60 kinds of characters.
-* The bot answers various questions, remembers the name, and also speaks Japanese.
-* However, the answers are not always right. For example, "for over 200 years" in the answer about Paris is wrong, and the explanation of the Transformer has three sentences, not two. Small models often make such mistakes.
-
+* **Extension: a pretrained model.** Real chatbots use far larger models, trained with a huge amount of text and then with conversations. Many of such models are published, and they can be used with the [transformers](https://huggingface.co/docs/transformers) library of Hugging Face (already installed in Google Colab).
+  - As an example, `chatbot_pretrained.py` in the same directory is a chatbot with **Qwen2.5-0.5B-Instruct**, a small chat model with about 0.5 billion parameters (about 800 times our chatbot). It answers many kinds of questions, also in Japanese, although the answers are not always right.
+  - It also works by predicting the next token again and again, in the same way as our chatbot. The model (about 1 GB) is downloaded automatically at the first run.
+    ```
+    %run chatbot_pretrained.py
+    ```
 
 ## Summary
 
@@ -226,4 +175,3 @@ BOT: どういたしまして！他に何かお手伝いできることはあり
   !cd data && python make_chat.py
   ```
 * Change `block_size` of `textgen05.py` to a small value (e.g. 32), and see whether the bot still remembers your name.
-* Set `show_prompt = True` in `chatbot_pretrained.py`, and see the text given to the pretrained model.
