@@ -44,12 +44,43 @@
 ```
 
 ### Backpropagation
-* For many years, researchers struggled to find a way to train MLPs, without success. But in 1986, D. E. Rumelhart et al. published a groundbreaking article introducing the backpropagation training algorithm.
-* For each training instance, the algorithm feeds it to the network and computes the output of every neuron in each consecutive layer.
-* Then it measures the network's output error (i.e. the difference between the desired output and the actual output 
-  of the network). The error is measured by the **loss function**.
-* It computes how much each neuron in the last hidden layer contributed to the output. Similarly, contributions to the output from neurons in the hidden layer can be measured.
-* This reverse pass efficiently measures the error gradient across all the connection weights in the network by propagating the error gradient backward in the network.
+* The training of a neural network is to find the weights that make the output close to the answer.
+* How far the output is from the answer is measured with a number called the **loss** (see [Loss function](#loss-function) below). So, the training is to make the loss small.
+* The training repeats the following four steps.
+    1. **Forward**: put the data into the network and calculate the output, from the input layer to the output layer.
+    2. **Loss**: calculate the loss from the output and the answer.
+    3. **Backward**: calculate the **gradient** of the loss for every weight. The gradient $\partial L / \partial w$ shows how much the loss $L$ changes when the weight $w$ is made a little larger.
+    4. **Update**: change every weight a little, in the direction that makes the loss smaller.
+
+$$
+w \leftarrow w - \eta \frac{\partial L}{\partial w}
+$$
+
+* $\eta$ is a small number called the *learning rate*. It decides the size of one update.
+* When the gradient is positive, a larger weight makes the loss larger, so the weight is made smaller. When the gradient is negative, the weight is made larger. This method is called the *gradient descent*.
+
+**Example with one weight**
+* Let's take the simplest network: one neuron with one weight, so the output is $wx$. The data is $x = 2$ and the answer is $y = 6$, so the right weight is $w = 3$.
+* We start from $w = 1$. The loss is $L = (wx - y)^2$ and the learning rate is $\eta = 0.05$.
+    1. Forward: the output is $wx = 1 \times 2 = 2$
+    2. Loss: $L = (2 - 6)^2 = 16$
+    3. Backward: the gradient is $\partial L / \partial w = 2(wx - y)x = 2 \times (2 - 6) \times 2 = -16$
+    4. Update: $w \leftarrow 1 - 0.05 \times (-16) = 1.8$
+* The weight came closer to 3. When the four steps are repeated, the loss becomes smaller and the weight goes to 3.
+
+| Repeat | $w$ | Output | Loss |
+|:------:|:---:|:------:|:----:|
+| 1  | 1.00 | 2.00 | 16.00 |
+| 2  | 1.80 | 3.60 | 5.76 |
+| 3  | 2.28 | 4.56 | 2.07 |
+| 10 | 2.98 | 5.96 | 0.00 |
+
+**Why is it called "back" propagation?**
+* A real network has many weights in many layers, so we cannot write the gradient of each weight by hand as above.
+* The **backpropagation** is the algorithm that calculates the gradients of all the weights. It first calculates the gradients at the output layer. Then it uses them to calculate the gradients of the layer before it (with the chain rule of the derivative), and this is repeated until the input layer.
+* So, the calculation goes from the output to the input: the opposite direction to the forward calculation (the red arrows in the figure below).
+* This algorithm was published by D. E. Rumelhart et al. in 1986. It made the training of MLPs possible.
+* In PyTorch, the backpropagation is done by one line, `loss.backward()` (see the example at the end of this page).
 
 ```{image} ../fig/backpropagation.png
 :width: 70%
@@ -73,6 +104,19 @@
 ```
 
 ### Loss function
+* The **loss function** measures how far the output of the network is from the answer. The training makes the loss small.
+* Different loss functions are used for different problems. Two typical ones are the following.
+
+**Mean squared error (MSE) loss**
+* It is used when the answer is a number (such a problem is called the *regression*).
+
+$$
+MSE = \frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left( \hat{y}_i - y_i \right)^2
+$$
+
+* Here, $y_i$ is the answer of the $i$-th data, and $\hat{y}_i$ is the output of the network for it. When the outputs are close to the answers, the MSE loss is small.
+
+**Binary cross entropy (BCE) loss**
 * An MLP is often used for classification, with each output corresponding to a different binary class.
 * Let's consider the binary classification problem, in which the machine learning model tries to categorize the sample either into 0 or 1.
 * The classifier tries to calculate the probability for categorizing the sample data. Good classifier has lower loss function, and in binary classification problem the binary cross entropy (BCE) loss is often used.
@@ -118,8 +162,8 @@ print(f"w = {model.weight.item():.2f}, b = {model.bias.item():.2f}")
 * What the code does:
   - **Data**: `torch.tensor` makes a *tensor*, which is like the array of numpy. There are four data, and each of them has one number (so they are written as `[1.0]`, `[2.0]`, ...). The answers follow $y = 2x + 1$, but this rule is not given to the model.
   - **Model**: `nn.Linear(1, 1)` is one neuron with 1 input and 1 output. It calculates $wx + b$ ($w$: weight, $b$: bias). No activation function is used here. At first, $w$ and $b$ are random numbers.
-  - **Optimizer**: it updates $w$ and $b$ of the model. `SGD` is the gradient descent, and `lr` (learning rate) is the size of one update.
-  - **Training**: the four numbered lines are repeated 500 times. The loss here is the *mean squared error*: the average of (output − answer)². `optimizer.zero_grad()` clears the gradients of the previous step.
+  - **Optimizer**: it updates $w$ and $b$ of the model. `SGD` is the gradient descent, and `lr` is the learning rate $\eta$.
+  - **Training**: the four numbered lines are the four steps explained in [Backpropagation](#backpropagation). They are repeated 500 times. The loss is the MSE loss explained above: the average of (output − answer)². `optimizer.zero_grad()` clears the gradients of the previous step.
   - `.item()` gets the number in a tensor.
 * The following is printed.
 

@@ -314,12 +314,78 @@
 <section id="backpropagation">
 <h3>Backpropagation<a class="headerlink" href="#backpropagation" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>For many years, researchers struggled to find a way to train MLPs, without success. But in 1986, D. E. Rumelhart et al. published a groundbreaking article introducing the backpropagation training algorithm.</p></li>
-<li><p>For each training instance, the algorithm feeds it to the network and computes the output of every neuron in each consecutive layer.</p></li>
-<li><p>Then it measures the network’s output error (i.e. the difference between the desired output and the actual output
-of the network). The error is measured by the <strong>loss function</strong>.</p></li>
-<li><p>It computes how much each neuron in the last hidden layer contributed to the output. Similarly, contributions to the output from neurons in the hidden layer can be measured.</p></li>
-<li><p>This reverse pass efficiently measures the error gradient across all the connection weights in the network by propagating the error gradient backward in the network.</p></li>
+<li><p>The training of a neural network is to find the weights that make the output close to the answer.</p></li>
+<li><p>How far the output is from the answer is measured with a number called the <strong>loss</strong> (see <a class="reference internal" href="#loss-function">Loss function</a> below). So, the training is to make the loss small.</p></li>
+<li><p>The training repeats the following four steps.</p>
+<ol class="arabic simple">
+<li><p><strong>Forward</strong>: put the data into the network and calculate the output, from the input layer to the output layer.</p></li>
+<li><p><strong>Loss</strong>: calculate the loss from the output and the answer.</p></li>
+<li><p><strong>Backward</strong>: calculate the <strong>gradient</strong> of the loss for every weight. The gradient <span class="math notranslate nohighlight">\(\partial L / \partial w\)</span> shows how much the loss <span class="math notranslate nohighlight">\(L\)</span> changes when the weight <span class="math notranslate nohighlight">\(w\)</span> is made a little larger.</p></li>
+<li><p><strong>Update</strong>: change every weight a little, in the direction that makes the loss smaller.</p></li>
+</ol>
+</li>
+</ul>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[w \leftarrow w - \eta \frac{\partial L}{\partial w}\]</div>
+</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\eta\)</span> is a small number called the <em>learning rate</em>. It decides the size of one update.</p></li>
+<li><p>When the gradient is positive, a larger weight makes the loss larger, so the weight is made smaller. When the gradient is negative, the weight is made larger. This method is called the <em>gradient descent</em>.</p></li>
+</ul>
+<p><strong>Example with one weight</strong></p>
+<ul class="simple">
+<li><p>Let’s take the simplest network: one neuron with one weight, so the output is <span class="math notranslate nohighlight">\(wx\)</span>. The data is <span class="math notranslate nohighlight">\(x = 2\)</span> and the answer is <span class="math notranslate nohighlight">\(y = 6\)</span>, so the right weight is <span class="math notranslate nohighlight">\(w = 3\)</span>.</p></li>
+<li><p>We start from <span class="math notranslate nohighlight">\(w = 1\)</span>. The loss is <span class="math notranslate nohighlight">\(L = (wx - y)^2\)</span> and the learning rate is <span class="math notranslate nohighlight">\(\eta = 0.05\)</span>.</p>
+<ol class="arabic simple">
+<li><p>Forward: the output is <span class="math notranslate nohighlight">\(wx = 1 \times 2 = 2\)</span></p></li>
+<li><p>Loss: <span class="math notranslate nohighlight">\(L = (2 - 6)^2 = 16\)</span></p></li>
+<li><p>Backward: the gradient is <span class="math notranslate nohighlight">\(\partial L / \partial w = 2(wx - y)x = 2 \times (2 - 6) \times 2 = -16\)</span></p></li>
+<li><p>Update: <span class="math notranslate nohighlight">\(w \leftarrow 1 - 0.05 \times (-16) = 1.8\)</span></p></li>
+</ol>
+</li>
+<li><p>The weight came closer to 3. When the four steps are repeated, the loss becomes smaller and the weight goes to 3.</p></li>
+</ul>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Repeat</p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(w\)</span></p></th>
+<th class="head text-center"><p>Output</p></th>
+<th class="head text-center"><p>Loss</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p>1</p></td>
+<td class="text-center"><p>1.00</p></td>
+<td class="text-center"><p>2.00</p></td>
+<td class="text-center"><p>16.00</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>2</p></td>
+<td class="text-center"><p>1.80</p></td>
+<td class="text-center"><p>3.60</p></td>
+<td class="text-center"><p>5.76</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p>3</p></td>
+<td class="text-center"><p>2.28</p></td>
+<td class="text-center"><p>4.56</p></td>
+<td class="text-center"><p>2.07</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p>10</p></td>
+<td class="text-center"><p>2.98</p></td>
+<td class="text-center"><p>5.96</p></td>
+<td class="text-center"><p>0.00</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Why is it called “back” propagation?</strong></p>
+<ul class="simple">
+<li><p>A real network has many weights in many layers, so we cannot write the gradient of each weight by hand as above.</p></li>
+<li><p>The <strong>backpropagation</strong> is the algorithm that calculates the gradients of all the weights. It first calculates the gradients at the output layer. Then it uses them to calculate the gradients of the layer before it (with the chain rule of the derivative), and this is repeated until the input layer.</p></li>
+<li><p>So, the calculation goes from the output to the input: the opposite direction to the forward calculation (the red arrows in the figure below).</p></li>
+<li><p>This algorithm was published by D. E. Rumelhart et al. in 1986. It made the training of MLPs possible.</p></li>
+<li><p>In PyTorch, the backpropagation is done by one line, <code class="docutils literal notranslate"><span class="pre">loss.backward()</span></code> (see the example at the end of this page).</p></li>
 </ul>
 <a class="reference internal image-reference" href="../_images/backpropagation.png"><img alt="../_images/backpropagation.png" class="align-center" src="../_images/backpropagation.png" style="width: 70%;" />
 </a>
@@ -350,6 +416,22 @@ abruptly, which can make gradient descent bounce around). However, in practice, 
 </section>
 <section id="loss-function">
 <h3>Loss function<a class="headerlink" href="#loss-function" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The <strong>loss function</strong> measures how far the output of the network is from the answer. The training makes the loss small.</p></li>
+<li><p>Different loss functions are used for different problems. Two typical ones are the following.</p></li>
+</ul>
+<p><strong>Mean squared error (MSE) loss</strong></p>
+<ul class="simple">
+<li><p>It is used when the answer is a number (such a problem is called the <em>regression</em>).</p></li>
+</ul>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[MSE = \frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left( \hat{y}_i - y_i \right)^2\]</div>
+</div>
+<ul class="simple">
+<li><p>Here, <span class="math notranslate nohighlight">\(y_i\)</span> is the answer of the <span class="math notranslate nohighlight">\(i\)</span>-th data, and <span class="math notranslate nohighlight">\(\hat{y}_i\)</span> is the output of the network for it. When the outputs are close to the answers, the MSE loss is small.</p></li>
+</ul>
+<p><strong>Binary cross entropy (BCE) loss</strong></p>
 <ul class="simple">
 <li><p>An MLP is often used for classification, with each output corresponding to a different binary class.</p></li>
 <li><p>Let’s consider the binary classification problem, in which the machine learning model tries to categorize the sample either into 0 or 1.</p></li>
@@ -402,8 +484,8 @@ abruptly, which can make gradient descent bounce around). However, in practice, 
 <ul>
 <li><p><strong>Data</strong>: <code class="docutils literal notranslate"><span class="pre">torch.tensor</span></code> makes a <em>tensor</em>, which is like the array of numpy. There are four data, and each of them has one number (so they are written as <code class="docutils literal notranslate"><span class="pre">[1.0]</span></code>, <code class="docutils literal notranslate"><span class="pre">[2.0]</span></code>, …). The answers follow <span class="math notranslate nohighlight">\(y = 2x + 1\)</span>, but this rule is not given to the model.</p></li>
 <li><p><strong>Model</strong>: <code class="docutils literal notranslate"><span class="pre">nn.Linear(1,</span> <span class="pre">1)</span></code> is one neuron with 1 input and 1 output. It calculates <span class="math notranslate nohighlight">\(wx + b\)</span> (<span class="math notranslate nohighlight">\(w\)</span>: weight, <span class="math notranslate nohighlight">\(b\)</span>: bias). No activation function is used here. At first, <span class="math notranslate nohighlight">\(w\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are random numbers.</p></li>
-<li><p><strong>Optimizer</strong>: it updates <span class="math notranslate nohighlight">\(w\)</span> and <span class="math notranslate nohighlight">\(b\)</span> of the model. <code class="docutils literal notranslate"><span class="pre">SGD</span></code> is the gradient descent, and <code class="docutils literal notranslate"><span class="pre">lr</span></code> (learning rate) is the size of one update.</p></li>
-<li><p><strong>Training</strong>: the four numbered lines are repeated 500 times. The loss here is the <em>mean squared error</em>: the average of (output − answer)². <code class="docutils literal notranslate"><span class="pre">optimizer.zero_grad()</span></code> clears the gradients of the previous step.</p></li>
+<li><p><strong>Optimizer</strong>: it updates <span class="math notranslate nohighlight">\(w\)</span> and <span class="math notranslate nohighlight">\(b\)</span> of the model. <code class="docutils literal notranslate"><span class="pre">SGD</span></code> is the gradient descent, and <code class="docutils literal notranslate"><span class="pre">lr</span></code> is the learning rate <span class="math notranslate nohighlight">\(\eta\)</span>.</p></li>
+<li><p><strong>Training</strong>: the four numbered lines are the four steps explained in <a class="reference internal" href="#backpropagation">Backpropagation</a>. They are repeated 500 times. The loss is the MSE loss explained above: the average of (output − answer)². <code class="docutils literal notranslate"><span class="pre">optimizer.zero_grad()</span></code> clears the gradients of the previous step.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">.item()</span></code> gets the number in a tensor.</p></li>
 </ul>
 </li>
