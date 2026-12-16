@@ -83,74 +83,55 @@ $$
 
 * Here, $y_i$ is the actual class label (e.g. 0 or 1) obtained from the labeled data. $p(y_i)$ is the probability of that class, calculated from the model. When $p(y_i)$ is close to $y_i$, the BCE loss is small.
 
-## Example: a small neural network with PyTorch
-* The following is the simplest example of a neural network with PyTorch. The network learns the curve $y = \sin x$ from 100 points.
-* It can be executed by itself in a code cell of Google Colab (it takes a few seconds). PyTorch is explained in detail in [PyTorch](./pytorch.md), and the graph in [Plot](./plot.md). Here, just see the flow of the training.
+## Example: the simplest neural network with PyTorch
+* The following is the simplest example of the training with PyTorch: **one neuron** learns the rule $y = 2x + 1$ from four data.
+* It can be executed by itself in a code cell of Google Colab. PyTorch is explained in detail in [PyTorch](./pytorch.md). Here, just see the flow of the training.
 
 ```python
 import torch
 from torch import nn
-from torch.optim import Adam
-import matplotlib.pyplot as plt
 
-torch.manual_seed(0)
+# Data: 4 pairs of the input x and the answer y (the rule is y = 2x + 1)
+x = torch.tensor([[1.0], [2.0], [3.0], [4.0]])
+y = torch.tensor([[3.0], [5.0], [7.0], [9.0]])
 
-# Data: 100 points of y = sin(x)
-x = torch.linspace(-3, 3, 100).view(-1, 1)  # shape [100, 1]: 100 data, 1 input each
-y = torch.sin(x)                            # the answer
+# Model: one neuron (1 input, 1 output). It calculates w * x + b
+model = nn.Linear(1, 1)
 
-# Model: input (1) -> hidden layer (16 neurons, tanh) -> output (1)
-model = nn.Sequential(
-    nn.Linear(1, 16),
-    nn.Tanh(),
-    nn.Linear(16, 1),
-)
-
-mse_loss = nn.MSELoss()  # mean squared error
-optimizer = Adam(model.parameters(), lr=0.01)
-
-y_before = model(x).detach()  # prediction before the training
+# Optimizer: it updates w and b of the model
+optimizer = torch.optim.SGD(model.parameters(), lr=0.05)
 
 # Training
-for step in range(1, 501):
-    prediction = model(x)               # 1. forward: calculate the output
-    loss = mse_loss(prediction, y)      # 2. loss: how far from the answer
+for step in range(500):
+    output = model(x)                  # 1. forward: calculate the output
+    loss = ((output - y) ** 2).mean()  # 2. loss: how far from the answer
     optimizer.zero_grad()
-    loss.backward()                     # 3. backpropagation: calculate the gradients
-    optimizer.step()                    # 4. update the weights
+    loss.backward()                    # 3. backpropagation: calculate the gradients
+    optimizer.step()                   # 4. update w and b
     if step % 100 == 0:
         print(f"Step {step}: loss = {loss.item():.4f}")
 
 # Result
-plt.plot(x, y, ".", label="data (answer)")
-plt.plot(x, y_before, label="before training")
-plt.plot(x, model(x).detach(), label="after training")
-plt.xlabel("x")
-plt.ylabel("y")
-plt.legend()
-plt.show()
+print(f"w = {model.weight.item():.2f}, b = {model.bias.item():.2f}")
 ```
 
 * What the code does:
-  - **Data**: `x` is 100 numbers from -3 to 3, and `y = sin(x)` is the answer for each of them. `.view(-1, 1)` makes the shape [100, 1]: 100 data with 1 input each.
-  - **Model**: an MLP with one hidden layer of 16 neurons. `nn.Linear` calculates the weighted sums (with the biases), and `nn.Tanh` is the activation function. `nn.Sequential` connects them in order.
-  - **Loss**: this is not a classification but a *regression* (predicting a number), so the mean squared error (MSE) is used instead of the BCE: the average of (prediction − answer)².
-  - **Training**: the four numbered lines in the loop are repeated. `optimizer.zero_grad()` clears the gradients of the previous step. Adam is an improved version of the gradient descent.
-  - `.detach()` is needed to give the output of the model to matplotlib.
-* The following is printed, and the graph is shown.
+  - **Data**: `torch.tensor` makes a *tensor*, which is like the array of numpy. There are four data, and each of them has one number (so they are written as `[1.0]`, `[2.0]`, ...). The answers follow $y = 2x + 1$, but this rule is not given to the model.
+  - **Model**: `nn.Linear(1, 1)` is one neuron with 1 input and 1 output. It calculates $wx + b$ ($w$: weight, $b$: bias). No activation function is used here. At first, $w$ and $b$ are random numbers.
+  - **Optimizer**: it updates $w$ and $b$ of the model. `SGD` is the gradient descent, and `lr` (learning rate) is the size of one update.
+  - **Training**: the four numbered lines are repeated 500 times. The loss here is the *mean squared error*: the average of (output − answer)². `optimizer.zero_grad()` clears the gradients of the previous step.
+  - `.item()` gets the number in a tensor.
+* The following is printed.
 
 ```
-Step 100: loss = 0.0107
-Step 200: loss = 0.0036
-Step 300: loss = 0.0009
-Step 400: loss = 0.0003
-Step 500: loss = 0.0002
+Step 0: loss = 44.8122
+Step 100: loss = 0.0026
+Step 200: loss = 0.0001
+Step 300: loss = 0.0000
+Step 400: loss = 0.0000
+w = 2.00, b = 1.00
 ```
 
-```{image} ../fig/nn_example.png
-:width: 70%
-:align: center
-```
-
-* Before the training, the weights are random, so the output (orange) is far from the data. After 500 steps, the loss is almost 0, and the output (green) is on the data.
-* The GAN and the Transformer in the later pages are trained with the same four steps, only with larger models and data.
+* The loss becomes smaller, and the neuron finds $w = 2$ and $b = 1$ only from the data. This is the training.
+* The values of the loss are different each time, because $w$ and $b$ start from random numbers. The result ($w = 2$, $b = 1$) is the same.
+* A real neural network has many neurons and layers, but the flow of the training is the same. The GAN and the Transformer in the later pages are also trained with these four steps, with larger models and data.
