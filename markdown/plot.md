@@ -62,9 +62,12 @@
 ---
 
 ## Exercise
-* Plot these two data in one figure for $-2\pi \le x \le 2\pi$.
-1. $y = \cos(x)$
-2. $y = \cos(x) + 0.5(r - 0.5)$ where $r$ is the random number of $r \in [0, 1]$.
+* Plot these three data in one figure for $-2\pi \le x \le 2\pi$.
+1. $y = \cos(x)$ (line)
+2. $y = \cos(x) + 0.5(r - 0.5)$ where $r$ is the random number of $r \in [0, 1]$ (scatter)
+3. $y = \sin(x)$ (line)
+* Then set the range of the y-axis to $[-2, 2]$, and set the ticks of the x-axis to every $\pi$ ($-2\pi, -\pi, 0, \pi, 2\pi$).
+
 [answer](./answer.md#plot)
 
 ---

@@ -132,8 +132,10 @@ where $\mu_B$ and $\sigma_B^2$ are the mean and variance of the mini-batch, and 
 
 ## Exercise
 1. Calculate the nine values (`?`) of the output in the figure of [Convolutional Layer](#convolutional-layer). Each value is the sum of the products of the kernel and the 3x3 part of the input under the kernel.
-2. Calculate the output size $H_{out}$ of the convolution in the following cases, with the formula in [Convolutional Layer](#convolutional-layer).
-   * $H_{in} = 5$, $K = 3$, $S = 1$, $P = 0$ (the figure above)
-   * $H_{in} = 64$, $K = 4$, $S = 2$, $P = 1$
+2. Calculate the output for the same input and kernel when the stride is 2. The kernel moves two cells at each step, so the output becomes 2x2.
+3. Calculate the output size $H_{out}$ of the convolution in the following cases, with the formula in [Convolutional Layer](#convolutional-layer).
+   * $H_{in} = 5$, $K = 3$, $S = 2$, $P = 0$ (the case of the exercise 2)
+   * $H_{in} = 64$, $K = 4$, $S = 2$, $P = 1$. What is the size when this convolution is applied three times in a row?
+4. When $K = 5$ and $S = 1$, what padding $P$ keeps the size ($H_{out} = H_{in}$)?
 
 [answer](./answer.md#cnn)

@@ -94,8 +94,8 @@
   ```
 
 ## Exercise
-1. Write a program that checks if x is greater than y.
-If x is greater, print "x is greater than y"; otherwise, print "y is greater than or equal to x".
-2. Create a list containing at least five elements (numbers or strings). Use a for loop to iterate through the list and print each element.
+1. Write a program that compares `x` and `y`, and prints "x is greater than y", "x is equal to y", or "x is less than y".
+2. Create a list of numbers, e.g. `a = [3, 8, 5, 12, 7]`. With a `for` loop, print only the even numbers in the list, and calculate the sum of all the elements.
+3. With a `while` loop, find the smallest integer `n` for which the sum $1 + 2 + \cdots + n$ is larger than 100.
 
 [answer](./answer.md#control)

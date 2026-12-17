@@ -85,7 +85,8 @@
 ---
 
 ## Exercise: Writing and Reading from a File
-1. Create a new text file and write some content to it using Python.
-2. Read the content from the file you just created.
+1. Create a new text file and write three lines to it using Python.
+2. Open the same file in the append mode, and add one more line to it.
+3. Read the file, and print each line with its line number, like `1: The first line.` (hint: `enumerate` and `strip`).
 
 [answer](./answer.md#file)

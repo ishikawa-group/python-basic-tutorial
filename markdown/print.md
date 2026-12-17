@@ -34,6 +34,15 @@ print(f"a = {a}, b={b}")
 
 ## Exercise
 1. Define the variables `name` (string) and `age` (integer), and print them in one sentence like "My name is John and I am 20 years old." using the f-string.
-2. Define `pi = 3.14159265`, and print it (a) as a float with 2 decimal points and (b) in the exponential format with 3 decimal points.
+2. Define `pi = 3.14159265`, and print it (a) as a float with 2 decimal points, (b) in the exponential format with 3 decimal points, and (c) as a float with 4 decimal points, right aligned in the field length of 12.
+3. With a `for` loop, print `i` and its square root `i ** 0.5` for `i` = 1, 2, ..., 5, in one line each. Print the square root with 3 decimal points in the field length of 8, like the following.
+
+```
+1    1.000
+2    1.414
+3    1.732
+4    2.000
+5    2.236
+```
 
 [answer](./answer.md#print)

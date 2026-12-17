@@ -120,11 +120,13 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 * maker: Maker of the car (string)
 * model: Model of the car (string)
 * year: Year the car was manufactured (integer)
+* mileage: Total distance the car has run, in km (it starts from 0)
 
 2. Methods:
-* `__init__`: Constructor method to initialize the attributes.
-* display_info: Method that prints out the maker, model, and year of the car.
-* Create an instance of the Car class, set some values for its attributes, and display its information.
+* `__init__`: Constructor method to initialize the attributes. It receives the maker, model, and year, and sets the mileage to 0.
+* drive: Method that receives a distance and adds it to the mileage.
+* display_info: Method that prints out the maker, model, year, and mileage of the car.
+* Create two instances of the Car class. Call `drive` a few times for one of them, and display the information of both.
 
 [answer](./answer.md#class)
 

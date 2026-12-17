@@ -442,12 +442,14 @@ y_i = \gamma \hat{x}_i + \beta
 <h2>Exercise<a class="headerlink" href="#exercise" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Calculate the nine values (<code class="docutils literal notranslate"><span class="pre">?</span></code>) of the output in the figure of <a class="reference internal" href="#convolutional-layer">Convolutional Layer</a>. Each value is the sum of the products of the kernel and the 3x3 part of the input under the kernel.</p></li>
+<li><p>Calculate the output for the same input and kernel when the stride is 2. The kernel moves two cells at each step, so the output becomes 2x2.</p></li>
 <li><p>Calculate the output size <span class="math notranslate nohighlight">\(H_{out}\)</span> of the convolution in the following cases, with the formula in <a class="reference internal" href="#convolutional-layer">Convolutional Layer</a>.</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(H_{in} = 5\)</span>, <span class="math notranslate nohighlight">\(K = 3\)</span>, <span class="math notranslate nohighlight">\(S = 1\)</span>, <span class="math notranslate nohighlight">\(P = 0\)</span> (the figure above)</p></li>
-<li><p><span class="math notranslate nohighlight">\(H_{in} = 64\)</span>, <span class="math notranslate nohighlight">\(K = 4\)</span>, <span class="math notranslate nohighlight">\(S = 2\)</span>, <span class="math notranslate nohighlight">\(P = 1\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(H_{in} = 5\)</span>, <span class="math notranslate nohighlight">\(K = 3\)</span>, <span class="math notranslate nohighlight">\(S = 2\)</span>, <span class="math notranslate nohighlight">\(P = 0\)</span> (the case of the exercise 2)</p></li>
+<li><p><span class="math notranslate nohighlight">\(H_{in} = 64\)</span>, <span class="math notranslate nohighlight">\(K = 4\)</span>, <span class="math notranslate nohighlight">\(S = 2\)</span>, <span class="math notranslate nohighlight">\(P = 1\)</span>. What is the size when this convolution is applied three times in a row?</p></li>
 </ul>
 </li>
+<li><p>When <span class="math notranslate nohighlight">\(K = 5\)</span> and <span class="math notranslate nohighlight">\(S = 1\)</span>, what padding <span class="math notranslate nohighlight">\(P\)</span> keeps the size (<span class="math notranslate nohighlight">\(H_{out} = H_{in}\)</span>)?</p></li>
 </ol>
 <p><a class="reference internal" href="answer.html#cnn"><span class="std std-ref">answer</span></a></p>
 </section>

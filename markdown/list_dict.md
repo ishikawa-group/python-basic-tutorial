@@ -122,5 +122,7 @@
   ```
 
 ## Exercise
-* Create a dictionary representing a person's information (name, age, city) and access specific elements.
+1. Create the list `a = [3, 1, 4, 1, 5]`. Print its length and its third element. Then append `9` to it, and print the first three elements by slicing.
+2. Create a dictionary representing a person's information (name, age, city), and print the name. Then add a new pair (e.g. the key `"hobby"`) with `update`, and print all the keys and values with a `for` loop.
+
 [answer](./answer.md#dict)

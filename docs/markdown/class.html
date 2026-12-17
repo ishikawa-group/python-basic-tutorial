@@ -423,14 +423,16 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 <li><p>maker: Maker of the car (string)</p></li>
 <li><p>model: Model of the car (string)</p></li>
 <li><p>year: Year the car was manufactured (integer)</p></li>
+<li><p>mileage: Total distance the car has run, in km (it starts from 0)</p></li>
 </ul>
 <ol class="arabic simple" start="2">
 <li><p>Methods:</p></li>
 </ol>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">__init__</span></code>: Constructor method to initialize the attributes.</p></li>
-<li><p>display_info: Method that prints out the maker, model, and year of the car.</p></li>
-<li><p>Create an instance of the Car class, set some values for its attributes, and display its information.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__init__</span></code>: Constructor method to initialize the attributes. It receives the maker, model, and year, and sets the mileage to 0.</p></li>
+<li><p>drive: Method that receives a distance and adds it to the mileage.</p></li>
+<li><p>display_info: Method that prints out the maker, model, year, and mileage of the car.</p></li>
+<li><p>Create two instances of the Car class. Call <code class="docutils literal notranslate"><span class="pre">drive</span></code> a few times for one of them, and display the information of both.</p></li>
 </ul>
 <p><a class="reference internal" href="answer.html#class"><span class="std std-ref">answer</span></a></p>
 </section>

@@ -67,5 +67,9 @@
 ---
 
 ## Exercise (numpy)
-* Let's say you have sales data for a week represented as a NumPy array. Calculate the total sales for the week.
+* Let's say you have sales data for a week (from Monday to Sunday) represented as a NumPy array: `sales = np.array([400, 550, 300, 650, 700, 480, 420])`.
+1. Calculate the total and the average of the sales for the week (hint: `np.sum` and `np.mean`).
+2. Find the maximum of the sales, and print the day of the maximum (hint: `np.argmax`, and a list of the names of the days).
+3. Calculate the difference of the sales of each day from the average.
+
 [answer](./answer.md#numpy)

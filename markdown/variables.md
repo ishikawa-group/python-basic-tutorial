@@ -111,7 +111,8 @@ print(d + e)
 ---
 
 ## Exercise
-1. Create two variables x and y and assign integer values to them.
-2. Perform arithmetic operations (addition, subtraction, multiplication, division) using these variables.
-3. Print the results of each operation.
+1. Create two variables `x = 17` and `y = 5`. Print the results of the seven arithmetic operators in the table above (`+`, `-`, `*`, `/`, `//`, `%`, `**`).
+2. Check if `x` is an odd number, by printing `True` or `False` (hint: use `%` and `==`).
+3. `t = 500` is a time in seconds. Convert it to minutes and seconds by using `//` and `%`, and print them (the answer is 8 minutes and 20 seconds).
+
 [answer](./answer.md#variable)

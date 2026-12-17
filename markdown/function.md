@@ -65,7 +65,7 @@
   ```
 
 ## Exercise
-* Define and call the function that repeats the string you inputted ("abc" -> "abcabc")
+* Define and call the function that receives a list of strings and returns one string in which all the elements are connected (`["ab", "cd", "ef"]` -> `"abcdef"`).
 
 [answer](./answer.md#function-1)
 
@@ -137,6 +137,7 @@
 ---
 
 ## Exercise
-1. Create a function that takes two numbers as arguments and returns their sum.
-2. Create a function that receives a list (e.g. [10, 20, 30]), and then returns the new list in which each elements are doubled.
+1. Create a function that takes two numbers as arguments and returns both their sum and their product. Call it and print the two results.
+2. Create a function that receives a list (e.g. `[10, 20, 30]`) and a number `factor`, and then returns the new list in which each element is multiplied by `factor`. Set the default value of `factor` to 2, and call the function with and without `factor`.
+
 [answer](./answer.md#function-2)
