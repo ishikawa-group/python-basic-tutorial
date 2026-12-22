@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="search" title="Search" href="../search.html"><link rel="next" title="Convolutional neural networks" href="neural_network_cnn.html"><link rel="prev" title="Making a plot in Python" href="plot.html">
+<link rel="search" title="Search" href="../search.html"><link rel="next" title="PyTorch Basics" href="pytorch.html"><link rel="prev" title="Making a plot in Python" href="plot.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Neural networks - Python Introduction</title>
@@ -212,8 +212,8 @@
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Neural network</a></li>
-<li class="toctree-l1"><a class="reference internal" href="neural_network_cnn.html">Convolutional neural network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_network_cnn.html">Convolutional neural network</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
 <ul>
@@ -266,7 +266,7 @@
 <h1>Neural networks<a class="headerlink" href="#neural-networks" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p>In this lecture, we will learn the basics of the neural network (NN).</p></li>
-<li><p>The convolutional neural network (CNN) and some techniques for the training (dropout, batch normalization) are explained in the <a class="reference internal" href="neural_network_cnn.html"><span class="std std-doc">next page</span></a>.</p></li>
+<li><p>The convolutional neural network (CNN) and some techniques for the training (dropout, batch normalization) are explained in <a class="reference internal" href="neural_network_cnn.html"><span class="std std-doc">Convolutional neural networks</span></a>.</p></li>
 </ul>
 <section id="perceptron">
 <h2>Perceptron<a class="headerlink" href="#perceptron" title="Link to this heading">¶</a></h2>
@@ -385,7 +385,7 @@
 <li><p>The <strong>backpropagation</strong> is the algorithm that calculates the gradients of all the weights. It first calculates the gradients at the output layer. Then it uses them to calculate the gradients of the layer before it (with the chain rule of the derivative), and this is repeated until the input layer.</p></li>
 <li><p>So, the calculation goes from the output to the input: the opposite direction to the forward calculation (the red arrows in the figure below).</p></li>
 <li><p>This algorithm was published by D. E. Rumelhart et al. in 1986. It made the training of MLPs possible.</p></li>
-<li><p>In PyTorch, the backpropagation is done by one line, <code class="docutils literal notranslate"><span class="pre">loss.backward()</span></code> (see the example at the end of this page).</p></li>
+<li><p>In PyTorch, the backpropagation is done by one line, <code class="docutils literal notranslate"><span class="pre">loss.backward()</span></code> (see the example in <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>).</p></li>
 </ul>
 <a class="reference internal image-reference" href="../_images/backpropagation.png"><img alt="../_images/backpropagation.png" class="align-center" src="../_images/backpropagation.png" style="width: 70%;" />
 </a>
@@ -446,63 +446,10 @@ abruptly, which can make gradient descent bounce around). However, in practice, 
 </ul>
 </section>
 </section>
-<section id="example-the-simplest-neural-network-with-pytorch">
-<h2>Example: the simplest neural network with PyTorch<a class="headerlink" href="#example-the-simplest-neural-network-with-pytorch" title="Link to this heading">¶</a></h2>
+<section id="next-step">
+<h2>Next step<a class="headerlink" href="#next-step" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>The following is the simplest example of the training with PyTorch: <strong>one neuron</strong> learns the rule <span class="math notranslate nohighlight">\(y = 2x + 1\)</span> from four data.</p></li>
-<li><p>It can be executed by itself in a code cell of Google Colab. PyTorch is explained in detail in <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>. Here, just see the flow of the training.</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
-
-<span class="c1"># Data: 4 pairs of the input x and the answer y (the rule is y = 2x + 1)</span>
-<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">]])</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">7.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">9.0</span><span class="p">]])</span>
-
-<span class="c1"># Model: one neuron (1 input, 1 output). It calculates w * x + b</span>
-<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-
-<span class="c1"># Optimizer: it updates w and b of the model</span>
-<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
-
-<span class="c1"># Training</span>
-<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">500</span><span class="p">):</span>
-    <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                  <span class="c1"># 1. forward: calculate the output</span>
-    <span class="n">loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">output</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># 2. loss: how far from the answer</span>
-    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
-    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                    <span class="c1"># 3. backpropagation: calculate the gradients</span>
-    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                   <span class="c1"># 4. update w and b</span>
-    <span class="k">if</span> <span class="n">step</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Step </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2">: loss = </span><span class="si">{</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-<span class="c1"># Result</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"w = </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, b = </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>What the code does:</p>
-<ul>
-<li><p><strong>Data</strong>: <code class="docutils literal notranslate"><span class="pre">torch.tensor</span></code> makes a <em>tensor</em>, which is like the array of numpy. There are four data, and each of them has one number (so they are written as <code class="docutils literal notranslate"><span class="pre">[1.0]</span></code>, <code class="docutils literal notranslate"><span class="pre">[2.0]</span></code>, …). The answers follow <span class="math notranslate nohighlight">\(y = 2x + 1\)</span>, but this rule is not given to the model.</p></li>
-<li><p><strong>Model</strong>: <code class="docutils literal notranslate"><span class="pre">nn.Linear(1,</span> <span class="pre">1)</span></code> is one neuron with 1 input and 1 output. It calculates <span class="math notranslate nohighlight">\(wx + b\)</span> (<span class="math notranslate nohighlight">\(w\)</span>: weight, <span class="math notranslate nohighlight">\(b\)</span>: bias). No activation function is used here. At first, <span class="math notranslate nohighlight">\(w\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are random numbers.</p></li>
-<li><p><strong>Optimizer</strong>: it updates <span class="math notranslate nohighlight">\(w\)</span> and <span class="math notranslate nohighlight">\(b\)</span> of the model. <code class="docutils literal notranslate"><span class="pre">SGD</span></code> is the gradient descent, and <code class="docutils literal notranslate"><span class="pre">lr</span></code> is the learning rate <span class="math notranslate nohighlight">\(\eta\)</span>.</p></li>
-<li><p><strong>Training</strong>: the four numbered lines are the four steps explained in <a class="reference internal" href="#backpropagation">Backpropagation</a>. They are repeated 500 times. The loss is the MSE loss explained above: the average of (output − answer)². <code class="docutils literal notranslate"><span class="pre">optimizer.zero_grad()</span></code> clears the gradients of the previous step.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">.item()</span></code> gets the number in a tensor.</p></li>
-</ul>
-</li>
-<li><p>The following is printed.</p></li>
-</ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Step 0: loss = 44.8122
-Step 100: loss = 0.0026
-Step 200: loss = 0.0001
-Step 300: loss = 0.0000
-Step 400: loss = 0.0000
-w = 2.00, b = 1.00
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>The loss becomes smaller, and the neuron finds <span class="math notranslate nohighlight">\(w = 2\)</span> and <span class="math notranslate nohighlight">\(b = 1\)</span> only from the data. This is the training.</p></li>
-<li><p>The values of the loss are different each time, because <span class="math notranslate nohighlight">\(w\)</span> and <span class="math notranslate nohighlight">\(b\)</span> start from random numbers. The result (<span class="math notranslate nohighlight">\(w = 2\)</span>, <span class="math notranslate nohighlight">\(b = 1\)</span>) is the same.</p></li>
-<li><p>A real neural network has many neurons and layers, but the flow of the training is the same. The GAN and the Transformer in the later pages are also trained with these four steps, with larger models and data.</p></li>
+<li><p>In the <a class="reference internal" href="pytorch.html"><span class="std std-doc">next page</span></a>, we train the simplest neural network (one neuron) with PyTorch, following the four steps of <a class="reference internal" href="#backpropagation">Backpropagation</a>.</p></li>
 </ul>
 </section>
 </section>
@@ -512,12 +459,12 @@ w = 2.00, b = 1.00
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="neural_network_cnn.html">
+          <a class="next-page" href="pytorch.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Convolutional neural networks</div>
+                <div class="title">PyTorch Basics</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -577,7 +524,7 @@ w = 2.00, b = 1.00
 <li><a class="reference internal" href="#loss-function">Loss function</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#example-the-simplest-neural-network-with-pytorch">Example: the simplest neural network with PyTorch</a></li>
+<li><a class="reference internal" href="#next-step">Next step</a></li>
 </ul>
 </li>
 </ul>

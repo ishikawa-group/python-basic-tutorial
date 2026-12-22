@@ -1,9 +1,8 @@
 # Convolutional neural networks
-* In the [previous page](./neural_network.md), we learned the basics of the neural network. In this page, we learn the convolutional neural network (CNN), which is often used for images.
+* In [Neural networks](./neural_network.md), we learned the basics of the neural network. In this page, we learn the convolutional neural network (CNN), which is often used for images.
+* In an MLP, every neuron is connected to all the neurons of the previous layer. A CNN uses *convolutional layers* instead, which look at small local regions of the input.
 * Some techniques for the training are also explained: how to avoid the overfitting, the dropout, and the batch normalization.
-* Convolutional Neural Networks (CNNs) are a class of deep neural networks specifically designed for processing 
-  structured grid data, such as images.
-* Unlike fully connected layers in MLPs where every neuron connects to all neurons in the previous layer, CNNs use *convolutional layers* that apply learnable filters to local regions of the input.
+* The small codes in this page use PyTorch (see [PyTorch](./pytorch.md)). Each of them can be executed by itself.
 
 ```{image} ../fig/cnn.png
 :width: 90%
@@ -11,7 +10,8 @@
 ```
 
 ## Convolutional Layer
-* A convolutional layer applies a set of learnable filters (kernels) to the input. Each filter slides across the input and computes dot products, producing a *feature map*.
+* A convolutional layer has small filters called *kernels*. A kernel slides across the input, and at each position it calculates the sum of the products of the kernel and the part of the input under it. The output is called a *feature map*.
+* The values of the kernels are the weights: they are found by the training.
 
 ```
 Input (5x5)              Kernel (3x3)           Output (3x3)
@@ -29,106 +29,125 @@ Input (5x5)              Kernel (3x3)           Output (3x3)
 ```
 
 * Key parameters:
-  - **Kernel size**: The size of the filter (e.g., 3x3, 4x4)
-  - **Stride**: How many pixels the filter moves at each step. Stride=2 reduces spatial dimensions by half.
-  - **Padding**: Adding zeros around the input to control output size
-
-* For an input of size $H \times W$, the output size after convolution is:
+  - **Kernel size** $K$: the size of the kernel (e.g. 3x3, 4x4)
+  - **Stride** $S$: how many pixels the kernel moves at each step. Stride 2 makes the output half the size.
+  - **Padding** $P$: zeros added around the input, to control the output size
+* For an input of size $H_{in}$, the output size is:
 
 $$
 H_{out} = \frac{H_{in} - K + 2P}{S} + 1
 $$
 
-where $K$ is kernel size, $P$ is padding, and $S$ is stride.
+* In PyTorch, the layer is `nn.Conv2d`. The following layer makes a 64x64 image half the size: (64 - 4 + 2) / 2 + 1 = 32.
 
-* Why convolution works for images:
-  - **Local patterns**: Kernels detect local features (edges, corners, textures)
-  - **Parameter sharing**: Same kernel applied everywhere → fewer parameters
-  - **Translation invariance**: Can detect a pattern anywhere in the image
-  - **Hierarchical features**: Stack layers to detect simple → complex patterns
+```python
+import torch
+from torch import nn
+
+# 3 input channels (RGB), 16 output channels (= 16 kernels)
+conv = nn.Conv2d(3, 16, kernel_size=4, stride=2, padding=1)
+
+x = torch.randn(1, 3, 64, 64)  # 1 image, 3 channels, 64x64 pixels
+print(conv(x).shape)           # torch.Size([1, 16, 32, 32])
+```
+
+* Why the convolution is good for images:
+  - A kernel finds a local pattern (edge, corner, ...) anywhere in the image.
+  - The same kernel is used at all positions, so the number of weights is small.
 
 ## Pooling Layers
-* Pooling layers reduce the spatial dimensions of the feature maps, which helps:
-  - Reduce computation and number of parameters
-  - Provide some translation invariance (small shifts in input don't change output much)
-  - Prevent overfitting by reducing the spatial resolution
+* A pooling layer makes the feature map smaller, which reduces the calculation.
+* **Max pooling** takes the maximum value of each window. It is the most common. **Average pooling** takes the average.
 
-* **Max Pooling**: Takes the maximum value from each window
-  - Most commonly used pooling method
-  - Example: 2x2 max pooling with stride 2 reduces each dimension by half
+```python
+import torch
+from torch import nn
 
-* **Average Pooling**: Takes the average value from each window
-  - Sometimes used in the final layers of a network
+x = torch.tensor([[1.0, 2.0, 0.0, 1.0],
+                  [3.0, 4.0, 1.0, 0.0],
+                  [0.0, 1.0, 5.0, 6.0],
+                  [2.0, 0.0, 7.0, 8.0]])
+x = x.reshape(1, 1, 4, 4)  # 1 image, 1 channel, 4x4 pixels
+
+pool = nn.MaxPool2d(2)     # 2x2 max pooling
+print(pool(x))             # [[4., 1.], [2., 8.]]: the maximum of each 2x2 window
+```
 
 ## Fully Connected Layers
-* After several convolutional and pooling layers, the feature maps are flattened into a 1D vector.
-* This vector is then passed through one or more **fully connected (FC) layers** (also called dense layers).
-* In FC layers, every neuron is connected to every neuron in the previous layer.
-* **Purpose in CNNs**:
-  - Combine features learned by convolutional layers
-  - Perform the final classification or regression task
-  - The last FC layer typically has the same number of neurons as output classes
+* After the convolutional and pooling layers, the feature maps are flattened into a 1D vector (`nn.Flatten`).
+* The vector is passed to **fully connected (FC) layers**: the layers of the MLP (`nn.Linear`). The last FC layer usually has as many neurons as the classes.
+* The following is a small CNN that classifies a 28x28 grayscale image into 10 classes.
+
+```python
+import torch
+from torch import nn
+
+model = nn.Sequential(
+    nn.Conv2d(1, 8, kernel_size=3, padding=1),  # 1x28x28 -> 8x28x28
+    nn.ReLU(),
+    nn.MaxPool2d(2),                            # -> 8x14x14
+    nn.Flatten(),                               # -> 8 * 14 * 14 = 1568 numbers
+    nn.Linear(1568, 10),                        # -> 10 classes
+)
+
+x = torch.randn(1, 1, 28, 28)  # 1 image, 1 channel, 28x28 pixels
+print(model(x).shape)          # torch.Size([1, 10])
+```
 
 ## Avoiding the overfitting
-* **Overfitting** occurs when a model learns the training data too well, including its noise and specific details, rather than learning general patterns.
-* An overfitted model performs very well on training data but poorly on new, unseen data.
-* To find overfitting, a part of the data (the **test data**) is not used for the training, and the model is checked with it.
-
-* **Signs of overfitting**:
-  - Training loss decreases but validation/test loss increases
-  - Large gap between training accuracy and test accuracy
-
-* **Common techniques to prevent overfitting**:
-  - Use more training data
-  - Data augmentation (for images: rotation, flipping, cropping)
-  - Early stopping (stop training when validation loss starts increasing)
-  - Regularization (L1, L2 regularization)
+* **Overfitting** occurs when a model learns the training data too well, including its noise, and does not learn the general patterns. Such a model is good for the training data but bad for new data.
+* To find it, a part of the data (the **test data**) is not used for the training, and the model is checked with it. A sign of the overfitting is that the training loss decreases but the test loss increases.
+* Common techniques to prevent it:
+  - Use more training data, or data augmentation (for images: rotation, flipping, cropping)
+  - Early stopping (stop the training when the test loss starts increasing)
+  - Make the model smaller
   - Dropout (explained below)
-  - Reduce model complexity
 
 ## Dropout
-* **Dropout** is a regularization technique that randomly "drops" (sets to zero) a fraction of neurons during training.
-* During each training step, each neuron has a probability $p$ (typically 0.5) of being temporarily removed.
-* This prevents neurons from co-adapting too much and forces the network to learn more robust features.
+* **Dropout** randomly sets a fraction $p$ (typically 0.5) of the neurons to zero at each training step.
+* The network cannot depend on particular neurons, so it learns more robust features.
 
 ```{image} ../fig/dropout.png
 :width: 60%
 :align: center
 ```
 
-* **Important**: During testing/inference, dropout is turned off and all neurons are used. To keep the expected output the same in training and inference, the outputs of the remaining neurons are multiplied by $1/(1-p)$ during training (this is what `nn.Dropout` in PyTorch does), so no scaling is needed at inference.
+* At the test, dropout is turned off and all the neurons are used. In the training, the outputs of the remaining neurons are multiplied by $1/(1-p)$, so that the average of the output is the same in both.
+
+```python
+import torch
+from torch import nn
+
+dropout = nn.Dropout(0.5)
+x = torch.ones(8)
+
+print(dropout(x))  # training: e.g. [2., 0., 0., 2., 2., 0., 2., 0.] (random)
+
+dropout.eval()     # evaluation mode: dropout is turned off
+print(dropout(x))  # [1., 1., 1., 1., 1., 1., 1., 1.]
+```
 
 ## Batch Normalization
-* Batch normalization is a technique to improve training stability and speed by normalizing the inputs to each layer.
-
-* **Why do we need it?**
-  - During training, the distribution of each layer's inputs changes as the weights are updated
-  - This makes training slower because each layer must constantly adapt to new distributions
-  - Batch normalization keeps the input distribution stable
-
-* **How it works (simple explanation)**:
-  1. For each mini-batch, calculate the mean and variance of the activations
-  2. Normalize the activations to have mean=0 and variance=1
-  3. Scale and shift with learnable parameters $\gamma$ and $\beta$
-
-* For a mini-batch of activations, it normalizes by:
+* The batch normalization makes the training stable and fast, by normalizing the inputs of each layer.
+* For each mini-batch, the values are normalized to have mean 0 and variance 1, and then scaled and shifted with the learnable parameters $\gamma$ and $\beta$:
 
 \begin{gather*}
 \hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \epsilon}} \\
 y_i = \gamma \hat{x}_i + \beta
 \end{gather*}
 
-where $\mu_B$ and $\sigma_B^2$ are the mean and variance of the mini-batch, and $\gamma$, $\beta$ are learnable parameters.
+where $\mu_B$ and $\sigma_B^2$ are the mean and variance of the mini-batch.
 
-* **Example**: Imagine you have activations [100, 200, 150, 50] in a mini-batch
-  - Mean $\mu_B$ = 125, Variance $\sigma_B^2$ = 3125
-  - After normalization: [-0.45, 1.34, 0.45, -1.34] (approximately)
-  - The network then learns optimal $\gamma$ and $\beta$ to scale/shift these values
+* For example, the values [100, 200, 150, 50] have the mean 125 and the variance 3125, so they become as follows ($\gamma = 1$ and $\beta = 0$ at first).
 
-* Benefits:
-  - Allows higher learning rates
-  - Reduces sensitivity to weight initialization
-  - Acts as a form of regularization
+```python
+import torch
+from torch import nn
+
+bn = nn.BatchNorm1d(1)  # for images, nn.BatchNorm2d is used
+x = torch.tensor([[100.0], [200.0], [150.0], [50.0]])  # mini-batch of 4 data
+print(bn(x))            # [[-0.4472], [1.3416], [0.4472], [-1.3416]]
+```
 
 ## Exercise
 1. Calculate the nine values (`?`) of the output in the figure of [Convolutional Layer](#convolutional-layer). Each value is the sum of the products of the kernel and the 3x3 part of the input under the kernel.

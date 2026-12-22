@@ -29,8 +29,8 @@ Class <markdown/class>
 Numpy <markdown/numpy>
 Plot <markdown/plot>
 Neural network <markdown/neural_network>
-Convolutional neural network <markdown/neural_network_cnn>
 PyTorch <markdown/pytorch>
+Convolutional neural network <markdown/neural_network_cnn>
 ```
 
 ```{toctree}

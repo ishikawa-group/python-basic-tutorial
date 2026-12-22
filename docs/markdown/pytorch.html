@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="search" title="Search" href="../search.html"><link rel="next" title="Generative Adversarial Networks (GAN) - Basics" href="gan_basic.html"><link rel="prev" title="Convolutional neural networks" href="neural_network_cnn.html">
+<link rel="search" title="Search" href="../search.html"><link rel="next" title="Convolutional neural networks" href="neural_network_cnn.html"><link rel="prev" title="Neural networks" href="neural_network.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>PyTorch Basics - Python Introduction</title>
@@ -212,8 +212,8 @@
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
-<li class="toctree-l1"><a class="reference internal" href="neural_network_cnn.html">Convolutional neural network</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">PyTorch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural_network_cnn.html">Convolutional neural network</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
 <ul>
@@ -268,31 +268,108 @@
 <li><p>PyTorch is a deep learning library developed by Meta (Facebook).</p></li>
 <li><p>It provides tensors (like NumPy arrays but with GPU support).</p></li>
 <li><p>It also supports automatic differentiation for building neural networks.</p></li>
+<li><p>In this page, we first train the simplest neural network. After that, the functions of PyTorch used in the later pages are explained one by one.</p></li>
 </ul>
-<section id="import">
-<h2>Import<a class="headerlink" href="#import" title="Link to this heading">¶</a></h2>
+<section id="first-example-training-one-neuron">
+<h2>First example: training one neuron<a class="headerlink" href="#first-example-training-one-neuron" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>The following is the simplest example of the training with PyTorch: <strong>one neuron</strong> learns the rule <span class="math notranslate nohighlight">\(y = 2x + 1\)</span> from four data.</p></li>
+<li><p>It can be executed by itself in a code cell of Google Colab.</p></li>
+</ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Adam</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">random_split</span>
+
+<span class="c1"># Data: 4 pairs of the input x and the answer y (the rule is y = 2x + 1)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">]])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">5.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">7.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">9.0</span><span class="p">]])</span>
+
+<span class="c1"># Model: one neuron (1 input, 1 output). It calculates w * x + b</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># Optimizer: it updates w and b of the model</span>
+<span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">SGD</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+
+<span class="c1"># Training</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">500</span><span class="p">):</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                  <span class="c1"># 1. forward: calculate the output</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="p">((</span><span class="n">output</span> <span class="o">-</span> <span class="n">y</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>  <span class="c1"># 2. loss: how far from the answer</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                    <span class="c1"># 3. backpropagation: calculate the gradients</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                   <span class="c1"># 4. update w and b</span>
+    <span class="k">if</span> <span class="n">step</span> <span class="o">%</span> <span class="mi">100</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Step </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2">: loss = </span><span class="si">{</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Result</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"w = </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, b = </span><span class="si">{</span><span class="n">model</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
-</section>
-<section id="tensor">
-<h2>Tensor<a class="headerlink" href="#tensor" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>A tensor is a multi-dimensional array (like NumPy), used for data and model weights.</p></li>
-<li><p>Two basics you will see all the time: <code class="docutils literal notranslate"><span class="pre">shape</span></code> (size) and <code class="docutils literal notranslate"><span class="pre">dtype</span></code> (type).</p></li>
-<li><p>Very small example:</p></li>
+<li><p>The following is printed.</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Step 0: loss = 44.8122
+Step 100: loss = 0.0026
+Step 200: loss = 0.0001
+Step 300: loss = 0.0000
+Step 400: loss = 0.0000
+w = 2.00, b = 1.00
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The loss becomes smaller, and the neuron finds <span class="math notranslate nohighlight">\(w = 2\)</span> and <span class="math notranslate nohighlight">\(b = 1\)</span> only from the data. This is the training.</p></li>
+<li><p>The values of the loss are different each time, because <span class="math notranslate nohighlight">\(w\)</span> and <span class="math notranslate nohighlight">\(b\)</span> start from random numbers. The result (<span class="math notranslate nohighlight">\(w = 2\)</span>, <span class="math notranslate nohighlight">\(b = 1\)</span>) is the same.</p></li>
+<li><p>The parts of the code are explained below.</p></li>
+</ul>
+<section id="data-tensor">
+<h3>Data: tensor<a class="headerlink" href="#data-tensor" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">torch.tensor</span></code> makes a <em>tensor</em>: a multi-dimensional array like the array of NumPy. It is used for the data and the weights of the model.</p></li>
+<li><p>In the example, there are four data, and each of them has one number (so they are written as <code class="docutils literal notranslate"><span class="pre">[1.0]</span></code>, <code class="docutils literal notranslate"><span class="pre">[2.0]</span></code>, …). The answers follow <span class="math notranslate nohighlight">\(y = 2x + 1\)</span>, but this rule is not given to the model.</p></li>
+<li><p>Two basics you will see all the time are <code class="docutils literal notranslate"><span class="pre">shape</span></code> (size) and <code class="docutils literal notranslate"><span class="pre">dtype</span></code> (type).</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
-<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]])</span>  <span class="c1"># shape: (2, 2)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>   <span class="c1"># indexing -&gt; 2.0</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">10</span><span class="p">)</span>    <span class="c1"># add 10 to every element</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">x</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>  <span class="c1"># torch.Size([4, 1]) torch.float32</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>           <span class="c1"># indexing -&gt; tensor(2.)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>    <span class="c1"># .item() gets the number in a tensor -&gt; 2.0</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="mi">10</span><span class="p">)</span>            <span class="c1"># add 10 to every element</span>
 </pre></div>
 </div>
+</section>
+<section id="model">
+<h3>Model<a class="headerlink" href="#model" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">nn.Linear(1,</span> <span class="pre">1)</span></code> is one neuron with 1 input and 1 output. It calculates <span class="math notranslate nohighlight">\(wx + b\)</span> (<span class="math notranslate nohighlight">\(w\)</span>: weight, <span class="math notranslate nohighlight">\(b\)</span>: bias). No activation function is used here.</p></li>
+<li><p>At first, <span class="math notranslate nohighlight">\(w\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are random numbers. They are in <code class="docutils literal notranslate"><span class="pre">model.weight</span></code> and <code class="docutils literal notranslate"><span class="pre">model.bias</span></code>.</p></li>
+</ul>
+</section>
+<section id="optimizer">
+<h3>Optimizer<a class="headerlink" href="#optimizer" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The optimizer updates the weights of the model (<span class="math notranslate nohighlight">\(w\)</span> and <span class="math notranslate nohighlight">\(b\)</span> here) to make the loss small.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SGD</span></code> is the gradient descent, and <code class="docutils literal notranslate"><span class="pre">lr</span></code> is the learning rate <span class="math notranslate nohighlight">\(\eta\)</span> (see <a class="reference internal" href="neural_network.html#backpropagation"><span class="std std-ref">Backpropagation</span></a>).</p></li>
+<li><p>In the later pages, <code class="docutils literal notranslate"><span class="pre">Adam</span></code> is used instead of <code class="docutils literal notranslate"><span class="pre">SGD</span></code>: <code class="docutils literal notranslate"><span class="pre">torch.optim.Adam(model.parameters(),</span> <span class="pre">lr=0.001)</span></code>. It is an improved gradient descent and it is used in the same way.</p></li>
+</ul>
+</section>
+<section id="training">
+<h3>Training<a class="headerlink" href="#training" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>The four numbered lines are the four steps explained in <a class="reference internal" href="neural_network.html#backpropagation"><span class="std std-ref">Backpropagation</span></a>. They are repeated 500 times.</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">output</span> <span class="pre">=</span> <span class="pre">model(x)</span></code>: forward</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss</span> <span class="pre">=</span> <span class="pre">...</span></code>: the MSE loss, the average of (output − answer)² (see <a class="reference internal" href="neural_network.html#loss-function"><span class="std std-ref">Loss function</span></a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">loss.backward()</span></code>: backpropagation. PyTorch calculates the gradients of all the weights automatically.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optimizer.step()</span></code>: update the weights with the gradients</p></li>
+</ol>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optimizer.zero_grad()</span></code> clears the gradients of the previous step. It is needed before <code class="docutils literal notranslate"><span class="pre">loss.backward()</span></code>.</p></li>
+<li><p>A real neural network has many neurons and layers, but the flow of the training is the same. The GAN and the Transformer in the later pages are also trained with these four steps, with larger models and data.</p></li>
+</ul>
+<hr class="docutils" />
+<ul class="simple">
+<li><p>The rest of this page explains the functions of PyTorch used in the later pages. You can come back here when they appear.</p></li>
+</ul>
+</section>
 </section>
 <section id="device-cpu-gpu">
 <span id="device-cpu--gpu"></span><h2>Device (CPU / GPU)<a class="headerlink" href="#device-cpu-gpu" title="Link to this heading">¶</a></h2>
@@ -370,25 +447,16 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">nn.Linear(128,</span> <span class="pre">64)</span></code></p></td>
 <td><p>Fully connected layer</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Conv2d</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">nn.Conv2d(3,</span> <span class="pre">64,</span> <span class="pre">kernel_size=4,</span> <span class="pre">stride=2,</span> <span class="pre">padding=1)</span></code></p></td>
-<td><p>2D convolution (extract features)</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn.ConvTranspose2d</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">nn.ConvTranspose2d(64,</span> <span class="pre">3,</span> <span class="pre">4,</span> <span class="pre">2,</span> <span class="pre">1)</span></code></p></td>
-<td><p>Upsampling (reverse of Conv2d)</p></td>
-</tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Flatten</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nn.Flatten()</span></code></p></td>
 <td><p>Flatten tensor to 1D</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn.BatchNorm2d</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">nn.BatchNorm2d(64)</span></code></p></td>
-<td><p>Normalize feature maps (stabilize training)</p></td>
-</tr>
 </tbody>
 </table>
 </div>
+<ul class="simple">
+<li><p>The layers for images (<code class="docutils literal notranslate"><span class="pre">nn.Conv2d</span></code> etc.) are in <a class="reference internal" href="neural_network_cnn.html"><span class="std std-doc">Convolutional neural networks</span></a>.</p></li>
+</ul>
 </section>
 <section id="activation-functions">
 <h2>Activation Functions<a class="headerlink" href="#activation-functions" title="Link to this heading">¶</a></h2>
@@ -428,6 +496,10 @@
 </section>
 <section id="loss-functions">
 <h2>Loss Functions<a class="headerlink" href="#loss-functions" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>PyTorch has the loss functions as classes. For example, <code class="docutils literal notranslate"><span class="pre">nn.MSELoss()</span></code> gives the same value as <code class="docutils literal notranslate"><span class="pre">((output</span> <span class="pre">-</span> <span class="pre">y)</span> <span class="pre">**</span> <span class="pre">2).mean()</span></code> of the first example.</p></li>
+<li><p>The following two are used in the GAN pages.</p></li>
+</ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
 
@@ -444,41 +516,6 @@
 <span class="n">fake</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">])</span>
 <span class="n">real</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">l1_loss</span><span class="p">(</span><span class="n">fake</span><span class="p">,</span> <span class="n">real</span><span class="p">))</span>             <span class="c1"># tensor(0.1000) = (0.1 + 0.2 + 0.0) / 3</span>
-</pre></div>
-</div>
-</section>
-<section id="optimizer">
-<h2>Optimizer<a class="headerlink" href="#optimizer" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>An optimizer updates weights to reduce the loss.</p></li>
-<li><p>Typical steps:</p>
-<ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">zero_grad()</span></code>: clear old gradients from the previous step</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">backward()</span></code>: compute gradients (how loss changes w.r.t. each weight)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">step()</span></code>: update weights using those gradients</p></li>
-</ol>
-</li>
-</ul>
-<p>Very small example (one update step):</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch.optim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Adam</span>
-
-<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-<span class="n">optimizer</span> <span class="o">=</span> <span class="n">Adam</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
-<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MSELoss</span><span class="p">()</span>
-
-<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">]])</span>
-<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">4.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">6.0</span><span class="p">]])</span>  <span class="c1"># target: y = 2x</span>
-
-<span class="n">pred</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="n">loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">pred</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
-
-<span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
-<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
-<span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
 </pre></div>
 </div>
 </section>
@@ -525,93 +562,7 @@
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>Some layers work differently in the training and in the evaluation: <code class="docutils literal notranslate"><span class="pre">nn.Dropout</span></code> is turned off, and <code class="docutils literal notranslate"><span class="pre">nn.BatchNorm2d</span></code> uses the values stored during the training. <code class="docutils literal notranslate"><span class="pre">model.eval()</span></code> and <code class="docutils literal notranslate"><span class="pre">model.train()</span></code> switch between them.</p></li>
-</ul>
-</section>
-<section id="torchvision-transforms">
-<span id="torchvisiontransforms"></span><h2>torchvision.transforms<a class="headerlink" href="#torchvision-transforms" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">torchvision.transforms</span></code> helps you preprocess images before feeding them to a model.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Compose([...])</span></code> applies transforms in order.</p></li>
-<li><p>Very small example</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torchvision</span><span class="w"> </span><span class="kn">import</span> <span class="n">transforms</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
-
-<span class="n">transform</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
-    <span class="n">transforms</span><span class="o">.</span><span class="n">Resize</span><span class="p">((</span><span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">)),</span>
-    <span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span>
-<span class="p">])</span>
-
-<span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"L"</span><span class="p">,</span> <span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>  <span class="c1"># dummy grayscale image</span>
-<span class="n">tensor</span> <span class="o">=</span> <span class="n">transform</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span> <span class="nb">float</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>Common transforms:</p></li>
-</ul>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Transform</p></th>
-<th class="head"><p>Example</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Resize</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">transforms.Resize((96,</span> <span class="pre">96))</span></code></p></td>
-<td><p>Resize image</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ToTensor</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">transforms.ToTensor()</span></code></p></td>
-<td><p>PIL Image → Tensor [0, 1]</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Normalize</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">transforms.Normalize((0.5,),</span> <span class="pre">(0.5,))</span></code></p></td>
-<td><p>Normalize values</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Grayscale</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">transforms.Grayscale(num_output_channels=1)</span></code></p></td>
-<td><p>Convert to grayscale</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Compose</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">transforms.Compose([...])</span></code></p></td>
-<td><p>Chain multiple transforms</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="custom-dataset">
-<h2>Custom Dataset<a class="headerlink" href="#custom-dataset" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>Create a custom <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> when your data is not already in a built-in dataset class.</p></li>
-<li><p>You must implement <code class="docutils literal notranslate"><span class="pre">__len__()</span></code> and <code class="docutils literal notranslate"><span class="pre">__getitem__()</span></code>.</p></li>
-<li><p>Very small example:</p></li>
-</ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
-
-<span class="k">class</span><span class="w"> </span><span class="nc">TinyDataset</span><span class="p">(</span><span class="n">Dataset</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">0.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.0</span><span class="p">]])</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__len__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
-
-<span class="n">dataset</span> <span class="o">=</span> <span class="n">TinyDataset</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dataset</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">dataset</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-</pre></div>
-</div>
-<ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">__len__</span></code> and <code class="docutils literal notranslate"><span class="pre">__getitem__</span></code> methods are what <code class="docutils literal notranslate"><span class="pre">DataLoader</span></code> uses internally.</p></li>
+<li><p>Some layers work differently in the training and in the evaluation: <code class="docutils literal notranslate"><span class="pre">nn.Dropout</span></code> is turned off, and <code class="docutils literal notranslate"><span class="pre">nn.BatchNorm2d</span></code> uses the values stored during the training (these two are explained in the <a class="reference internal" href="neural_network_cnn.html"><span class="std std-doc">next page</span></a>). <code class="docutils literal notranslate"><span class="pre">model.eval()</span></code> and <code class="docutils literal notranslate"><span class="pre">model.train()</span></code> switch between them.</p></li>
 </ul>
 </section>
 <section id="running-the-scripts-of-the-following-pages">
@@ -651,23 +602,23 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="gan_basic.html">
+          <a class="next-page" href="neural_network_cnn.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Generative Adversarial Networks (GAN) - Basics</div>
+                <div class="title">Convolutional neural networks</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="neural_network_cnn.html">
+          <a class="prev-page" href="neural_network.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Convolutional neural networks</div>
+                <div class="title">Neural networks</div>
                 
               </div>
             </a>
@@ -709,19 +660,21 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">PyTorch Basics</a><ul>
-<li><a class="reference internal" href="#import">Import</a></li>
-<li><a class="reference internal" href="#tensor">Tensor</a></li>
+<li><a class="reference internal" href="#first-example-training-one-neuron">First example: training one neuron</a><ul>
+<li><a class="reference internal" href="#data-tensor">Data: tensor</a></li>
+<li><a class="reference internal" href="#model">Model</a></li>
+<li><a class="reference internal" href="#optimizer">Optimizer</a></li>
+<li><a class="reference internal" href="#training">Training</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#device-cpu-gpu">Device (CPU / GPU)</a></li>
 <li><a class="reference internal" href="#nn-module-defining-models">nn.Module (defining models)</a></li>
 <li><a class="reference internal" href="#nn-sequential">nn.Sequential</a></li>
 <li><a class="reference internal" href="#common-layers">Common Layers</a></li>
 <li><a class="reference internal" href="#activation-functions">Activation Functions</a></li>
 <li><a class="reference internal" href="#loss-functions">Loss Functions</a></li>
-<li><a class="reference internal" href="#optimizer">Optimizer</a></li>
 <li><a class="reference internal" href="#dataloader">DataLoader</a></li>
 <li><a class="reference internal" href="#torch-no-grad">torch.no_grad()</a></li>
-<li><a class="reference internal" href="#torchvision-transforms">torchvision.transforms</a></li>
-<li><a class="reference internal" href="#custom-dataset">Custom Dataset</a></li>
 <li><a class="reference internal" href="#running-the-scripts-of-the-following-pages">Running the scripts of the following pages</a></li>
 </ul>
 </li>
@@ -740,5 +693,7 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     </body>
 </html>

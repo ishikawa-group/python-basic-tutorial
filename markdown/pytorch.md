@@ -2,29 +2,91 @@
 * PyTorch is a deep learning library developed by Meta (Facebook).
 * It provides tensors (like NumPy arrays but with GPU support).
 * It also supports automatic differentiation for building neural networks.
+* In this page, we first train the simplest neural network. After that, the functions of PyTorch used in the later pages are explained one by one.
 
-## Import
+## First example: training one neuron
+* The following is the simplest example of the training with PyTorch: **one neuron** learns the rule $y = 2x + 1$ from four data.
+* It can be executed by itself in a code cell of Google Colab.
 
 ```python
 import torch
 from torch import nn
-from torch.optim import Adam
-from torch.utils.data import DataLoader, random_split
+
+# Data: 4 pairs of the input x and the answer y (the rule is y = 2x + 1)
+x = torch.tensor([[1.0], [2.0], [3.0], [4.0]])
+y = torch.tensor([[3.0], [5.0], [7.0], [9.0]])
+
+# Model: one neuron (1 input, 1 output). It calculates w * x + b
+model = nn.Linear(1, 1)
+
+# Optimizer: it updates w and b of the model
+optimizer = torch.optim.SGD(model.parameters(), lr=0.05)
+
+# Training
+for step in range(500):
+    output = model(x)                  # 1. forward: calculate the output
+    loss = ((output - y) ** 2).mean()  # 2. loss: how far from the answer
+    optimizer.zero_grad()
+    loss.backward()                    # 3. backpropagation: calculate the gradients
+    optimizer.step()                   # 4. update w and b
+    if step % 100 == 0:
+        print(f"Step {step}: loss = {loss.item():.4f}")
+
+# Result
+print(f"w = {model.weight.item():.2f}, b = {model.bias.item():.2f}")
 ```
 
-## Tensor
-* A tensor is a multi-dimensional array (like NumPy), used for data and model weights.
-* Two basics you will see all the time: `shape` (size) and `dtype` (type).
-* Very small example:
+* The following is printed.
+
+```
+Step 0: loss = 44.8122
+Step 100: loss = 0.0026
+Step 200: loss = 0.0001
+Step 300: loss = 0.0000
+Step 400: loss = 0.0000
+w = 2.00, b = 1.00
+```
+
+* The loss becomes smaller, and the neuron finds $w = 2$ and $b = 1$ only from the data. This is the training.
+* The values of the loss are different each time, because $w$ and $b$ start from random numbers. The result ($w = 2$, $b = 1$) is the same.
+* The parts of the code are explained below.
+
+### Data: tensor
+* `torch.tensor` makes a *tensor*: a multi-dimensional array like the array of NumPy. It is used for the data and the weights of the model.
+* In the example, there are four data, and each of them has one number (so they are written as `[1.0]`, `[2.0]`, ...). The answers follow $y = 2x + 1$, but this rule is not given to the model.
+* Two basics you will see all the time are `shape` (size) and `dtype` (type).
 
 ```python
 import torch
 
-x = torch.tensor([[1.0, 2.0], [3.0, 4.0]])  # shape: (2, 2)
-print(x.shape, x.dtype)
-print(x[0, 1])   # indexing -> 2.0
-print(x + 10)    # add 10 to every element
+x = torch.tensor([[1.0], [2.0], [3.0], [4.0]])
+print(x.shape, x.dtype)  # torch.Size([4, 1]) torch.float32
+print(x[1, 0])           # indexing -> tensor(2.)
+print(x[1, 0].item())    # .item() gets the number in a tensor -> 2.0
+print(x + 10)            # add 10 to every element
 ```
+
+### Model
+* `nn.Linear(1, 1)` is one neuron with 1 input and 1 output. It calculates $wx + b$ ($w$: weight, $b$: bias). No activation function is used here.
+* At first, $w$ and $b$ are random numbers. They are in `model.weight` and `model.bias`.
+
+### Optimizer
+* The optimizer updates the weights of the model ($w$ and $b$ here) to make the loss small.
+* `SGD` is the gradient descent, and `lr` is the learning rate $\eta$ (see [Backpropagation](./neural_network.md#backpropagation)).
+* In the later pages, `Adam` is used instead of `SGD`: `torch.optim.Adam(model.parameters(), lr=0.001)`. It is an improved gradient descent and it is used in the same way.
+
+### Training
+* The four numbered lines are the four steps explained in [Backpropagation](./neural_network.md#backpropagation). They are repeated 500 times.
+    1. `output = model(x)`: forward
+    2. `loss = ...`: the MSE loss, the average of (output − answer)² (see [Loss function](./neural_network.md#loss-function))
+    3. `loss.backward()`: backpropagation. PyTorch calculates the gradients of all the weights automatically.
+    4. `optimizer.step()`: update the weights with the gradients
+* `optimizer.zero_grad()` clears the gradients of the previous step. It is needed before `loss.backward()`.
+* A real neural network has many neurons and layers, but the flow of the training is the same. The GAN and the Transformer in the later pages are also trained with these four steps, with larger models and data.
+
+---
+
+* The rest of this page explains the functions of PyTorch used in the later pages. You can come back here when they appear.
 
 ## Device (CPU / GPU)
 * PyTorch can run on CPU or GPU. GPU is much faster for training.
@@ -86,11 +148,9 @@ model = nn.Sequential(
 | Layer | Example | Role |
 |-------|---------|------|
 | `nn.Linear` | `nn.Linear(128, 64)` | Fully connected layer |
-| `nn.Conv2d` | `nn.Conv2d(3, 64, kernel_size=4, stride=2, padding=1)` | 2D convolution (extract features) |
-| `nn.ConvTranspose2d` | `nn.ConvTranspose2d(64, 3, 4, 2, 1)` | Upsampling (reverse of Conv2d) |
 | `nn.Flatten` | `nn.Flatten()` | Flatten tensor to 1D |
-| `nn.BatchNorm2d` | `nn.BatchNorm2d(64)` | Normalize feature maps (stabilize training) |
 
+* The layers for images (`nn.Conv2d` etc.) are in [Convolutional neural networks](./neural_network_cnn.md).
 
 ## Activation Functions
 
@@ -101,8 +161,9 @@ model = nn.Sequential(
 | `nn.Tanh` | `nn.Tanh()` | [-1, 1] | Image output |
 | `nn.Sigmoid` | `nn.Sigmoid()` | [0, 1] | Binary classification |
 
-
 ## Loss Functions
+* PyTorch has the loss functions as classes. For example, `nn.MSELoss()` gives the same value as `((output - y) ** 2).mean()` of the first example.
+* The following two are used in the GAN pages.
 
 ```python
 import torch
@@ -121,38 +182,6 @@ l1_loss = nn.L1Loss()
 fake = torch.tensor([0.5, 0.0, -0.5])
 real = torch.tensor([0.4, 0.2, -0.5])
 print(l1_loss(fake, real))             # tensor(0.1000) = (0.1 + 0.2 + 0.0) / 3
-```
-
-
-## Optimizer
-* An optimizer updates weights to reduce the loss.
-* Typical steps:
-    1. `zero_grad()`: clear old gradients from the previous step
-    2. `backward()`: compute gradients (how loss changes w.r.t. each weight)
-    3. `step()`: update weights using those gradients
-
-Very small example (one update step):
-
-```python
-import torch
-from torch import nn
-from torch.optim import Adam
-
-model = nn.Linear(1, 1)
-optimizer = Adam(model.parameters(), lr=0.1)
-criterion = nn.MSELoss()
-
-x = torch.tensor([[1.0], [2.0], [3.0]])
-y = torch.tensor([[2.0], [4.0], [6.0]])  # target: y = 2x
-
-pred = model(x)
-loss = criterion(pred, y)
-
-optimizer.zero_grad()
-loss.backward()
-optimizer.step()
-
-print(loss.item())
 ```
 
 ## DataLoader
@@ -176,7 +205,6 @@ for batch_x, batch_y in loader:
     print(batch_x, batch_y)
 ```
 
-
 ## torch.no_grad()
 * Disable gradient computation during inference (saves memory).
 
@@ -196,67 +224,7 @@ print(output)
 model.train()  # Set model back to training mode
 ```
 
-* Some layers work differently in the training and in the evaluation: `nn.Dropout` is turned off, and `nn.BatchNorm2d` uses the values stored during the training. `model.eval()` and `model.train()` switch between them.
-
-## torchvision.transforms
-* `torchvision.transforms` helps you preprocess images before feeding them to a model.
-* `Compose([...])` applies transforms in order.
-
-* Very small example
-
-```python
-from torchvision import transforms
-from PIL import Image
-
-transform = transforms.Compose([
-    transforms.Resize((32, 32)),
-    transforms.ToTensor(),
-])
-
-img = Image.new("L", (28, 28), color=128)  # dummy grayscale image
-tensor = transform(img)
-print(tensor.shape, float(tensor.min()), float(tensor.max()))
-```
-
-* Common transforms:
-
-| Transform | Example | Description |
-|-----------|---------|-------------|
-| `Resize` | `transforms.Resize((96, 96))` | Resize image |
-| `ToTensor` | `transforms.ToTensor()` | PIL Image → Tensor [0, 1] |
-| `Normalize` | `transforms.Normalize((0.5,), (0.5,))` | Normalize values |
-| `Grayscale` | `transforms.Grayscale(num_output_channels=1)` | Convert to grayscale |
-| `Compose` | `transforms.Compose([...])` | Chain multiple transforms |
-
-
-## Custom Dataset
-
-* Create a custom `Dataset` when your data is not already in a built-in dataset class.
-* You must implement `__len__()` and `__getitem__()`.
-
-* Very small example:
-
-```python
-import torch
-from torch.utils.data import Dataset
-
-class TinyDataset(Dataset):
-    def __init__(self):
-        self.x = torch.tensor([[0.0], [1.0], [2.0], [3.0]])
-        self.y = torch.tensor([0, 0, 1, 1])
-
-    def __len__(self):
-        return len(self.x)
-
-    def __getitem__(self, idx):
-        return self.x[idx], self.y[idx]
-
-dataset = TinyDataset()
-print(len(dataset))
-print(dataset[0])
-```
-
-* The `__len__` and `__getitem__` methods are what `DataLoader` uses internally.
+* Some layers work differently in the training and in the evaluation: `nn.Dropout` is turned off, and `nn.BatchNorm2d` uses the values stored during the training (these two are explained in the [next page](./neural_network_cnn.md)). `model.eval()` and `model.train()` switch between them.
 
 ## Running the scripts of the following pages
 * The pages [GAN basics](./gan_basic.md), [GAN advanced](./gan_advanced.md) and [Transformer](./transformer.md) make a program **step by step**. The first script (e.g. `mnist_gan00.py`) is a **skeleton**: only the flow of the program is written, as comments. The script of each step (`mnist_gan01.py`, `mnist_gan02.py`, ...) is the previous script with some code added or changed. Each script can be executed by itself.

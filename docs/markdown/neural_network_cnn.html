@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="search" title="Search" href="../search.html"><link rel="next" title="PyTorch Basics" href="pytorch.html"><link rel="prev" title="Neural networks" href="neural_network.html">
+<link rel="search" title="Search" href="../search.html"><link rel="next" title="Generative Adversarial Networks (GAN) - Basics" href="gan_basic.html"><link rel="prev" title="PyTorch Basics" href="pytorch.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
         <title>Convolutional neural networks - Python Introduction</title>
@@ -212,8 +212,8 @@
 <li class="toctree-l1"><a class="reference internal" href="numpy.html">Numpy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="plot.html">Plot</a></li>
 <li class="toctree-l1"><a class="reference internal" href="neural_network.html">Neural network</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Convolutional neural network</a></li>
 <li class="toctree-l1"><a class="reference internal" href="pytorch.html">PyTorch</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Convolutional neural network</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Generative Adversarial Networks</span></p>
 <ul>
@@ -265,18 +265,18 @@
           <section class="tex2jax_ignore mathjax_ignore" id="convolutional-neural-networks">
 <h1>Convolutional neural networks<a class="headerlink" href="#convolutional-neural-networks" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>In the <a class="reference internal" href="neural_network.html"><span class="std std-doc">previous page</span></a>, we learned the basics of the neural network. In this page, we learn the convolutional neural network (CNN), which is often used for images.</p></li>
+<li><p>In <a class="reference internal" href="neural_network.html"><span class="std std-doc">Neural networks</span></a>, we learned the basics of the neural network. In this page, we learn the convolutional neural network (CNN), which is often used for images.</p></li>
+<li><p>In an MLP, every neuron is connected to all the neurons of the previous layer. A CNN uses <em>convolutional layers</em> instead, which look at small local regions of the input.</p></li>
 <li><p>Some techniques for the training are also explained: how to avoid the overfitting, the dropout, and the batch normalization.</p></li>
-<li><p>Convolutional Neural Networks (CNNs) are a class of deep neural networks specifically designed for processing
-structured grid data, such as images.</p></li>
-<li><p>Unlike fully connected layers in MLPs where every neuron connects to all neurons in the previous layer, CNNs use <em>convolutional layers</em> that apply learnable filters to local regions of the input.</p></li>
+<li><p>The small codes in this page use PyTorch (see <a class="reference internal" href="pytorch.html"><span class="std std-doc">PyTorch</span></a>). Each of them can be executed by itself.</p></li>
 </ul>
 <a class="reference internal image-reference" href="../_images/cnn.png"><img alt="../_images/cnn.png" class="align-center" src="../_images/cnn.png" style="width: 90%;" />
 </a>
 <section id="convolutional-layer">
 <h2>Convolutional Layer<a class="headerlink" href="#convolutional-layer" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>A convolutional layer applies a set of learnable filters (kernels) to the input. Each filter slides across the input and computes dot products, producing a <em>feature map</em>.</p></li>
+<li><p>A convolutional layer has small filters called <em>kernels</em>. A kernel slides across the input, and at each position it calculates the sum of the products of the kernel and the part of the input under it. The output is called a <em>feature map</em>.</p></li>
+<li><p>The values of the kernels are the weights: they are found by the training.</p></li>
 </ul>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Input (5x5)              Kernel (3x3)           Output (3x3)
 ┌───┬───┬───┬───┬───┐    ┌───┬───┬───┐         ┌───┬───┬───┐
@@ -295,25 +295,35 @@ structured grid data, such as images.</p></li>
 <ul class="simple">
 <li><p>Key parameters:</p>
 <ul>
-<li><p><strong>Kernel size</strong>: The size of the filter (e.g., 3x3, 4x4)</p></li>
-<li><p><strong>Stride</strong>: How many pixels the filter moves at each step. Stride=2 reduces spatial dimensions by half.</p></li>
-<li><p><strong>Padding</strong>: Adding zeros around the input to control output size</p></li>
+<li><p><strong>Kernel size</strong> <span class="math notranslate nohighlight">\(K\)</span>: the size of the kernel (e.g. 3x3, 4x4)</p></li>
+<li><p><strong>Stride</strong> <span class="math notranslate nohighlight">\(S\)</span>: how many pixels the kernel moves at each step. Stride 2 makes the output half the size.</p></li>
+<li><p><strong>Padding</strong> <span class="math notranslate nohighlight">\(P\)</span>: zeros added around the input, to control the output size</p></li>
 </ul>
 </li>
-<li><p>For an input of size <span class="math notranslate nohighlight">\(H \times W\)</span>, the output size after convolution is:</p></li>
+<li><p>For an input of size <span class="math notranslate nohighlight">\(H_{in}\)</span>, the output size is:</p></li>
 </ul>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[H_{out} = \frac{H_{in} - K + 2P}{S} + 1\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(K\)</span> is kernel size, <span class="math notranslate nohighlight">\(P\)</span> is padding, and <span class="math notranslate nohighlight">\(S\)</span> is stride.</p>
 <ul class="simple">
-<li><p>Why convolution works for images:</p>
+<li><p>In PyTorch, the layer is <code class="docutils literal notranslate"><span class="pre">nn.Conv2d</span></code>. The following layer makes a 64x64 image half the size: (64 - 4 + 2) / 2 + 1 = 32.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="c1"># 3 input channels (RGB), 16 output channels (= 16 kernels)</span>
+<span class="n">conv</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span>  <span class="c1"># 1 image, 3 channels, 64x64 pixels</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">conv</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>           <span class="c1"># torch.Size([1, 16, 32, 32])</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Why the convolution is good for images:</p>
 <ul>
-<li><p><strong>Local patterns</strong>: Kernels detect local features (edges, corners, textures)</p></li>
-<li><p><strong>Parameter sharing</strong>: Same kernel applied everywhere → fewer parameters</p></li>
-<li><p><strong>Translation invariance</strong>: Can detect a pattern anywhere in the image</p></li>
-<li><p><strong>Hierarchical features</strong>: Stack layers to detect simple → complex patterns</p></li>
+<li><p>A kernel finds a local pattern (edge, corner, …) anywhere in the image.</p></li>
+<li><p>The same kernel is used at all positions, so the number of weights is small.</p></li>
 </ul>
 </li>
 </ul>
@@ -321,61 +331,57 @@ structured grid data, such as images.</p></li>
 <section id="pooling-layers">
 <h2>Pooling Layers<a class="headerlink" href="#pooling-layers" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Pooling layers reduce the spatial dimensions of the feature maps, which helps:</p>
-<ul>
-<li><p>Reduce computation and number of parameters</p></li>
-<li><p>Provide some translation invariance (small shifts in input don’t change output much)</p></li>
-<li><p>Prevent overfitting by reducing the spatial resolution</p></li>
+<li><p>A pooling layer makes the feature map smaller, which reduces the calculation.</p></li>
+<li><p><strong>Max pooling</strong> takes the maximum value of each window. It is the most common. <strong>Average pooling</strong> takes the average.</p></li>
 </ul>
-</li>
-<li><p><strong>Max Pooling</strong>: Takes the maximum value from each window</p>
-<ul>
-<li><p>Most commonly used pooling method</p></li>
-<li><p>Example: 2x2 max pooling with stride 2 reduces each dimension by half</p></li>
-</ul>
-</li>
-<li><p><strong>Average Pooling</strong>: Takes the average value from each window</p>
-<ul>
-<li><p>Sometimes used in the final layers of a network</p></li>
-</ul>
-</li>
-</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">,</span> <span class="mf">6.0</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">7.0</span><span class="p">,</span> <span class="mf">8.0</span><span class="p">]])</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>  <span class="c1"># 1 image, 1 channel, 4x4 pixels</span>
+
+<span class="n">pool</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MaxPool2d</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>     <span class="c1"># 2x2 max pooling</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pool</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>             <span class="c1"># [[4., 1.], [2., 8.]]: the maximum of each 2x2 window</span>
+</pre></div>
+</div>
 </section>
 <section id="fully-connected-layers">
 <h2>Fully Connected Layers<a class="headerlink" href="#fully-connected-layers" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>After several convolutional and pooling layers, the feature maps are flattened into a 1D vector.</p></li>
-<li><p>This vector is then passed through one or more <strong>fully connected (FC) layers</strong> (also called dense layers).</p></li>
-<li><p>In FC layers, every neuron is connected to every neuron in the previous layer.</p></li>
-<li><p><strong>Purpose in CNNs</strong>:</p>
-<ul>
-<li><p>Combine features learned by convolutional layers</p></li>
-<li><p>Perform the final classification or regression task</p></li>
-<li><p>The last FC layer typically has the same number of neurons as output classes</p></li>
+<li><p>After the convolutional and pooling layers, the feature maps are flattened into a 1D vector (<code class="docutils literal notranslate"><span class="pre">nn.Flatten</span></code>).</p></li>
+<li><p>The vector is passed to <strong>fully connected (FC) layers</strong>: the layers of the MLP (<code class="docutils literal notranslate"><span class="pre">nn.Linear</span></code>). The last FC layer usually has as many neurons as the classes.</p></li>
+<li><p>The following is a small CNN that classifies a 28x28 grayscale image into 10 classes.</p></li>
 </ul>
-</li>
-</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>  <span class="c1"># 1x28x28 -&gt; 8x28x28</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">MaxPool2d</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>                            <span class="c1"># -&gt; 8x14x14</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Flatten</span><span class="p">(),</span>                               <span class="c1"># -&gt; 8 * 14 * 14 = 1568 numbers</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1568</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>                        <span class="c1"># -&gt; 10 classes</span>
+<span class="p">)</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">)</span>  <span class="c1"># 1 image, 1 channel, 28x28 pixels</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>          <span class="c1"># torch.Size([1, 10])</span>
+</pre></div>
+</div>
 </section>
 <section id="avoiding-the-overfitting">
 <h2>Avoiding the overfitting<a class="headerlink" href="#avoiding-the-overfitting" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Overfitting</strong> occurs when a model learns the training data too well, including its noise and specific details, rather than learning general patterns.</p></li>
-<li><p>An overfitted model performs very well on training data but poorly on new, unseen data.</p></li>
-<li><p>To find overfitting, a part of the data (the <strong>test data</strong>) is not used for the training, and the model is checked with it.</p></li>
-<li><p><strong>Signs of overfitting</strong>:</p>
+<li><p><strong>Overfitting</strong> occurs when a model learns the training data too well, including its noise, and does not learn the general patterns. Such a model is good for the training data but bad for new data.</p></li>
+<li><p>To find it, a part of the data (the <strong>test data</strong>) is not used for the training, and the model is checked with it. A sign of the overfitting is that the training loss decreases but the test loss increases.</p></li>
+<li><p>Common techniques to prevent it:</p>
 <ul>
-<li><p>Training loss decreases but validation/test loss increases</p></li>
-<li><p>Large gap between training accuracy and test accuracy</p></li>
-</ul>
-</li>
-<li><p><strong>Common techniques to prevent overfitting</strong>:</p>
-<ul>
-<li><p>Use more training data</p></li>
-<li><p>Data augmentation (for images: rotation, flipping, cropping)</p></li>
-<li><p>Early stopping (stop training when validation loss starts increasing)</p></li>
-<li><p>Regularization (L1, L2 regularization)</p></li>
+<li><p>Use more training data, or data augmentation (for images: rotation, flipping, cropping)</p></li>
+<li><p>Early stopping (stop the training when the test loss starts increasing)</p></li>
+<li><p>Make the model smaller</p></li>
 <li><p>Dropout (explained below)</p></li>
-<li><p>Reduce model complexity</p></li>
 </ul>
 </li>
 </ul>
@@ -383,35 +389,32 @@ structured grid data, such as images.</p></li>
 <section id="dropout">
 <h2>Dropout<a class="headerlink" href="#dropout" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Dropout</strong> is a regularization technique that randomly “drops” (sets to zero) a fraction of neurons during training.</p></li>
-<li><p>During each training step, each neuron has a probability <span class="math notranslate nohighlight">\(p\)</span> (typically 0.5) of being temporarily removed.</p></li>
-<li><p>This prevents neurons from co-adapting too much and forces the network to learn more robust features.</p></li>
+<li><p><strong>Dropout</strong> randomly sets a fraction <span class="math notranslate nohighlight">\(p\)</span> (typically 0.5) of the neurons to zero at each training step.</p></li>
+<li><p>The network cannot depend on particular neurons, so it learns more robust features.</p></li>
 </ul>
 <a class="reference internal image-reference" href="../_images/dropout.png"><img alt="../_images/dropout.png" class="align-center" src="../_images/dropout.png" style="width: 60%;" />
 </a>
 <ul class="simple">
-<li><p><strong>Important</strong>: During testing/inference, dropout is turned off and all neurons are used. To keep the expected output the same in training and inference, the outputs of the remaining neurons are multiplied by <span class="math notranslate nohighlight">\(1/(1-p)\)</span> during training (this is what <code class="docutils literal notranslate"><span class="pre">nn.Dropout</span></code> in PyTorch does), so no scaling is needed at inference.</p></li>
+<li><p>At the test, dropout is turned off and all the neurons are used. In the training, the outputs of the remaining neurons are multiplied by <span class="math notranslate nohighlight">\(1/(1-p)\)</span>, so that the average of the output is the same in both.</p></li>
 </ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="n">dropout</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">dropout</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>  <span class="c1"># training: e.g. [2., 0., 0., 2., 2., 0., 2., 0.] (random)</span>
+
+<span class="n">dropout</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>     <span class="c1"># evaluation mode: dropout is turned off</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dropout</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>  <span class="c1"># [1., 1., 1., 1., 1., 1., 1., 1.]</span>
+</pre></div>
+</div>
 </section>
 <section id="batch-normalization">
 <h2>Batch Normalization<a class="headerlink" href="#batch-normalization" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Batch normalization is a technique to improve training stability and speed by normalizing the inputs to each layer.</p></li>
-<li><p><strong>Why do we need it?</strong></p>
-<ul>
-<li><p>During training, the distribution of each layer’s inputs changes as the weights are updated</p></li>
-<li><p>This makes training slower because each layer must constantly adapt to new distributions</p></li>
-<li><p>Batch normalization keeps the input distribution stable</p></li>
-</ul>
-</li>
-<li><p><strong>How it works (simple explanation)</strong>:</p>
-<ol class="arabic simple">
-<li><p>For each mini-batch, calculate the mean and variance of the activations</p></li>
-<li><p>Normalize the activations to have mean=0 and variance=1</p></li>
-<li><p>Scale and shift with learnable parameters <span class="math notranslate nohighlight">\(\gamma\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span></p></li>
-</ol>
-</li>
-<li><p>For a mini-batch of activations, it normalizes by:</p></li>
+<li><p>The batch normalization makes the training stable and fast, by normalizing the inputs of each layer.</p></li>
+<li><p>For each mini-batch, the values are normalized to have mean 0 and variance 1, and then scaled and shifted with the learnable parameters <span class="math notranslate nohighlight">\(\gamma\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span>:</p></li>
 </ul>
 <div class="math-wrapper amsmath docutils container">
 <div class="amsmath math notranslate nohighlight">
@@ -420,23 +423,18 @@ structured grid data, such as images.</p></li>
 y_i = \gamma \hat{x}_i + \beta
 \end{gather*}\]</div>
 </div>
-<p>where <span class="math notranslate nohighlight">\(\mu_B\)</span> and <span class="math notranslate nohighlight">\(\sigma_B^2\)</span> are the mean and variance of the mini-batch, and <span class="math notranslate nohighlight">\(\gamma\)</span>, <span class="math notranslate nohighlight">\(\beta\)</span> are learnable parameters.</p>
+<p>where <span class="math notranslate nohighlight">\(\mu_B\)</span> and <span class="math notranslate nohighlight">\(\sigma_B^2\)</span> are the mean and variance of the mini-batch.</p>
 <ul class="simple">
-<li><p><strong>Example</strong>: Imagine you have activations [100, 200, 150, 50] in a mini-batch</p>
-<ul>
-<li><p>Mean <span class="math notranslate nohighlight">\(\mu_B\)</span> = 125, Variance <span class="math notranslate nohighlight">\(\sigma_B^2\)</span> = 3125</p></li>
-<li><p>After normalization: [-0.45, 1.34, 0.45, -1.34] (approximately)</p></li>
-<li><p>The network then learns optimal <span class="math notranslate nohighlight">\(\gamma\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> to scale/shift these values</p></li>
+<li><p>For example, the values [100, 200, 150, 50] have the mean 125 and the variance 3125, so they become as follows (<span class="math notranslate nohighlight">\(\gamma = 1\)</span> and <span class="math notranslate nohighlight">\(\beta = 0\)</span> at first).</p></li>
 </ul>
-</li>
-<li><p>Benefits:</p>
-<ul>
-<li><p>Allows higher learning rates</p></li>
-<li><p>Reduces sensitivity to weight initialization</p></li>
-<li><p>Acts as a form of regularization</p></li>
-</ul>
-</li>
-</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+
+<span class="n">bn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BatchNorm1d</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># for images, nn.BatchNorm2d is used</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mf">100.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">200.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">150.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">50.0</span><span class="p">]])</span>  <span class="c1"># mini-batch of 4 data</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bn</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>            <span class="c1"># [[-0.4472], [1.3416], [0.4472], [-1.3416]]</span>
+</pre></div>
+</div>
 </section>
 <section id="exercise">
 <h2>Exercise<a class="headerlink" href="#exercise" title="Link to this heading">¶</a></h2>
@@ -460,23 +458,23 @@ y_i = \gamma \hat{x}_i + \beta
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="pytorch.html">
+          <a class="next-page" href="gan_basic.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">PyTorch Basics</div>
+                <div class="title">Generative Adversarial Networks (GAN) - Basics</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="neural_network.html">
+          <a class="prev-page" href="pytorch.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Neural networks</div>
+                <div class="title">PyTorch Basics</div>
                 
               </div>
             </a>

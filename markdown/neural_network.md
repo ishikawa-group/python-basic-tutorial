@@ -1,6 +1,6 @@
 # Neural networks
 * In this lecture, we will learn the basics of the neural network (NN).
-* The convolutional neural network (CNN) and some techniques for the training (dropout, batch normalization) are explained in the [next page](./neural_network_cnn.md).
+* The convolutional neural network (CNN) and some techniques for the training (dropout, batch normalization) are explained in [Convolutional neural networks](./neural_network_cnn.md).
 
 ## Perceptron
 * The perceptron is one of the simplest artificial neural network (ANN) architectures.
@@ -80,7 +80,7 @@ $$
 * The **backpropagation** is the algorithm that calculates the gradients of all the weights. It first calculates the gradients at the output layer. Then it uses them to calculate the gradients of the layer before it (with the chain rule of the derivative), and this is repeated until the input layer.
 * So, the calculation goes from the output to the input: the opposite direction to the forward calculation (the red arrows in the figure below).
 * This algorithm was published by D. E. Rumelhart et al. in 1986. It made the training of MLPs possible.
-* In PyTorch, the backpropagation is done by one line, `loss.backward()` (see the example at the end of this page).
+* In PyTorch, the backpropagation is done by one line, `loss.backward()` (see the example in [PyTorch](./pytorch.md)).
 
 ```{image} ../fig/backpropagation.png
 :width: 70%
@@ -127,55 +127,5 @@ $$
 
 * Here, $y_i$ is the actual class label (e.g. 0 or 1) obtained from the labeled data. $p(y_i)$ is the probability of that class, calculated from the model. When $p(y_i)$ is close to $y_i$, the BCE loss is small.
 
-## Example: the simplest neural network with PyTorch
-* The following is the simplest example of the training with PyTorch: **one neuron** learns the rule $y = 2x + 1$ from four data.
-* It can be executed by itself in a code cell of Google Colab. PyTorch is explained in detail in [PyTorch](./pytorch.md). Here, just see the flow of the training.
-
-```python
-import torch
-from torch import nn
-
-# Data: 4 pairs of the input x and the answer y (the rule is y = 2x + 1)
-x = torch.tensor([[1.0], [2.0], [3.0], [4.0]])
-y = torch.tensor([[3.0], [5.0], [7.0], [9.0]])
-
-# Model: one neuron (1 input, 1 output). It calculates w * x + b
-model = nn.Linear(1, 1)
-
-# Optimizer: it updates w and b of the model
-optimizer = torch.optim.SGD(model.parameters(), lr=0.05)
-
-# Training
-for step in range(500):
-    output = model(x)                  # 1. forward: calculate the output
-    loss = ((output - y) ** 2).mean()  # 2. loss: how far from the answer
-    optimizer.zero_grad()
-    loss.backward()                    # 3. backpropagation: calculate the gradients
-    optimizer.step()                   # 4. update w and b
-    if step % 100 == 0:
-        print(f"Step {step}: loss = {loss.item():.4f}")
-
-# Result
-print(f"w = {model.weight.item():.2f}, b = {model.bias.item():.2f}")
-```
-
-* What the code does:
-  - **Data**: `torch.tensor` makes a *tensor*, which is like the array of numpy. There are four data, and each of them has one number (so they are written as `[1.0]`, `[2.0]`, ...). The answers follow $y = 2x + 1$, but this rule is not given to the model.
-  - **Model**: `nn.Linear(1, 1)` is one neuron with 1 input and 1 output. It calculates $wx + b$ ($w$: weight, $b$: bias). No activation function is used here. At first, $w$ and $b$ are random numbers.
-  - **Optimizer**: it updates $w$ and $b$ of the model. `SGD` is the gradient descent, and `lr` is the learning rate $\eta$.
-  - **Training**: the four numbered lines are the four steps explained in [Backpropagation](#backpropagation). They are repeated 500 times. The loss is the MSE loss explained above: the average of (output − answer)². `optimizer.zero_grad()` clears the gradients of the previous step.
-  - `.item()` gets the number in a tensor.
-* The following is printed.
-
-```
-Step 0: loss = 44.8122
-Step 100: loss = 0.0026
-Step 200: loss = 0.0001
-Step 300: loss = 0.0000
-Step 400: loss = 0.0000
-w = 2.00, b = 1.00
-```
-
-* The loss becomes smaller, and the neuron finds $w = 2$ and $b = 1$ only from the data. This is the training.
-* The values of the loss are different each time, because $w$ and $b$ start from random numbers. The result ($w = 2$, $b = 1$) is the same.
-* A real neural network has many neurons and layers, but the flow of the training is the same. The GAN and the Transformer in the later pages are also trained with these four steps, with larger models and data.
+## Next step
+* In the [next page](./pytorch.md), we train the simplest neural network (one neuron) with PyTorch, following the four steps of [Backpropagation](#backpropagation).
