@@ -1,44 +1,44 @@
 # List, tuple and dict
-* *list* and *tuple* are popular types in Python to treat a set of variables.
+* *list* and *tuple* are popular types in Python. They treat a set of variables together.
 
 ## list
-* A set of variables can be stored in *list*.
+* A set of variables can be stored in a *list*.
   ```python
   float_list  = [1, 2, 3]
   string_list = ["A", "B", "Three"]
   ```
-* The elements in the list can be accessed with *index*.
+* Each element in the list can be accessed with its *index*.
   ```python
   float_list[0]  # => 1
   float_list[0] = 0  # replacing the element
   ```
-* Note that, **in Python, the index starts with zero (not one)**; list[0] is the first element and list[1] is the second element.
-* You can obtain the length of the list with `len` function.
+* Note that **in Python, the index starts with zero (not one)**: `list[0]` is the first element and `list[1]` is the second element.
+* You can get the length of the list with the `len` function.
   ```python
   a = [1, 2, 3]
   len(a)
   ```
-* You can combine lists as
+* You can combine lists with `+`, as
   ```python
   [0, 1, 2] + [3, 4]  # => [0, 1, 2, 3, 4]
   ```
-* Multiplication is also possible
+* Multiplication is also possible. It repeats the list.
   ```python
   a = [0] * 10  # => [0, 0, 0, ..., 0]
   ```
-* You can append an element with `append`
+* `append` adds an element to the end of the list.
   ```python
   a = [0, 1]
   a.append(2)
   a  # => [0, 1, 2]
   ```
-* remove
+* `remove` deletes an element from the list.
   ```python
   a = [0, 1]
   a.remove(0)
   print(a)
   ```
-* extend
+* `extend` adds another list to the list itself. With `+`, you need to store the result in a different list.
   ```python
   a = [0, 1]
   b = [2, 3]
@@ -49,8 +49,8 @@
   ```
 
 ### Index slicing
-* You can access the index of the list as follows: `x[start=0 : stop=size : step=1]`
-* This is called *slicing*, and in the script you do like
+* You can take a part of the list as follows: `x[start=0 : stop=size : step=1]` (the values shown are the defaults).
+* This is called *slicing*. In the script, you write it like
   ```python
   a = [1]*10
   print(a[:])    # all elements
@@ -60,18 +60,18 @@
   ```
 
 ## Tuple
-* *Tuple* is similar to a list, but different way of treating a data set.
+* A *tuple* is similar to a list, but it treats a data set in a different way.
   ```python
   a = (0, 1, 2)
   ```
-* The biggest difference is that **you cannot replace the element in a tuple afterward**.
+* The biggest difference is that **you cannot replace an element in a tuple afterward**.
   ```python
   a = (0, 1, 2)
   a[0] = 10  # => error
   ```
 
 ## set
-* `set` is a collection of unique elements (no duplicates).
+* A `set` is a collection of unique elements (no duplicates).
   ```python
   s = {1, 2, 3}
   s = {"apple", "banana", "orange"}
@@ -82,7 +82,7 @@
   if "apple" in fruits:
       print("Found!")
   ```
-* Sets are useful for fast membership checking:
+* So sets are useful for fast membership checking:
   ```python
   valid_extensions = {".png", ".jpg", ".jpeg"}
   ext = ".png"
@@ -91,17 +91,17 @@
   ```
 
 ## dict
-* `dict` is a special type that allows making *key* and *value* pair.
-* key and value is separated with colon (`:`).
+* A `dict` is a special type that stores pairs of a *key* and a *value*.
+* The key and the value are separated with a colon (`:`).
   ```python
   d = {"Apple": 100}
   ```
-* Here "Apple" is key and 100 is value. You can access the value by specifying the key.
+* Here "Apple" is the key and 100 is the value. You can access the value by specifying the key.
   ```python
   d = {"Apple": 100, "Orange": 120}
   print(d["Orange"])
   ```
-* You can add the key-value pair to the dict by `|` or `update` function.
+* You can add a key-value pair to the dict with `|` or the `update` function.
   ```python
   a = {"Apple": 100}
   b = {"Banana": 200}
@@ -114,7 +114,7 @@
   d.update({"Banana": 200})
   print(d)
   ```
-* To loop over dict,
+* To loop over a dict, use `items`. It gives the key and the value of each pair.
   ```python
   d = {"Apple": 120, "Orange": 110, "Banana": 200}
   for i, j in d.items():

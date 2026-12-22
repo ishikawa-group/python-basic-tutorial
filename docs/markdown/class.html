@@ -266,26 +266,26 @@
 <h1>Class in python<a class="headerlink" href="#class-in-python" title="Link to this heading">¶</a></h1>
 <section id="object-oriented-programming-in-python">
 <h2>Object-oriented programming in Python<a class="headerlink" href="#object-oriented-programming-in-python" title="Link to this heading">¶</a></h2>
-<p>In non-object-oriented programming, the function to treat some data is independent from the data structure. For example, the multiplication of scalar, vector, and matrix is all different procedures.</p>
 <ul class="simple">
-<li><p>Therefore you have to write functions for each; <code class="docutils literal notranslate"><span class="pre">multiply_scaler</span></code>, <code class="docutils literal notranslate"><span class="pre">multiply_vector</span></code>, and <code class="docutils literal notranslate"><span class="pre">multiply_matrix</span></code>, for example.</p></li>
-<li><p>In object-oriented programming, the function to treat the data (object) is defined with the data itself; <em>object is first, and its function should belong to it</em>.
-Usually, objected-oriented programming has some merits, for example, it is easier to read, and more robust to error (wrong coding).</p></li>
+<li><p>In non-object-oriented programming, a function that treats some data is independent of the data structure. For example, the multiplications of a scalar, a vector, and a matrix are all different procedures.</p></li>
+<li><p>Therefore, you have to write a function for each of them: <code class="docutils literal notranslate"><span class="pre">multiply_scaler</span></code>, <code class="docutils literal notranslate"><span class="pre">multiply_vector</span></code>, and <code class="docutils literal notranslate"><span class="pre">multiply_matrix</span></code>, for example.</p></li>
+<li><p>In object-oriented programming, the function that treats the data (object) is defined together with the data itself: <em>the object comes first, and its functions belong to it</em>.</p></li>
+<li><p>Object-oriented programming usually has some merits. For example, the code is easier to read, and more robust to errors (wrong coding).</p></li>
 </ul>
 </section>
 <section id="class">
 <h2>Class<a class="headerlink" href="#class" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Class is a template for an object. You need to define <em>data structure</em> and functions.</p></li>
-<li><p>Data structure or variables belonging to a class is called <em>attribute</em>. Functions are usually called <em>methods</em>.</p></li>
-<li><p>If you define a class and make some object in the main routine, it is called <em>instantiation</em>.</p></li>
+<li><p>A class is a template for an object. In a class, you define the <em>data structure</em> and the functions.</p></li>
+<li><p>The data or variables belonging to a class are called <em>attributes</em>. The functions are usually called <em>methods</em>.</p></li>
+<li><p>Making an object from a class in the main routine is called <em>instantiation</em>, and the object is called an <em>instance</em>.</p></li>
 </ul>
 </section>
 <hr class="docutils" />
 <section id="defining-a-class-in-python">
 <h2>Defining a class in Python<a class="headerlink" href="#defining-a-class-in-python" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>Basics:</p>
+<li><p>A basic class is defined as follows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SimpleData</span><span class="p">:</span>
     <span class="n">a</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">b</span> <span class="o">=</span> <span class="mi">0</span>
@@ -300,17 +300,17 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 </pre></div>
 </div>
 </li>
-<li><p>Class needs <em>at least one argument</em>, so <code class="docutils literal notranslate"><span class="pre">self</span></code> is used for this purpose. It specifies the instance itself, and <em>should be always included</em>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">sum</span></code> and <code class="docutils literal notranslate"><span class="pre">set</span></code> are methods belonging to <code class="docutils literal notranslate"><span class="pre">SimpleData</span></code>.</p></li>
-<li><p>In <code class="docutils literal notranslate"><span class="pre">set</span></code>, <em>instance variables</em> a and b are set.</p></li>
-<li><p>You can call the above class in the main routine, as</p>
+<li><p>Class needs <em>at least one argument</em>, and <code class="docutils literal notranslate"><span class="pre">self</span></code> is used for this purpose. It means the instance itself, and <em>should always be included</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sum</span></code> and <code class="docutils literal notranslate"><span class="pre">set</span></code> are the methods belonging to <code class="docutils literal notranslate"><span class="pre">SimpleData</span></code>.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">set</span></code>, the <em>instance variables</em> <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> are set.</p></li>
+<li><p>You can use the above class in the main routine, as</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data1</span> <span class="o">=</span> <span class="n">SimpleData</span><span class="p">()</span>
 <span class="n">data1</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">data1</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </pre></div>
 </div>
 </li>
-<li><p>You can access the variables belonging to the object by <code class="docutils literal notranslate"><span class="pre">.</span></code> (dot). This is called an <em>instance variable</em>.</p>
+<li><p>You can access a variable belonging to the object with <code class="docutils literal notranslate"><span class="pre">.</span></code> (dot). Such a variable is called an <em>instance variable</em>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a1</span> <span class="o">=</span> <span class="n">data1</span><span class="o">.</span><span class="n">a</span>
 <span class="n">b1</span> <span class="o">=</span> <span class="n">data1</span><span class="o">.</span><span class="n">b</span>
 </pre></div>
@@ -322,7 +322,7 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 <h2>special methods<a class="headerlink" href="#special-methods" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Special methods (also called <strong>magic methods</strong> or <strong>dunder methods</strong>) are methods with double underscores (<code class="docutils literal notranslate"><span class="pre">__</span></code>) at the beginning and end of their names.</p></li>
-<li><p>These methods allow your custom classes to work with Python’s built-in functions and operators.</p></li>
+<li><p>These methods allow your own classes to work with Python’s built-in functions and operators.</p></li>
 <li><p>For example:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">__len__</span></code> allows <code class="docutils literal notranslate"><span class="pre">len(your_object)</span></code> to work</p></li>
@@ -332,7 +332,7 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 </li>
 <li><p><strong>Why do we need to define them ourselves?</strong></p>
 <ul>
-<li><p>Python doesn’t know how to apply built-in operations to your custom class by default.</p></li>
+<li><p>By default, Python doesn’t know how to apply the built-in operations to your own class.</p></li>
 <li><p>By defining special methods, you tell Python how your class should behave with standard operations.</p></li>
 <li><p>This makes your objects more intuitive and “Pythonic” to use.</p></li>
 </ul>
@@ -342,7 +342,7 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 <li><p><code class="docutils literal notranslate"><span class="pre">__init__</span></code></p></li>
 </ol>
 <ul>
-<li><p>This is called <em>constructor</em>, which is the special method called when the class is instantiated. It should be written like</p>
+<li><p>This is called the <em>constructor</em>. It is the special method that is called when the class is instantiated. It is written like</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">b</span> <span class="o">=</span> <span class="mi">0</span>
@@ -390,7 +390,7 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 <li><p><code class="docutils literal notranslate"><span class="pre">__getitem__</span></code></p></li>
 </ol>
 <ul>
-<li><p>This is called when accessing elements with <code class="docutils literal notranslate"><span class="pre">[]</span></code> (indexing).</p>
+<li><p>This is called when you access an element with <code class="docutils literal notranslate"><span class="pre">[]</span></code> (indexing).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">MyList</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>
@@ -454,7 +454,7 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 <li><p>The child class can add new features or override existing ones</p></li>
 </ul>
 </li>
-<li><p>Now consider making a class for a soccer player and a baseball player.</p>
+<li><p>As an example, let’s make classes for a soccer player and a baseball player.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">SoccerPlayer</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
@@ -479,8 +479,8 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 </pre></div>
 </div>
 </li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">self_introduce</span></code> method is common to two classes, so we would like to omit to write it twice.</p></li>
-<li><p>To do this, let’s define <code class="docutils literal notranslate"><span class="pre">Person</span></code> class, and consider <code class="docutils literal notranslate"><span class="pre">SoccerPlayer</span></code> and <code class="docutils literal notranslate"><span class="pre">BaseballPlayer</span></code> inherit the nature of <code class="docutils literal notranslate"><span class="pre">Person</span></code> class. This is called <strong>inheritance</strong>.</p>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">self_introduce</span></code> method is common to the two classes, so we do not want to write it twice.</p></li>
+<li><p>To do this, let’s define a <code class="docutils literal notranslate"><span class="pre">Person</span></code> class, and let <code class="docutils literal notranslate"><span class="pre">SoccerPlayer</span></code> and <code class="docutils literal notranslate"><span class="pre">BaseballPlayer</span></code> inherit from it. This is the <strong>inheritance</strong> explained above.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Person</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
@@ -508,7 +508,7 @@ Usually, objected-oriented programming has some merits, for example, it is easie
 </pre></div>
 </div>
 </li>
-<li><p>You can add some attributes specialized to the child class by calling <code class="docutils literal notranslate"><span class="pre">super().__init__()</span></code> in <code class="docutils literal notranslate"><span class="pre">__init__</span></code>.</p>
+<li><p>A child class can also have its own attributes. To add them, call <code class="docutils literal notranslate"><span class="pre">super().__init__()</span></code> in <code class="docutils literal notranslate"><span class="pre">__init__</span></code> of the child class.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># Person class is the same as above</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">SoccerPlayer</span><span class="p">(</span><span class="n">Person</span><span class="p">):</span>

@@ -5,13 +5,13 @@
 * GAN (Generative Adversarial Network) is a type of neural network that can **generate new images**. Unlike normal neural networks that classify or predict, GANs create something new.
 * GAN consists of two neural networks that compete against each other:
 
-1. **Generator** - The "artist" that creates fake images
-2. **Discriminator** - The "critic" that judges if an image is real or fake
+1. **Generator**: it is the "artist" that creates fake images.
+2. **Discriminator**: it is the "critic" that judges if an image is real or fake.
 
-* Think of it like a game:
-  - The Generator tries to create images good enough to fool the Discriminator
-  - The Discriminator tries to get better at catching fakes
-  - As they compete, both improve - and the Generator learns to create realistic images.
+* It is like a game between the two.
+  - The Generator tries to create images that are good enough to fool the Discriminator.
+  - The Discriminator tries to become better at finding the fake images.
+  - As they compete, both become better, and the Generator learns to create realistic images.
 
 ```{image} ../fig/gan.png
 :width: 60%
@@ -19,7 +19,7 @@
 ```
 
 ## Example: MNIST Handwritten Digits
-* A classic example of GAN is generating handwritten digit images. The MNIST dataset contains 60,000 images of 
+* A well-known example of GAN is the generation of handwritten digit images. The MNIST dataset contains 60,000 images of 
 handwritten digits (0-9).
 
 ```{image} ../fig/mnist.png

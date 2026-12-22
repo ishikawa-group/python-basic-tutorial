@@ -1,15 +1,15 @@
 # Making a plot in Python
-* In this lecture, we will learn how to make a plot with Python, using the *Matplotlib* library.
-* *Matplotlib* is the scientific plotting library in Python. It provides functions for making visualizations such as line charts, histograms, scatter plots, and so on.
+* In this lecture, we learn how to make a plot with Python, using the *Matplotlib* library.
+* *Matplotlib* is the scientific plotting library in Python. It provides functions to make line charts, histograms, scatter plots, and so on.
 
 ## matplotlib
-* loading the library
+* First, load the library.
   ```python
   import matplotlib.pyplot as plt
   ```
 
 ### Basic line plot
-* Here is the basic usage of matplotlib.
+* Here is the basic usage of matplotlib. It makes a line plot.
   ```python
   import matplotlib.pyplot as plt
   import numpy as np
@@ -22,7 +22,7 @@
   plt.ylabel("f = cos(x)")
   plt.show()
   ```
-* Do not forget to call `show` function. Otherwise, plot is made but not shown.
+* Do not forget to call the `show` function. Otherwise, the plot is made but not shown.
 
 ### Scatter plot
 * By changing `plot` to `scatter`, you can make a scatter plot.
@@ -40,21 +40,21 @@
   ```
 
 ### Setting limits
-* The range of plotting can be set as follows.
+* The range of the plot can be set as follows.
   ```python
   plt.xlim([-2, 2])
   plt.ylim([0, 10])
   ```
 
 ### Setting labels
-* x- and y-axis labels are set as follows.
+* The labels of the x- and y-axes are set as follows.
   ```python
   plt.xlabel("xlabel")
   plt.ylabel("ylabel")
   ```
 
 ### Setting ticks
-* Ticks can be set as follows.
+* The ticks can be set as follows.
   ```python
   plt.xticks(np.arange(0, 2+0.1, 0.5))
   ```
@@ -74,9 +74,9 @@
 
 ## Figure and Axes
 * In matplotlib, there are two ways to make plots.
-* One is use `plt.plot()`, which is shown above. This is in similar way to MATLAB (actually MATplotlib means MATLAB-like plot library).
-* Another way to plot is use `Figure` and `Axes` objects. `Figure` controls the figure part, and `Axes` controls the axes part of each figure.
-* This is more advanced, but I recommend to use it because it enables finer control of the figure.
+* One way is to use `plt.plot()`, which is shown above. This way is similar to MATLAB (actually, MATplotlib means MATLAB-like plot library).
+* The other way is to use the `Figure` and `Axes` objects. `Figure` controls the figure part, and `Axes` controls the axes part of each figure.
+* This way is more advanced, but I recommend using it because it gives finer control of the figure.
 
 ### Example
 ```python

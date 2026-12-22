@@ -1,8 +1,8 @@
 # If, for, and while
-* There are some control statements in Python.
+* Python has some control statements, such as `if`, `for`, and `while`.
 
 ## if statement
-* `if` statement can be written as follows
+* An `if` statement is written as follows.
   ```python
   a = 3
   if a > 0:
@@ -10,7 +10,7 @@
   else:
       print("a is smaller than zero")
   ```
-* You can use `elif` statement to add the conditions, as
+* You can add more conditions with the `elif` statement, as
   ```python
   a = 0
   if a > 0:
@@ -22,19 +22,19 @@
   ```
 
 ## for statement
-* In Python, the code block is expressed by *indent*.
-* Either `tab` or `spaces` are OK for indent but **do not mix them**.
-* `for` statement can be written as follows:
+* In Python, a code block is expressed by the *indent*.
+* Both `tab` and `spaces` are OK for the indent, but **do not mix them**.
+* A `for` statement is written as follows:
   ```python
   for i in [0, 1, 2]:
       print(i)
   ```
-* `range` function is useful when using `for` statement.
+* The `range` function is useful in a `for` statement.
   ```python
   for i in range(10):
       print(i)
   ```
-* You can access the index and the value of the list with `enumerate` function.
+* With the `enumerate` function, you can get both the index and the value of each element of the list.
   ```python
   a = [0, 1, 2]
   for i, val in enumerate(a):
@@ -56,7 +56,7 @@
   ```
 
 ## continue, break; the loop control
-* If you want to skip the loop at some condition, you can use `continue` statement.
+* If you want to skip one step of the loop at some condition, use the `continue` statement.
   ```python
   for i in range(10):
       if i == 5:
@@ -64,8 +64,8 @@
       else:
           print(i)
   ```
-* The `for` loop goes to the next step when it finds `continue`. So rest of the part is not executed.
-* If you want to end the loop at some condition, you can use `break` statement.
+* When the `for` loop finds `continue`, it goes to the next step. So the rest of the code block is not executed.
+* If you want to end the loop at some condition, use the `break` statement.
   ```python
   for i in range(10):
       if i == 5:
@@ -73,10 +73,10 @@
       else:
           print(i)
   ```
-* In this way, the loop after finding `i == 5` is not executed.
+* In this way, the loop ends when `i == 5`, and the steps after it are not executed.
 
 ## while statement
-* `while` statement repeats the code block while the condition is true.
+* A `while` statement repeats the code block while the condition is true.
   ```python
   i = 0
   while i < 3:

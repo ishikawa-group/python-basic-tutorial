@@ -1,5 +1,5 @@
 # Printing
-* You can print variables etc. with `print` function. There are several ways to do printing.
+* You can print variables and other values with the `print` function. There are several ways to print.
   ```python
   name = "John"
   age = 20
@@ -9,8 +9,8 @@
   print("Hello my name is {0:s}. My age is {1:d}.".format(name, age))
   print(f"Hello my name is {name:s}. My age is {age:d}.")
   ```
-* By using `format`, you can make a detailed print.
-* `f"..."` is the simplified way for `"...".format`.
+* With `format`, you can control the details of the printing.
+* `f"..."` (called the f-string) is a simpler way to write `"...".format`. The following symbols specify the type.
 
 | symbol | type        |
 | ------ | ----------- |

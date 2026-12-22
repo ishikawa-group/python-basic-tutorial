@@ -1,7 +1,7 @@
 # PyTorch Basics
 * PyTorch is a deep learning library developed by Meta (Facebook).
-* It provides tensors (like NumPy arrays but with GPU support).
-* It also supports automatic differentiation for building neural networks.
+* It provides tensors, which are like NumPy arrays but can also be used on GPU.
+* It also calculates the gradients automatically (automatic differentiation), which is needed to train neural networks.
 * In this page, we first train the simplest neural network. After that, the functions of PyTorch used in the later pages are explained one by one.
 
 ## First example: training one neuron
@@ -54,7 +54,7 @@ w = 2.00, b = 1.00
 ### Data: tensor
 * `torch.tensor` makes a *tensor*: a multi-dimensional array like the array of NumPy. It is used for the data and the weights of the model.
 * In the example, there are four data, and each of them has one number (so they are written as `[1.0]`, `[2.0]`, ...). The answers follow $y = 2x + 1$, but this rule is not given to the model.
-* Two basics you will see all the time are `shape` (size) and `dtype` (type).
+* A tensor has `shape` (its size) and `dtype` (the type of its values). You will see these two very often.
 
 ```python
 import torch
@@ -105,7 +105,7 @@ model = nn.Linear(2, 1).to(device)   # a small model, as an example
 ```
 
 ## nn.Module (defining models)
-* Neural networks are defined as classes that inherit from `nn.Module`.
+* A neural network is defined as a class that inherits from `nn.Module`. The layers are made in `__init__`, and the calculation is written in `forward`.
 
 ```python
 import torch
@@ -131,7 +131,7 @@ print(y.shape)          # -> torch.Size([4, 1])
 ```
 
 ## nn.Sequential
-* For simple networks, you can use `nn.Sequential` to stack layers.
+* For a simple network, you can use `nn.Sequential` instead of a class. It applies the layers in the written order.
 
 ```python
 from torch import nn
@@ -185,10 +185,10 @@ print(l1_loss(fake, real))             # tensor(0.1000) = (0.1 + 0.2 + 0.0) / 3
 ```
 
 ## DataLoader
-* `DataLoader` turns a `Dataset` into an iterator of **mini-batches**.
-* Use `batch_size` to control batch size and `shuffle=True` for training.
+* `DataLoader` divides the data (a `Dataset`) into small groups called **mini-batches**, and gives them one by one in a `for` loop.
+* `batch_size` is the number of data in one mini-batch. `shuffle=True` changes the order of the data randomly, and it is used for the training.
 
-* Very small example:
+* The following is a very small example.
 
 ```python
 import torch
@@ -206,7 +206,7 @@ for batch_x, batch_y in loader:
 ```
 
 ## torch.no_grad()
-* Disable gradient computation during inference (saves memory).
+* Inside `with torch.no_grad():`, the gradients are not calculated, which saves memory. It is used for the inference: when the model is only used and not trained.
 
 ```python
 import torch
@@ -228,9 +228,9 @@ model.train()  # Set model back to training mode
 
 ## Running the scripts of the following pages
 * The pages [GAN basics](./gan_basic.md), [GAN advanced](./gan_advanced.md) and [Transformer](./transformer.md) make a program **step by step**. The first script (e.g. `mnist_gan00.py`) is a **skeleton**: only the flow of the program is written, as comments. The script of each step (`mnist_gan01.py`, `mnist_gan02.py`, ...) is the previous script with some code added or changed. Each script can be executed by itself.
-* Only this part is shown in the pages. It does not work when only it is pasted into a code cell, so execute the whole script with `%run`. (The small examples in the pages can be executed by themselves.)
+* In the pages, only the added or changed part is shown. This part alone does not work when it is pasted into a code cell, so execute the whole script with `%run`. (The small examples in the pages can be executed by themselves.)
 * The first scripts end with a short part named `Check`, which shows the result of that step. The next step replaces it.
-* In Google Colab:
+* In Google Colab, do as follows.
   - To use GPU, choose the GPU runtime **before** downloading the repository (see [Environment setup](./setup.md)). Changing the runtime later deletes the downloaded files.
   - Download the repository once, move to the directory of the page (`gan` or `transformer`), and execute the scripts:
     ```

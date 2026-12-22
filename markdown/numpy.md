@@ -1,16 +1,16 @@
 # Numpy
 ## numpy
 * NumPy is one of the fundamental packages for scientific computing in Python.
-* It contains functionality for multi-dimensional arrays, and also mathematical functions such as linear algebra operations, the Fourier transform, and pseudo-random number generators.
-* Usually, numerical calculations in your code will be faster if you use numpy.
+* It provides multi-dimensional arrays, and also mathematical functions such as linear algebra operations, the Fourier transform, and pseudo-random number generators.
+* Usually, the numerical calculations in your code become faster if you use numpy.
 
-* loading library
+* First, load the library.
   ```python
   import numpy as np
   ```
-* `as np` is not mandatory but often used.
+* `as np` is not mandatory, but it is often used.
 
-* Using numpy array
+* Then you can use the numpy array. For example, the following makes an array of two zeros.
   ```python
   import numpy as np
   a = np.zeros(2)
@@ -18,7 +18,7 @@
   ```
 
 ### convert list to numpy array
-* numpy array can be made by defining the list first, as
+* A numpy array can also be made from a list. Define the list first, and then convert it with `np.array`.
   ```python
   import numpy as np
   a = [1, 2, 3, 4, 5]
@@ -28,24 +28,24 @@
   ```
 
 ### Array Creation
-* `numpy.zeros(n)`: array with n zeros.
-* `numpy.ones(n)`: array with n ones.
-* `np.arange(n)`: sequence of numbers with n elements.
+* `numpy.zeros(n)` makes an array with n zeros.
+* `numpy.ones(n)` makes an array with n ones.
+* `np.arange(n)` makes a sequence of numbers with n elements.
 
 #### Linear spacing
-* You can have an uniformly-distributed numbers by `linspace` function.
+* You can get evenly spaced numbers with the `linspace` function.
   ```python
   import numpy as np
   x = np.linspace(-10, 10, 100)  # start, end, number of points
   ```
 
 ### Random Number Generation
-* `numpy.random.rand()`: generate random numbers from a uniform distribution.
-* `numpy.random.randn()`: generate random numbers from a normal distribution.
-* `numpy.random.randint()`: generate random integers.
+* `numpy.random.rand()` generates random numbers from a uniform distribution.
+* `numpy.random.randn()` generates random numbers from a normal distribution.
+* `numpy.random.randint()` generates random integers.
 
 ### Mathematical functions
-* Several functions are available in numpy.
+* Several mathematical functions are available in numpy.
     * `numpy.sin()`: sine function
     * `numpy.cos()`: cosine function
     * `numpy.exp()`: exponential
@@ -54,8 +54,8 @@
     * `numpy.pi`: $\pi = 3.141592...$
 
 ### maximum and minimum
-* Maximum and minimum values in an array can be easily found by `numpy.max` and `numpy.min` functions.
-* The max/min argument i.e. the index corresponding to the max/min value is obtained by `numpy.argmax` and `numpy.argmin` functions.
+* The maximum and minimum values in an array are easily found with the `numpy.max` and `numpy.min` functions.
+* The index of the maximum or minimum value (called the max/min argument) is obtained with the `numpy.argmax` and `numpy.argmin` functions.
   ```python
   import numpy as np
   a = [1, 2, 4, 2, 1]

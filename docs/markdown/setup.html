@@ -274,40 +274,40 @@
 <ul class="simple">
 <li><p>Google Colab is a free, cloud-based platform where you can write and run Python code using Jupyter notebooks.</p></li>
 <li><p>Python and major libraries (NumPy, Matplotlib, PyTorch, etc.) are already installed.</p></li>
-<li><p>You can use expensive GPUs (graphical processing unit) with Google Colab for free (with some limitations).</p></li>
-<li><p>What you need is a Google Account and a web browser.</p></li>
+<li><p>You can use expensive GPUs (graphics processing units) in Google Colab for free, with some limitations.</p></li>
+<li><p>You only need a Google Account and a web browser.</p></li>
 </ul>
 <section id="setup">
 <h3>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h3>
 <ol class="arabic">
-<li><p>Sign in with your Google Account (make it if you don’t have one).</p></li>
-<li><p>Go to Google Colaboratory page in your web browser.</p>
+<li><p>Sign in with your Google Account (make one if you don’t have it).</p></li>
+<li><p>Go to the Google Colaboratory page in your web browser.</p>
 <ul class="simple">
 <li><p><a class="reference external" href="https://colab.research.google.com/">https://colab.research.google.com/</a></p></li>
 </ul>
 </li>
-<li><p>Create a New Notebook</p>
+<li><p>Create a new notebook.</p>
 <ul class="simple">
-<li><p>“File(ファイル)” –&gt; “New Notebook(ノートブックを新規作成)” to start a new Python notebook.</p></li>
+<li><p>Choose “File(ファイル)” –&gt; “New Notebook(ノートブックを新規作成)” to start a new Python notebook.</p></li>
 </ul>
 </li>
-<li><p>Use the Notebook</p>
+<li><p>Use the notebook.</p>
 <ul>
-<li><p>“+Code(コード)” will insert the code cell in your notebook.</p></li>
-<li><p>In a code cell, you can input Python code. For example,</p>
+<li><p>“+Code(コード)” inserts a code cell in your notebook.</p></li>
+<li><p>In a code cell, you can write Python code. For example,</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">"Hello, world!"</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p>With “&gt;” button (or Shift + Enter), the code will be executed, and the result is shown below the cell.</p></li>
-<li><p>Variables are kept between the cells, so you can use the variable defined in the previous cell.</p></li>
+<li><p>When you click the “&gt;” button (or press Shift + Enter), the code is executed, and the result is shown below the cell.</p></li>
+<li><p>Variables are kept between the cells, so you can use a variable defined in a previous cell.</p></li>
 </ul>
 </li>
-<li><p>Saving and Sharing</p>
+<li><p>Save and share the notebook.</p>
 <ul class="simple">
-<li><p>The notebook is saved to your Google Drive: “My Drive(マイドライブ)” –&gt; “Colab Notebooks” (by default).</p></li>
-<li><p>“File” –&gt; “Save” will save your notebook immediately.</p></li>
-<li><p>“File” –&gt; “Download(ダウンロード)” will download the notebook (.ipynb) to your computer.</p></li>
+<li><p>By default, the notebook is saved to your Google Drive: “My Drive(マイドライブ)” –&gt; “Colab Notebooks”.</p></li>
+<li><p>“File” –&gt; “Save” saves your notebook immediately.</p></li>
+<li><p>“File” –&gt; “Download(ダウンロード)” downloads the notebook (.ipynb) to your computer.</p></li>
 </ul>
 </li>
 </ol>
@@ -315,11 +315,11 @@
 <section id="files">
 <h3>Files<a class="headerlink" href="#files" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>Click the folder button in the left panel then the files in Google Colab are shown.</p></li>
-<li><p>You can upload the files from your computer by drag and drop there.</p></li>
-<li><p>You can directly edit the Python script (.py) file in Google Colab; click the .py file from the directory tree.</p></li>
+<li><p>Click the folder button in the left panel. Then the files in Google Colab are shown.</p></li>
+<li><p>You can upload files from your computer by drag and drop to this panel.</p></li>
+<li><p>You can also edit a Python script (.py) file directly in Google Colab: click the .py file in the directory tree.</p></li>
 <li><p><strong>The files in Google Colab are deleted when the runtime is disconnected.</strong> Download the files you need to your computer, or save them to Google Drive.</p></li>
-<li><p>To use the files in your Google Drive, do the following in a code cell. Your Google Drive is then seen in <code class="docutils literal notranslate"><span class="pre">/content/drive/MyDrive</span></code>.</p>
+<li><p>To use the files in your Google Drive, run the following in a code cell. Then your Google Drive appears at <code class="docutils literal notranslate"><span class="pre">/content/drive/MyDrive</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">google.colab</span><span class="w"> </span><span class="kn">import</span> <span class="n">drive</span>
 <span class="n">drive</span><span class="o">.</span><span class="n">mount</span><span class="p">(</span><span class="s2">"/content/drive"</span><span class="p">)</span>
 </pre></div>
@@ -330,15 +330,15 @@
 <section id="notebook-specific-grammar">
 <h3>Notebook-specific grammar<a class="headerlink" href="#notebook-specific-grammar" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Putting <code class="docutils literal notranslate"><span class="pre">!</span></code> indicates the <em>shell command</em>.</p>
+<li><p>A line starting with <code class="docutils literal notranslate"><span class="pre">!</span></code> is a <em>shell command</em>.</p>
 <ul>
-<li><p>e.g. <code class="docutils literal notranslate"><span class="pre">!ls</span></code> shows the files, and <code class="docutils literal notranslate"><span class="pre">!pip</span> <span class="pre">install</span> <span class="pre">numpy</span></code> installs a library.</p></li>
+<li><p>For example, <code class="docutils literal notranslate"><span class="pre">!ls</span></code> shows the files, and <code class="docutils literal notranslate"><span class="pre">!pip</span> <span class="pre">install</span> <span class="pre">numpy</span></code> installs a library.</p></li>
 </ul>
 </li>
-<li><p>Putting <code class="docutils literal notranslate"><span class="pre">%</span></code> indicates the <em>magic command</em>.</p>
+<li><p>A line starting with <code class="docutils literal notranslate"><span class="pre">%</span></code> is a <em>magic command</em>.</p>
 <ul>
-<li><p>e.g. To change the directory, specify <code class="docutils literal notranslate"><span class="pre">%cd</span></code> (not <code class="docutils literal notranslate"><span class="pre">!cd</span></code> because it generates new shell).</p></li>
-<li><p>e.g. To execute a Python script (.py) file, specify <code class="docutils literal notranslate"><span class="pre">%run</span></code> like <code class="docutils literal notranslate"><span class="pre">%run</span> <span class="pre">test.py</span></code>.</p></li>
+<li><p>For example, use <code class="docutils literal notranslate"><span class="pre">%cd</span></code> to change the directory (not <code class="docutils literal notranslate"><span class="pre">!cd</span></code>, because <code class="docutils literal notranslate"><span class="pre">!</span></code> starts a new shell).</p></li>
+<li><p>To execute a Python script (.py) file, use <code class="docutils literal notranslate"><span class="pre">%run</span></code>, like <code class="docutils literal notranslate"><span class="pre">%run</span> <span class="pre">test.py</span></code>.</p></li>
 </ul>
 </li>
 </ul>
@@ -346,9 +346,9 @@
 <section id="using-gpu">
 <h3>Using GPU<a class="headerlink" href="#using-gpu" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
-<li><p>“Runtime(ランタイム)” tab.</p></li>
-<li><p>“Change runtime type(ランタイムのタイプを変更)”.</p></li>
-<li><p>Choose GPU you want, and save.</p></li>
+<li><p>Open the “Runtime(ランタイム)” tab.</p></li>
+<li><p>Choose “Change runtime type(ランタイムのタイプを変更)”.</p></li>
+<li><p>Choose the GPU you want, and save.</p></li>
 </ol>
 <ul>
 <li><p>You can check whether the GPU is available as follows (PyTorch is explained later).</p>
@@ -363,65 +363,65 @@
 <section id="limitations">
 <h3>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>The runtime is disconnected when you don’t use it for a while, or when it is used for a long time (about 12 hours at most in the free version).</p></li>
-<li><p>The time you can use the GPU is limited in the free version.</p></li>
+<li><p>The runtime is disconnected when you don’t use it for a while, or when you use it for a long time (about 12 hours at most in the free version).</p></li>
+<li><p>In the free version, the time you can use the GPU is also limited.</p></li>
 </ul>
 </section>
 </section>
 <section id="local">
 <span id="local-environment-optional"></span><h2>Local environment (optional)<a class="headerlink" href="#local" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>This part is for those who want to use Python on their own computer. <strong>You can skip it when you use Google Colab.</strong></p></li>
-<li><p>To setup the Python programming environment, you need to do following steps:</p>
+<li><p>This part is for those who want to use Python on their own computer. <strong>You can skip it if you use Google Colab.</strong></p></li>
+<li><p>To set up the Python environment, you need the following two steps:</p>
 <ol class="arabic simple">
 <li><p>Install pyenv</p></li>
 <li><p>Install Python</p></li>
 </ol>
 </li>
-<li><p>Windows and Mac users go different route for step1, while step 2 is common.</p></li>
+<li><p>Step 1 is different for Windows and Mac users, while step 2 is common.</p></li>
 </ul>
 <section id="installing-pyenv">
 <h3>Installing pyenv<a class="headerlink" href="#installing-pyenv" title="Link to this heading">¶</a></h3>
 <section id="windows">
 <h4>Windows<a class="headerlink" href="#windows" title="Link to this heading">¶</a></h4>
 <ol class="arabic simple">
-<li><p>Install WSL2 (Windows Subsystem for Linux ver.2); following is an example in Windows 10</p>
+<li><p>Install WSL2 (Windows Subsystem for Linux ver.2). The following is an example in Windows 10.</p>
 <ol class="arabic simple">
 <li><p>Open “Windows Power Shell” or “Terminal” as Administrator.</p></li>
-<li><p>Type <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--set-default-version</span> <span class="pre">2</span></code> (for safe)</p></li>
+<li><p>Type <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--set-default-version</span> <span class="pre">2</span></code> (to be safe).</p></li>
 <li><p>Type <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--install</span> <span class="pre">-d</span> <span class="pre">Ubuntu</span></code>.</p></li>
-<li><p>After installation is done, open <code class="docutils literal notranslate"><span class="pre">Ubuntu</span></code> in Application.</p></li>
+<li><p>After the installation is done, open <code class="docutils literal notranslate"><span class="pre">Ubuntu</span></code> from the applications.</p></li>
 </ol>
 </li>
 </ol>
 <ul>
-<li><p>When above doesn’t work, check “Windows の機能の有効化、または無効化”, then “Linux 用 Windows サブシステム”, “仮想マシンプラットフォーム” is ON.</p></li>
-<li><p>Note that WSL makes home directory (<code class="docutils literal notranslate"><span class="pre">/home/your_name</span></code>) which is different from the Windows user directory (<code class="docutils literal notranslate"><span class="pre">C:\Users\your_name</span></code>).</p></li>
-<li><p>You can access Windows system from Ubuntu like: <code class="docutils literal notranslate"><span class="pre">cd</span></code> to Desktop by <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/mnt/c/Users/your_name/Desktop/</span></code>.</p></li>
-<li><p>It is useful to make symbolic link between Ubuntu and Windows. So, in <em>Ubuntu terminal (not PowerShell)</em>, do</p>
+<li><p>If the above doesn’t work, open “Windows の機能の有効化、または無効化” and check that “Linux 用 Windows サブシステム” and “仮想マシンプラットフォーム” are ON.</p></li>
+<li><p>Note that WSL makes a home directory (<code class="docutils literal notranslate"><span class="pre">/home/your_name</span></code>), which is different from the Windows user directory (<code class="docutils literal notranslate"><span class="pre">C:\Users\your_name</span></code>).</p></li>
+<li><p>You can access the Windows files from Ubuntu. For example, <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">/mnt/c/Users/your_name/Desktop/</span></code> moves to the Desktop.</p></li>
+<li><p>It is useful to make a symbolic link from Ubuntu to Windows. To do so, run the following in the <em>Ubuntu terminal (not PowerShell)</em>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span>
 ln<span class="w"> </span>-s<span class="w"> </span>/mnt/c/Users/your_user_name/Desktop/<span class="w"> </span>desktop
 </pre></div>
 </div>
 </li>
-<li><p>If some commands are unavailable (e.g. vi), install them by <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">vim</span></code>.</p></li>
+<li><p>If some commands are unavailable (e.g. vi), install them with a command like <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">vim</span></code>.</p></li>
 </ul>
 <ol class="arabic" start="2">
-<li><p>Install dependencies</p>
+<li><p>Install the dependencies.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
 sudo<span class="w"> </span>apt<span class="w"> </span>-y<span class="w"> </span>upgrade
 </pre></div>
 </div>
 </li>
 </ol>
-<p>then</p>
+<p>Then run the following.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>libssl-dev<span class="w"> </span>zlib1g-dev<span class="w"> </span><span class="se">\</span>
 libbz2-dev<span class="w"> </span>libreadline-dev<span class="w"> </span>libsqlite3-dev<span class="w"> </span>curl<span class="w"> </span><span class="se">\</span>
 libncursesw5-dev<span class="w"> </span>xz-utils<span class="w"> </span>tk-dev<span class="w"> </span>libxml2-dev<span class="w"> </span>libxmlsec1-dev<span class="w"> </span>libffi-dev<span class="w"> </span>liblzma-dev
 </pre></div>
 </div>
 <ol class="arabic" start="3">
-<li><p>Install pyenv</p>
+<li><p>Install pyenv.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>https://pyenv.run<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
 </pre></div>
 </div>
@@ -431,12 +431,12 @@ libncursesw5-dev<span class="w"> </span>xz-utils<span class="w"> </span>tk-dev<s
 <section id="mac">
 <h4>Mac<a class="headerlink" href="#mac" title="Link to this heading">¶</a></h4>
 <ol class="arabic">
-<li><p>Install Homebrew (if not installed)</p>
+<li><p>Install Homebrew (if it is not installed).</p>
 <ul class="simple">
-<li><p>copy command in <a class="reference external" href="https://brew.sh/ja/">https://brew.sh/ja/</a> in the terminal.</p></li>
+<li><p>Copy the command in <a class="reference external" href="https://brew.sh/ja/">https://brew.sh/ja/</a> and run it in the terminal.</p></li>
 </ul>
 </li>
-<li><p>Install pyenv via Homebrew</p>
+<li><p>Install pyenv via Homebrew.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>brew<span class="w"> </span>install<span class="w"> </span>pyenv
 </pre></div>
 </div>
@@ -450,7 +450,7 @@ libncursesw5-dev<span class="w"> </span>xz-utils<span class="w"> </span>tk-dev<s
 <section id="pyenv-configuration-all-environments">
 <h4>pyenv configuration (all environments)<a class="headerlink" href="#pyenv-configuration-all-environments" title="Link to this heading">¶</a></h4>
 <ol class="arabic">
-<li><p>Update Bash Configuration. Execute following three lines.</p>
+<li><p>Update the Bash configuration by executing the following three lines.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">'export PYENV_ROOT="$HOME/.pyenv"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
 <span class="nb">echo</span><span class="w"> </span><span class="s1">'export PATH="$PYENV_ROOT/bin:$PATH"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
 <span class="nb">echo</span><span class="w"> </span><span class="s1">'eval "$(pyenv init -)"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.bashrc
@@ -459,44 +459,44 @@ libncursesw5-dev<span class="w"> </span>xz-utils<span class="w"> </span>tk-dev<s
 </li>
 </ol>
 <ul class="simple">
-<li><p>if you are using zsh, replace <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> with <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code>.</p></li>
+<li><p>If you are using zsh, replace <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> with <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code>.</p></li>
 </ul>
 <ol class="arabic" start="2">
-<li><p>Reload Bash Configuration</p>
+<li><p>Reload the Bash configuration.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/.bashrc
 </pre></div>
 </div>
 </li>
 </ol>
 <ul class="simple">
-<li><p>If you are using zsh, replace <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> with <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code>.</p></li>
+<li><p>Again, if you are using zsh, replace <code class="docutils literal notranslate"><span class="pre">~/.bashrc</span></code> with <code class="docutils literal notranslate"><span class="pre">~/.zshrc</span></code>.</p></li>
 </ul>
 </section>
 </section>
 <section id="install-python-using-pyenv">
 <h3>Install Python using pyenv<a class="headerlink" href="#install-python-using-pyenv" title="Link to this heading">¶</a></h3>
 <ol class="arabic">
-<li><p>List available Python versions</p>
+<li><p>List the available Python versions.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyenv<span class="w"> </span>install<span class="w"> </span>--list
 </pre></div>
 </div>
 </li>
-<li><p>Choose a version and install it (e.g., Python 3.12)</p>
+<li><p>Choose a version and install it (e.g., Python 3.12).</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyenv<span class="w"> </span>install<span class="w"> </span><span class="m">3</span>.12
 </pre></div>
 </div>
 </li>
 </ol>
 <ul class="simple">
-<li><p>It will take some time …</p></li>
+<li><p>This will take some time.</p></li>
 </ul>
 <ol class="arabic" start="3">
-<li><p>Set Global Python Version</p>
+<li><p>Set the global Python version.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pyenv<span class="w"> </span>global<span class="w"> </span><span class="m">3</span>.12
 </pre></div>
 </div>
 </li>
-<li><p>Verify Installation</p>
+<li><p>Verify the installation.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>--version
 </pre></div>
 </div>
@@ -507,37 +507,37 @@ libncursesw5-dev<span class="w"> </span>xz-utils<span class="w"> </span>tk-dev<s
 <h3>Installing pip<a class="headerlink" href="#installing-pip" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">pip</span></code> is the Python package manager.</p></li>
-<li><p>If pyenv is installed, pip is automatically installed.</p></li>
-<li><p>If not installed, do the following commands to install (both Windows WSL2 and MacOS).</p>
+<li><p>If pyenv is installed, pip is installed automatically.</p></li>
+<li><p>If it is not installed, run the following commands to install it (both Windows WSL2 and MacOS).</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">https://bootstrap.pypa.io/get-pip.py</span> <span class="pre">-o</span> <span class="pre">get-pip.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">get-pip.py</span></code></p></li>
 </ol>
 </li>
-<li><p>After installing pip, you can download the library like: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">numpy</span></code>.</p></li>
+<li><p>After installing pip, you can install a library like this: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">numpy</span></code>.</p></li>
 </ul>
 <section id="python-install-from-source">
 <h4>Python install from source<a class="headerlink" href="#python-install-from-source" title="Link to this heading">¶</a></h4>
 <ul class="simple">
-<li><p>When you don’t have permission or OS is old, installing Python via pyenv doesn’t work.</p></li>
-<li><p>In that case, you need to install Python from source code.</p></li>
+<li><p>When you don’t have permission or the OS is old, installing Python via pyenv doesn’t work.</p></li>
+<li><p>In that case, you need to install Python from the source code.</p></li>
 </ul>
 <ol class="arabic simple">
-<li><p>Make some directory and go there: <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">python</span></code>, <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">python</span></code>.</p></li>
-<li><p>Get the tar.xz file from web, using <code class="docutils literal notranslate"><span class="pre">wget</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">tar</span> <span class="pre">xvf</span> <span class="pre">Python-x.x.x.tar.xz</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">./configure</span> <span class="pre">--prefix=/your_home/python</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">make</span></code> then <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install</span></code>.</p></li>
+<li><p>Make a directory and go there: <code class="docutils literal notranslate"><span class="pre">mkdir</span> <span class="pre">python</span></code>, <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">python</span></code>.</p></li>
+<li><p>Get the tar.xz file from the web, using <code class="docutils literal notranslate"><span class="pre">wget</span></code>.</p></li>
+<li><p>Extract it: <code class="docutils literal notranslate"><span class="pre">tar</span> <span class="pre">xvf</span> <span class="pre">Python-x.x.x.tar.xz</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">./configure</span> <span class="pre">--prefix=/your_home/python</span></code>.</p></li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">make</span></code>, then <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">install</span></code>.</p></li>
 </ol>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">pip</span></code> is also install. Do not forget to set PATH, and alias to map <code class="docutils literal notranslate"><span class="pre">python</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">python3</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">pip3</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pip</span></code> is also installed. Do not forget to set PATH, and to set aliases that map <code class="docutils literal notranslate"><span class="pre">python</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">python3</span></code> and <code class="docutils literal notranslate"><span class="pre">pip</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">pip3</span></code>.</p></li>
 </ul>
 <section id="troubleshooting">
 <h5>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h5>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">'ImportError:</span> <span class="pre">No</span> <span class="pre">module</span> <span class="pre">named</span> <span class="pre">'_tkinter',</span> <span class="pre">please</span> <span class="pre">install</span> <span class="pre">the</span> <span class="pre">python3-tk</span> <span class="pre">package'</span></code> (Windows)</p>
+<li><p>If you see <code class="docutils literal notranslate"><span class="pre">'ImportError:</span> <span class="pre">No</span> <span class="pre">module</span> <span class="pre">named</span> <span class="pre">'_tkinter',</span> <span class="pre">please</span> <span class="pre">install</span> <span class="pre">the</span> <span class="pre">python3-tk</span> <span class="pre">package'</span></code> (Windows),</p>
 <ul>
-<li><p>Do <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">python3-tk</span></code>.</p></li>
+<li><p>run <code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt</span> <span class="pre">install</span> <span class="pre">python3-tk</span></code>.</p></li>
 </ul>
 </li>
 </ul>
@@ -547,14 +547,14 @@ libncursesw5-dev<span class="w"> </span>xz-utils<span class="w"> </span>tk-dev<s
 <section id="vscode">
 <h3>VScode<a class="headerlink" href="#vscode" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Visual Studio code (VS code) is a free code editor made by Microsoft.</p></li>
-<li><p>Works both on Windows and Mac.</p></li>
+<li><p>Visual Studio Code (VS Code) is a free code editor made by Microsoft.</p></li>
+<li><p>It works on both Windows and Mac.</p></li>
 </ul>
 <section id="id1">
 <h4>Setup<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
 <ol class="arabic simple">
-<li><p>Download the installer from <a class="reference external" href="https://code.visualstudio.com/">https://code.visualstudio.com/</a></p></li>
-<li><p>Install extensions(拡張機能)</p>
+<li><p>Download the installer from <a class="reference external" href="https://code.visualstudio.com/">https://code.visualstudio.com/</a>.</p></li>
+<li><p>Install the extensions(拡張機能):</p>
 <ul class="simple">
 <li><p>“Japanese Language Pack” (if you want).</p></li>
 <li><p>“Python”</p></li>
@@ -565,12 +565,12 @@ libncursesw5-dev<span class="w"> </span>xz-utils<span class="w"> </span>tk-dev<s
 <section id="writing-python-script">
 <h4>Writing Python script<a class="headerlink" href="#writing-python-script" title="Link to this heading">¶</a></h4>
 <ol class="arabic simple">
-<li><p>Open a folder where Python script exists</p></li>
-<li><p>After writing the code, save file</p></li>
-<li><p>The “run” command (“&gt;” button) to run the script</p></li>
+<li><p>Open the folder where the Python script is.</p></li>
+<li><p>After writing the code, save the file.</p></li>
+<li><p>Click the “run” command (“&gt;” button) to run the script.</p></li>
 </ol>
 <ul class="simple">
-<li><p>You can change the Python interpreter (like pyenv) by clicking the “Python …” in the bottom bar.</p></li>
+<li><p>You can change the Python interpreter (for example, to the one of pyenv) by clicking “Python …” in the bottom bar.</p></li>
 </ul>
 </section>
 </section>

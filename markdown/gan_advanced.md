@@ -1,5 +1,5 @@
 # GAN advanced topics
-* Here an advanced topic about the GAN is explained. Read [the GAN basics page](./gan_basic.md) first.
+* In this page, an advanced topic of the GAN is explained. Read [the GAN basics page](./gan_basic.md) first.
 * As an example, we use the GAN that colorizes grayscale images of anime faces.
 * Compared with the GAN in [the GAN basics page](./gan_basic.md), the input and the output are different:
   - The Generator makes a color image **from a grayscale image**, not from random noise. This kind of task is called the *image-to-image* task.

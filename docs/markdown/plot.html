@@ -265,13 +265,13 @@
           <section class="tex2jax_ignore mathjax_ignore" id="making-a-plot-in-python">
 <h1>Making a plot in Python<a class="headerlink" href="#making-a-plot-in-python" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>In this lecture, we will learn how to make a plot with Python, using the <em>Matplotlib</em> library.</p></li>
-<li><p><em>Matplotlib</em> is the scientific plotting library in Python. It provides functions for making visualizations such as line charts, histograms, scatter plots, and so on.</p></li>
+<li><p>In this lecture, we learn how to make a plot with Python, using the <em>Matplotlib</em> library.</p></li>
+<li><p><em>Matplotlib</em> is the scientific plotting library in Python. It provides functions to make line charts, histograms, scatter plots, and so on.</p></li>
 </ul>
 <section id="matplotlib">
 <h2>matplotlib<a class="headerlink" href="#matplotlib" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>loading the library</p>
+<li><p>First, load the library.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 </pre></div>
 </div>
@@ -280,7 +280,7 @@
 <section id="basic-line-plot">
 <h3>Basic line plot<a class="headerlink" href="#basic-line-plot" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>Here is the basic usage of matplotlib.</p>
+<li><p>Here is the basic usage of matplotlib. It makes a line plot.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -294,7 +294,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>Do not forget to call <code class="docutils literal notranslate"><span class="pre">show</span></code> function. Otherwise, plot is made but not shown.</p></li>
+<li><p>Do not forget to call the <code class="docutils literal notranslate"><span class="pre">show</span></code> function. Otherwise, the plot is made but not shown.</p></li>
 </ul>
 </section>
 <section id="scatter-plot">
@@ -319,7 +319,7 @@
 <section id="setting-limits">
 <h3>Setting limits<a class="headerlink" href="#setting-limits" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>The range of plotting can be set as follows.</p>
+<li><p>The range of the plot can be set as follows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">xlim</span><span class="p">([</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">])</span>
 </pre></div>
@@ -330,7 +330,7 @@
 <section id="setting-labels">
 <h3>Setting labels<a class="headerlink" href="#setting-labels" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>x- and y-axis labels are set as follows.</p>
+<li><p>The labels of the x- and y-axes are set as follows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"xlabel"</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"ylabel"</span><span class="p">)</span>
 </pre></div>
@@ -341,7 +341,7 @@
 <section id="setting-ticks">
 <h3>Setting ticks<a class="headerlink" href="#setting-ticks" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>Ticks can be set as follows.</p>
+<li><p>The ticks can be set as follows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="o">+</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -370,9 +370,9 @@
 <h2>Figure and Axes<a class="headerlink" href="#figure-and-axes" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>In matplotlib, there are two ways to make plots.</p></li>
-<li><p>One is use <code class="docutils literal notranslate"><span class="pre">plt.plot()</span></code>, which is shown above. This is in similar way to MATLAB (actually MATplotlib means MATLAB-like plot library).</p></li>
-<li><p>Another way to plot is use <code class="docutils literal notranslate"><span class="pre">Figure</span></code> and <code class="docutils literal notranslate"><span class="pre">Axes</span></code> objects. <code class="docutils literal notranslate"><span class="pre">Figure</span></code> controls the figure part, and <code class="docutils literal notranslate"><span class="pre">Axes</span></code> controls the axes part of each figure.</p></li>
-<li><p>This is more advanced, but I recommend to use it because it enables finer control of the figure.</p></li>
+<li><p>One way is to use <code class="docutils literal notranslate"><span class="pre">plt.plot()</span></code>, which is shown above. This way is similar to MATLAB (actually, MATplotlib means MATLAB-like plot library).</p></li>
+<li><p>The other way is to use the <code class="docutils literal notranslate"><span class="pre">Figure</span></code> and <code class="docutils literal notranslate"><span class="pre">Axes</span></code> objects. <code class="docutils literal notranslate"><span class="pre">Figure</span></code> controls the figure part, and <code class="docutils literal notranslate"><span class="pre">Axes</span></code> controls the axes part of each figure.</p></li>
+<li><p>This way is more advanced, but I recommend using it because it gives finer control of the figure.</p></li>
 </ul>
 <section id="example">
 <h3>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h3>

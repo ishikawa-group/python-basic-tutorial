@@ -265,12 +265,12 @@
           <section class="tex2jax_ignore mathjax_ignore" id="if-for-and-while">
 <h1>If, for, and while<a class="headerlink" href="#if-for-and-while" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>There are some control statements in Python.</p></li>
+<li><p>Python has some control statements, such as <code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">for</span></code>, and <code class="docutils literal notranslate"><span class="pre">while</span></code>.</p></li>
 </ul>
 <section id="if-statement">
 <h2>if statement<a class="headerlink" href="#if-statement" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">if</span></code> statement can be written as follows</p>
+<li><p>An <code class="docutils literal notranslate"><span class="pre">if</span></code> statement is written as follows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">3</span>
 <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"a is larger than zero"</span><span class="p">)</span>
@@ -279,7 +279,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>You can use <code class="docutils literal notranslate"><span class="pre">elif</span></code> statement to add the conditions, as</p>
+<li><p>You can add more conditions with the <code class="docutils literal notranslate"><span class="pre">elif</span></code> statement, as</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="k">if</span> <span class="n">a</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"a is positive"</span><span class="p">)</span>
@@ -295,21 +295,21 @@
 <section id="for-statement">
 <h2>for statement<a class="headerlink" href="#for-statement" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>In Python, the code block is expressed by <em>indent</em>.</p></li>
-<li><p>Either <code class="docutils literal notranslate"><span class="pre">tab</span></code> or <code class="docutils literal notranslate"><span class="pre">spaces</span></code> are OK for indent but <strong>do not mix them</strong>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">for</span></code> statement can be written as follows:</p>
+<li><p>In Python, a code block is expressed by the <em>indent</em>.</p></li>
+<li><p>Both <code class="docutils literal notranslate"><span class="pre">tab</span></code> and <code class="docutils literal notranslate"><span class="pre">spaces</span></code> are OK for the indent, but <strong>do not mix them</strong>.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">for</span></code> statement is written as follows:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">range</span></code> function is useful when using <code class="docutils literal notranslate"><span class="pre">for</span></code> statement.</p>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">range</span></code> function is useful in a <code class="docutils literal notranslate"><span class="pre">for</span></code> statement.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p>You can access the index and the value of the list with <code class="docutils literal notranslate"><span class="pre">enumerate</span></code> function.</p>
+<li><p>With the <code class="docutils literal notranslate"><span class="pre">enumerate</span></code> function, you can get both the index and the value of each element of the list.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
@@ -340,7 +340,7 @@
 <section id="continue-break-the-loop-control">
 <h2>continue, break; the loop control<a class="headerlink" href="#continue-break-the-loop-control" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>If you want to skip the loop at some condition, you can use <code class="docutils literal notranslate"><span class="pre">continue</span></code> statement.</p>
+<li><p>If you want to skip one step of the loop at some condition, use the <code class="docutils literal notranslate"><span class="pre">continue</span></code> statement.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
         <span class="k">continue</span>
@@ -349,8 +349,8 @@
 </pre></div>
 </div>
 </li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">for</span></code> loop goes to the next step when it finds <code class="docutils literal notranslate"><span class="pre">continue</span></code>. So rest of the part is not executed.</p></li>
-<li><p>If you want to end the loop at some condition, you can use <code class="docutils literal notranslate"><span class="pre">break</span></code> statement.</p>
+<li><p>When the <code class="docutils literal notranslate"><span class="pre">for</span></code> loop finds <code class="docutils literal notranslate"><span class="pre">continue</span></code>, it goes to the next step. So the rest of the code block is not executed.</p></li>
+<li><p>If you want to end the loop at some condition, use the <code class="docutils literal notranslate"><span class="pre">break</span></code> statement.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">i</span> <span class="o">==</span> <span class="mi">5</span><span class="p">:</span>
         <span class="k">break</span>
@@ -359,13 +359,13 @@
 </pre></div>
 </div>
 </li>
-<li><p>In this way, the loop after finding <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">==</span> <span class="pre">5</span></code> is not executed.</p></li>
+<li><p>In this way, the loop ends when <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">==</span> <span class="pre">5</span></code>, and the steps after it are not executed.</p></li>
 </ul>
 </section>
 <section id="while-statement">
 <h2>while statement<a class="headerlink" href="#while-statement" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">while</span></code> statement repeats the code block while the condition is true.</p>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">while</span></code> statement repeats the code block while the condition is true.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>

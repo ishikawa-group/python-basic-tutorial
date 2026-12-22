@@ -265,20 +265,20 @@
           <section class="tex2jax_ignore mathjax_ignore" id="library-in-python">
 <h1>Library in python<a class="headerlink" href="#library-in-python" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>In Python, there are many libraries you can use for free.</p></li>
-<li><p>To use library, you need to <code class="docutils literal notranslate"><span class="pre">import</span></code>.</p></li>
+<li><p>Python has many libraries that you can use for free.</p></li>
+<li><p>To use a library, you need to <code class="docutils literal notranslate"><span class="pre">import</span></code> it.</p></li>
 </ul>
 <section id="importing-library">
 <h2>Importing library<a class="headerlink" href="#importing-library" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>Simple example;</p>
+<li><p>Here is a simple example, which imports the <code class="docutils literal notranslate"><span class="pre">numpy</span></code> library.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 
 <span class="n">a</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p>You can make abbreviation to library, as</p>
+<li><p>You can give a short name to the library with <code class="docutils literal notranslate"><span class="pre">as</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
@@ -291,18 +291,18 @@
 <h2>pip<a class="headerlink" href="#pip" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>If a library you want to use is not installed, install it using <code class="docutils literal notranslate"><span class="pre">pip</span></code>, which is a package manager.</p></li>
-<li><p>Any packages in PyPI (<a class="reference external" href="https://pypi.org/">https://pypi.org/</a>) is available.</p></li>
-<li><p>In Google Colab, major libraries are already installed. To install other libraries, put <code class="docutils literal notranslate"><span class="pre">!</span></code> and do like</p>
+<li><p>Any package in PyPI (<a class="reference external" href="https://pypi.org/">https://pypi.org/</a>) is available.</p></li>
+<li><p>In Google Colab, major libraries are already installed. To install other libraries, put <code class="docutils literal notranslate"><span class="pre">!</span></code> before the command, like</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>!pip<span class="w"> </span>install<span class="w"> </span>numpy
 </pre></div>
 </div>
 </li>
-<li><p>On your own computer, this should be done <strong>outside</strong> the Python interpreter or script (that is, terminal).</p>
+<li><p>On your own computer, run the command in the terminal, that is, <strong>outside</strong> the Python interpreter or script.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>numpy
 </pre></div>
 </div>
 </li>
-<li><p>To update some library,</p>
+<li><p>To update a library, add <code class="docutils literal notranslate"><span class="pre">--upgrade</span></code>.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>--upgrade
 </pre></div>
 </div>
@@ -312,7 +312,7 @@
 <section id="os-module-file-and-directory-operations">
 <h2>os module (file and directory operations)<a class="headerlink" href="#os-module-file-and-directory-operations" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">os</span></code> module provides functions for interacting with the operating system.</p>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">os</span></code> module provides functions to work with the operating system.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="c1"># Get current working directory</span>
@@ -330,7 +330,7 @@
 </pre></div>
 </div>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">os.walk</span></code> iterates through all directories and files recursively:</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">os.walk</span></code> goes through all directories and files recursively:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
 <span class="k">for</span> <span class="n">dirpath</span><span class="p">,</span> <span class="n">dirnames</span><span class="p">,</span> <span class="n">filenames</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">walk</span><span class="p">(</span><span class="s2">"data"</span><span class="p">):</span>
@@ -340,7 +340,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>This is useful for finding all files in a directory tree.</p></li>
+<li><p>This is useful for finding all the files in a directory tree.</p></li>
 </ul>
 </section>
 </section>

@@ -1,15 +1,15 @@
 # Library in python
-* In Python, there are many libraries you can use for free.
-* To use library, you need to `import`.
+* Python has many libraries that you can use for free.
+* To use a library, you need to `import` it.
 
 ## Importing library
-* Simple example;
+* Here is a simple example, which imports the `numpy` library.
   ```python
   import numpy
 
   a = numpy.zeros(10)
   ```
-* You can make abbreviation to library, as
+* You can give a short name to the library with `as`.
   ```python
   import numpy as np
 
@@ -18,22 +18,22 @@
 
 ## pip
 * If a library you want to use is not installed, install it using `pip`, which is a package manager.
-* Any packages in PyPI (https://pypi.org/) is available.
-* In Google Colab, major libraries are already installed. To install other libraries, put `!` and do like
+* Any package in PyPI (https://pypi.org/) is available.
+* In Google Colab, major libraries are already installed. To install other libraries, put `!` before the command, like
   ```bash
   !pip install numpy
   ```
-* On your own computer, this should be done **outside** the Python interpreter or script (that is, terminal).
+* On your own computer, run the command in the terminal, that is, **outside** the Python interpreter or script.
   ```bash
   pip install numpy
   ```
-* To update some library,
+* To update a library, add `--upgrade`.
   ```bash
   pip install numpy --upgrade
   ```
 
 ## os module (file and directory operations)
-* The `os` module provides functions for interacting with the operating system.
+* The `os` module provides functions to work with the operating system.
   ```python
   import os
 
@@ -51,7 +51,7 @@
   abs_path = os.path.abspath("data")
   ```
 
-* `os.walk` iterates through all directories and files recursively:
+* `os.walk` goes through all directories and files recursively:
   ```python
   import os
 
@@ -60,4 +60,4 @@
           full_path = os.path.join(dirpath, filename)
           print(full_path)
   ```
-* This is useful for finding all files in a directory tree.
+* This is useful for finding all the files in a directory tree.

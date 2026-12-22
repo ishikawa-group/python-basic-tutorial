@@ -265,55 +265,55 @@
           <section class="tex2jax_ignore mathjax_ignore" id="list-tuple-and-dict">
 <h1>List, tuple and dict<a class="headerlink" href="#list-tuple-and-dict" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p><em>list</em> and <em>tuple</em> are popular types in Python to treat a set of variables.</p></li>
+<li><p><em>list</em> and <em>tuple</em> are popular types in Python. They treat a set of variables together.</p></li>
 </ul>
 <section id="list">
 <h2>list<a class="headerlink" href="#list" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>A set of variables can be stored in <em>list</em>.</p>
+<li><p>A set of variables can be stored in a <em>list</em>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">float_list</span>  <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
 <span class="n">string_list</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"Three"</span><span class="p">]</span>
 </pre></div>
 </div>
 </li>
-<li><p>The elements in the list can be accessed with <em>index</em>.</p>
+<li><p>Each element in the list can be accessed with its <em>index</em>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">float_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># =&gt; 1</span>
 <span class="n">float_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># replacing the element</span>
 </pre></div>
 </div>
 </li>
-<li><p>Note that, <strong>in Python, the index starts with zero (not one)</strong>; list[0] is the first element and list[1] is the second element.</p></li>
-<li><p>You can obtain the length of the list with <code class="docutils literal notranslate"><span class="pre">len</span></code> function.</p>
+<li><p>Note that <strong>in Python, the index starts with zero (not one)</strong>: <code class="docutils literal notranslate"><span class="pre">list[0]</span></code> is the first element and <code class="docutils literal notranslate"><span class="pre">list[1]</span></code> is the second element.</p></li>
+<li><p>You can get the length of the list with the <code class="docutils literal notranslate"><span class="pre">len</span></code> function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
 <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p>You can combine lists as</p>
+<li><p>You can combine lists with <code class="docutils literal notranslate"><span class="pre">+</span></code>, as</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>  <span class="c1"># =&gt; [0, 1, 2, 3, 4]</span>
 </pre></div>
 </div>
 </li>
-<li><p>Multiplication is also possible</p>
+<li><p>Multiplication is also possible. It repeats the list.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">10</span>  <span class="c1"># =&gt; [0, 0, 0, ..., 0]</span>
 </pre></div>
 </div>
 </li>
-<li><p>You can append an element with <code class="docutils literal notranslate"><span class="pre">append</span></code></p>
+<li><p><code class="docutils literal notranslate"><span class="pre">append</span></code> adds an element to the end of the list.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
 <span class="n">a</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">a</span>  <span class="c1"># =&gt; [0, 1, 2]</span>
 </pre></div>
 </div>
 </li>
-<li><p>remove</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">remove</span></code> deletes an element from the list.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
 <span class="n">a</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p>extend</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">extend</span></code> adds another list to the list itself. With <code class="docutils literal notranslate"><span class="pre">+</span></code>, you need to store the result in a different list.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
 <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
 <span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>    <span class="c1"># need to store in the different list</span>
@@ -327,8 +327,8 @@
 <section id="index-slicing">
 <h3>Index slicing<a class="headerlink" href="#index-slicing" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>You can access the index of the list as follows: <code class="docutils literal notranslate"><span class="pre">x[start=0</span> <span class="pre">:</span> <span class="pre">stop=size</span> <span class="pre">:</span> <span class="pre">step=1]</span></code></p></li>
-<li><p>This is called <em>slicing</em>, and in the script you do like</p>
+<li><p>You can take a part of the list as follows: <code class="docutils literal notranslate"><span class="pre">x[start=0</span> <span class="pre">:</span> <span class="pre">stop=size</span> <span class="pre">:</span> <span class="pre">step=1]</span></code> (the values shown are the defaults).</p></li>
+<li><p>This is called <em>slicing</em>. In the script, you write it like</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">10</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[:])</span>    <span class="c1"># all elements</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">9</span><span class="p">])</span>  <span class="c1"># from 0 to 8 (not 9!)</span>
@@ -343,12 +343,12 @@
 <section id="tuple">
 <h2>Tuple<a class="headerlink" href="#tuple" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p><em>Tuple</em> is similar to a list, but different way of treating a data set.</p>
+<li><p>A <em>tuple</em> is similar to a list, but it treats a data set in a different way.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p>The biggest difference is that <strong>you cannot replace the element in a tuple afterward</strong>.</p>
+<li><p>The biggest difference is that <strong>you cannot replace an element in a tuple afterward</strong>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># =&gt; error</span>
 </pre></div>
@@ -359,7 +359,7 @@
 <section id="set">
 <h2>set<a class="headerlink" href="#set" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">set</span></code> is a collection of unique elements (no duplicates).</p>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">set</span></code> is a collection of unique elements (no duplicates).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="o">=</span> <span class="p">{</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">}</span>
 <span class="n">s</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"apple"</span><span class="p">,</span> <span class="s2">"banana"</span><span class="p">,</span> <span class="s2">"orange"</span><span class="p">}</span>
 </pre></div>
@@ -372,7 +372,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>Sets are useful for fast membership checking:</p>
+<li><p>So sets are useful for fast membership checking:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">valid_extensions</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".png"</span><span class="p">,</span> <span class="s2">".jpg"</span><span class="p">,</span> <span class="s2">".jpeg"</span><span class="p">}</span>
 <span class="n">ext</span> <span class="o">=</span> <span class="s2">".png"</span>
 <span class="k">if</span> <span class="n">ext</span> <span class="ow">in</span> <span class="n">valid_extensions</span><span class="p">:</span>
@@ -385,19 +385,19 @@
 <section id="dict">
 <h2>dict<a class="headerlink" href="#dict" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">dict</span></code> is a special type that allows making <em>key</em> and <em>value</em> pair.</p></li>
-<li><p>key and value is separated with colon (<code class="docutils literal notranslate"><span class="pre">:</span></code>).</p>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">dict</span></code> is a special type that stores pairs of a <em>key</em> and a <em>value</em>.</p></li>
+<li><p>The key and the value are separated with a colon (<code class="docutils literal notranslate"><span class="pre">:</span></code>).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Apple"</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
 </pre></div>
 </div>
 </li>
-<li><p>Here “Apple” is key and 100 is value. You can access the value by specifying the key.</p>
+<li><p>Here “Apple” is the key and 100 is the value. You can access the value by specifying the key.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Apple"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"Orange"</span><span class="p">:</span> <span class="mi">120</span><span class="p">}</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"Orange"</span><span class="p">])</span>
 </pre></div>
 </div>
 </li>
-<li><p>You can add the key-value pair to the dict by <code class="docutils literal notranslate"><span class="pre">|</span></code> or <code class="docutils literal notranslate"><span class="pre">update</span></code> function.</p>
+<li><p>You can add a key-value pair to the dict with <code class="docutils literal notranslate"><span class="pre">|</span></code> or the <code class="docutils literal notranslate"><span class="pre">update</span></code> function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Apple"</span><span class="p">:</span> <span class="mi">100</span><span class="p">}</span>
 <span class="n">b</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Banana"</span><span class="p">:</span> <span class="mi">200</span><span class="p">}</span>
 <span class="n">c</span> <span class="o">=</span> <span class="n">a</span> <span class="o">|</span> <span class="n">b</span>
@@ -411,7 +411,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>To loop over dict,</p>
+<li><p>To loop over a dict, use <code class="docutils literal notranslate"><span class="pre">items</span></code>. It gives the key and the value of each pair.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Apple"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span> <span class="s2">"Orange"</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span> <span class="s2">"Banana"</span><span class="p">:</span> <span class="mi">200</span><span class="p">}</span>
 <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">d</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="s2">"is"</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="s2">"Yen."</span><span class="p">)</span>

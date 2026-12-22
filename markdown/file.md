@@ -1,7 +1,7 @@
 # File
-* In this lecture, we'll learn how to treat the files in Python.
+* In this lecture, we learn how to treat files in Python.
 
-* To access the files from Python code, you should use `open` function. When opening a file, you need to specify the *mode*.
+* To access a file from Python code, use the `open` function. When you open a file, you need to specify the *mode*.
 
 | letter | meaning             |
 | ------ | ------------------- |
@@ -9,10 +9,10 @@
 | w      | write               |
 | a      | append              |
 
-* You can choose *text* or *binary* mode after the `r`, `w`, `a` character by specifying `t` or `b`. Text mode is used by default.
+* You can also choose the *text* or *binary* mode by adding `t` or `b` after `r`, `w`, or `a`. The text mode is used by default.
 
 ## open
-* You need to open the file anyway.
+* First, you need to open the file.
   ```python
   f = open("filename.txt", "w")  # write (the file is made when it does not exist)
   f = open("filename.txt", "a")  # append
@@ -20,7 +20,7 @@
   ```
 
 ## write
-* You can write to file with `write` function.
+* You can write to the file with the `write` function.
   ```python
   f = open("test.txt", "w")
   f.write("The first line.\n")
@@ -28,47 +28,47 @@
   f.close()
   ```
 * `\n` means the end of the line (line break).
-* Note that `w` mode will **overwrite** the file. If you want append to a file, use the append mode `a`.
+* Note that the `w` mode will **overwrite** the file. If you want to append to a file, use the append mode `a`.
 
 ## read
-* To read the file, `read` function can be used. Here we read `test.txt` written above.
+* To read the file, you can use the `read` function. Here we read `test.txt` written above.
   ```python
   f = open("test.txt", "r")
   lines = f.read()
   print(lines)
   ```
-* However, `read` gives the whole file in one string, so not very useful for the file with multiple lines (which is usual).
-* Instead, use `readlines`
+* However, `read` gives the whole file as one string. So it is not very useful for a file with multiple lines (which is usual).
+* Instead, use `readlines`.
   ```python
   f = open("test.txt", "r")
   lines = f.readlines()
   print(lines)  # ['The first line.\n', 'The second line.\n']
   ```
-* This will give the *list of strings* contained in the file.
+* This gives a *list of strings*: each line of the file is one string.
 
 ## close
-* After accessing the file, you should close the file.
+* After accessing the file, you should close it.
   ```python
   f = open("filename.txt", "w")
   f.close()
   ```
 
 ## with (context manager)
-* You can use `with` statement to open the file, and in this way, you can omit the closing procedure of the file.
+* You can also open the file with the `with` statement. In this way, you can omit closing the file.
   ```python
   with open("test.txt", "w") as f:
       f.write("Some string\n")
   ```
-* reading text file
+* The following reads a text file line by line.
   ```python
   with open("test.txt", "r") as f:
       for line in f:
           line = line.strip()
           print(line)
   ```
-* `strip` is the function to remove change-line characters.
+* `strip` is a function that removes the line break characters.
 
-* The `with` statement works with any "context manager" that needs setup/cleanup. For example, in PyTorch:
+* The `with` statement works with any "context manager", that is, something that needs setup and cleanup. For example, in PyTorch:
   ```python
   import torch
   from torch import nn

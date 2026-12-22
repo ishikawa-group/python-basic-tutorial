@@ -1,27 +1,27 @@
 # Python basics
 
 ## Advantage of Python
-* Interpreter: no need to compile, directly executed.
-* Easy: grammar in Python is easy.
+* Interpreter: you don't need to compile. The code is executed directly.
+* Easy: the grammar of Python is easy.
 * Libraries: a lot of libraries are available.
-* Dynamic typing: no need to define the type of variables, functions, etc.
+* Dynamic typing: you don't need to define the types of variables, functions, etc.
 
 ## Interactive mode and script mode
-* In Python, you can use *interactive* mode and *script* mode.
-  + In the interactive mode, you execute the Python program with the console and write the command to that console.
-  + In the script mode, you write some file (e.g. test.py) and execute the file from the console like
+* Python has two modes: the *interactive* mode and the *script* mode.
+  + In the interactive mode, you start Python in the console and type the commands there one by one.
+  + In the script mode, you write the commands in a file (e.g. test.py) and execute the file from the console like
   ```bash
   python test.py
   ```
-* In Google Colab, you write the commands in a code cell and execute it; the result is shown below the cell. This is close to the interactive mode, and we recommend executing the commands in the following in this way.
-* On your own computer, do `python` in the terminal then execute the command after `>>>`.
+* In Google Colab, you write the commands in a code cell and execute it; the result is shown below the cell. This is close to the interactive mode. We recommend executing the commands in the following pages in this way.
+* On your own computer, type `python` in the terminal. Then type the commands after `>>>`.
 
 ### The difference between C++ and Python
-* C++: compiled, statically typed, and requires manual memory management, providing high performance and control, suited for performance-critical applications.
-* Python is interpreted, dynamically typed, and has automatic memory management, prioritizing simplicity, versatility, and rapid development over raw performance.
+* C++ is compiled and statically typed, and requires manual memory management. It gives high performance and control, so it is suited for applications where the speed is important.
+* Python is interpreted and dynamically typed, and has automatic memory management. It puts simplicity, versatility, and fast development before performance.
 
 ## Variables and types
-* In Python, you have the following variable types.
+* Python has the following variable types.
 
 | types   | meaning                  | example              |
 | ------- | ------------------------ | -------------------- |
@@ -31,7 +31,7 @@
 | bool    | boolean logical variable | True, False          |
 | complex | complex number           | 1 + 2j               |
 
-* So let's define some variables and print them with `print` function.
+* Let's define some variables and print them with the `print` function.
   ```python
   a = 123
   b = 1.2
@@ -41,7 +41,7 @@
   print(b)
   print(c)
   ```
-* You can define variables in one line, as
+* You can also define several variables in one line, as
   ```python
   a, b = 1, 2
   print(a)
@@ -49,8 +49,8 @@
   ```
 
 ## comment
-* You can put comments, by starting `#`. This is a single line comment.
-* Comments with multiple lines can be defined by sandwiching with `"""`.
+* A comment starts with `#`. This is a single-line comment.
+* A comment with multiple lines is written between two `"""`.
   ```python
   # this is a comment.
 
@@ -62,7 +62,7 @@
   ```
 
 ## operator
-* There are several operators in Python.
+* Python has several kinds of operators.
 
 | symbol                   | meaning                      | example                            |
 | ------------------------ | ---------------------------- | ---------------------------------- |

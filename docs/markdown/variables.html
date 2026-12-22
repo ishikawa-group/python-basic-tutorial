@@ -267,39 +267,39 @@
 <section id="advantage-of-python">
 <h2>Advantage of Python<a class="headerlink" href="#advantage-of-python" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Interpreter: no need to compile, directly executed.</p></li>
-<li><p>Easy: grammar in Python is easy.</p></li>
+<li><p>Interpreter: you don’t need to compile. The code is executed directly.</p></li>
+<li><p>Easy: the grammar of Python is easy.</p></li>
 <li><p>Libraries: a lot of libraries are available.</p></li>
-<li><p>Dynamic typing: no need to define the type of variables, functions, etc.</p></li>
+<li><p>Dynamic typing: you don’t need to define the types of variables, functions, etc.</p></li>
 </ul>
 </section>
 <section id="interactive-mode-and-script-mode">
 <h2>Interactive mode and script mode<a class="headerlink" href="#interactive-mode-and-script-mode" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>In Python, you can use <em>interactive</em> mode and <em>script</em> mode.</p>
+<li><p>Python has two modes: the <em>interactive</em> mode and the <em>script</em> mode.</p>
 <ul class="simple">
-<li><p>In the interactive mode, you execute the Python program with the console and write the command to that console.</p></li>
-<li><p>In the script mode, you write some file (e.g. test.py) and execute the file from the console like</p></li>
+<li><p>In the interactive mode, you start Python in the console and type the commands there one by one.</p></li>
+<li><p>In the script mode, you write the commands in a file (e.g. test.py) and execute the file from the console like</p></li>
 </ul>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>test.py
 </pre></div>
 </div>
 </li>
-<li><p>In Google Colab, you write the commands in a code cell and execute it; the result is shown below the cell. This is close to the interactive mode, and we recommend executing the commands in the following in this way.</p></li>
-<li><p>On your own computer, do <code class="docutils literal notranslate"><span class="pre">python</span></code> in the terminal then execute the command after <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;</span></code>.</p></li>
+<li><p>In Google Colab, you write the commands in a code cell and execute it; the result is shown below the cell. This is close to the interactive mode. We recommend executing the commands in the following pages in this way.</p></li>
+<li><p>On your own computer, type <code class="docutils literal notranslate"><span class="pre">python</span></code> in the terminal. Then type the commands after <code class="docutils literal notranslate"><span class="pre">&gt;&gt;&gt;</span></code>.</p></li>
 </ul>
 <section id="the-difference-between-c-and-python">
 <h3>The difference between C++ and Python<a class="headerlink" href="#the-difference-between-c-and-python" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>C++: compiled, statically typed, and requires manual memory management, providing high performance and control, suited for performance-critical applications.</p></li>
-<li><p>Python is interpreted, dynamically typed, and has automatic memory management, prioritizing simplicity, versatility, and rapid development over raw performance.</p></li>
+<li><p>C++ is compiled and statically typed, and requires manual memory management. It gives high performance and control, so it is suited for applications where the speed is important.</p></li>
+<li><p>Python is interpreted and dynamically typed, and has automatic memory management. It puts simplicity, versatility, and fast development before performance.</p></li>
 </ul>
 </section>
 </section>
 <section id="variables-and-types">
 <h2>Variables and types<a class="headerlink" href="#variables-and-types" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>In Python, you have the following variable types.</p></li>
+<li><p>Python has the following variable types.</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -334,7 +334,7 @@
 </table>
 </div>
 <ul>
-<li><p>So let’s define some variables and print them with <code class="docutils literal notranslate"><span class="pre">print</span></code> function.</p>
+<li><p>Let’s define some variables and print them with the <code class="docutils literal notranslate"><span class="pre">print</span></code> function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="mi">123</span>
 <span class="n">b</span> <span class="o">=</span> <span class="mf">1.2</span>
 <span class="n">c</span> <span class="o">=</span> <span class="s2">"hello"</span>
@@ -345,7 +345,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>You can define variables in one line, as</p>
+<li><p>You can also define several variables in one line, as</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
@@ -357,8 +357,8 @@
 <section id="comment">
 <h2>comment<a class="headerlink" href="#comment" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>You can put comments, by starting <code class="docutils literal notranslate"><span class="pre">#</span></code>. This is a single line comment.</p></li>
-<li><p>Comments with multiple lines can be defined by sandwiching with <code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;</span></code>.</p>
+<li><p>A comment starts with <code class="docutils literal notranslate"><span class="pre">#</span></code>. This is a single-line comment.</p></li>
+<li><p>A comment with multiple lines is written between two <code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># this is a comment.</span>
 
 <span class="sd">"""</span>
@@ -374,7 +374,7 @@
 <section id="operator">
 <h2>operator<a class="headerlink" href="#operator" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>There are several operators in Python.</p></li>
+<li><p>Python has several kinds of operators.</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">

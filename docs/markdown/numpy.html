@@ -268,15 +268,15 @@
 <span id="numpy-1"></span><h2>numpy<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>NumPy is one of the fundamental packages for scientific computing in Python.</p></li>
-<li><p>It contains functionality for multi-dimensional arrays, and also mathematical functions such as linear algebra operations, the Fourier transform, and pseudo-random number generators.</p></li>
-<li><p>Usually, numerical calculations in your code will be faster if you use numpy.</p></li>
-<li><p>loading library</p>
+<li><p>It provides multi-dimensional arrays, and also mathematical functions such as linear algebra operations, the Fourier transform, and pseudo-random number generators.</p></li>
+<li><p>Usually, the numerical calculations in your code become faster if you use numpy.</p></li>
+<li><p>First, load the library.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 </pre></div>
 </div>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">as</span> <span class="pre">np</span></code> is not mandatory but often used.</p></li>
-<li><p>Using numpy array</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">as</span> <span class="pre">np</span></code> is not mandatory, but it is often used.</p></li>
+<li><p>Then you can use the numpy array. For example, the following makes an array of two zeros.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
@@ -287,7 +287,7 @@
 <section id="convert-list-to-numpy-array">
 <h3>convert list to numpy array<a class="headerlink" href="#convert-list-to-numpy-array" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>numpy array can be made by defining the list first, as</p>
+<li><p>A numpy array can also be made from a list. Define the list first, and then convert it with <code class="docutils literal notranslate"><span class="pre">np.array</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>
 <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
@@ -301,14 +301,14 @@
 <section id="array-creation">
 <h3>Array Creation<a class="headerlink" href="#array-creation" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">numpy.zeros(n)</span></code>: array with n zeros.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">numpy.ones(n)</span></code>: array with n ones.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">np.arange(n)</span></code>: sequence of numbers with n elements.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy.zeros(n)</span></code> makes an array with n zeros.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy.ones(n)</span></code> makes an array with n ones.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">np.arange(n)</span></code> makes a sequence of numbers with n elements.</p></li>
 </ul>
 <section id="linear-spacing">
 <h4>Linear spacing<a class="headerlink" href="#linear-spacing" title="Link to this heading">¶</a></h4>
 <ul>
-<li><p>You can have an uniformly-distributed numbers by <code class="docutils literal notranslate"><span class="pre">linspace</span></code> function.</p>
+<li><p>You can get evenly spaced numbers with the <code class="docutils literal notranslate"><span class="pre">linspace</span></code> function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>  <span class="c1"># start, end, number of points</span>
 </pre></div>
@@ -320,15 +320,15 @@
 <section id="random-number-generation">
 <h3>Random Number Generation<a class="headerlink" href="#random-number-generation" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">numpy.random.rand()</span></code>: generate random numbers from a uniform distribution.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">numpy.random.randn()</span></code>: generate random numbers from a normal distribution.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">numpy.random.randint()</span></code>: generate random integers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy.random.rand()</span></code> generates random numbers from a uniform distribution.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy.random.randn()</span></code> generates random numbers from a normal distribution.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">numpy.random.randint()</span></code> generates random integers.</p></li>
 </ul>
 </section>
 <section id="mathematical-functions">
 <h3>Mathematical functions<a class="headerlink" href="#mathematical-functions" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Several functions are available in numpy.</p>
+<li><p>Several mathematical functions are available in numpy.</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">numpy.sin()</span></code>: sine function</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">numpy.cos()</span></code>: cosine function</p></li>
@@ -343,8 +343,8 @@
 <section id="maximum-and-minimum">
 <h3>maximum and minimum<a class="headerlink" href="#maximum-and-minimum" title="Link to this heading">¶</a></h3>
 <ul>
-<li><p>Maximum and minimum values in an array can be easily found by <code class="docutils literal notranslate"><span class="pre">numpy.max</span></code> and <code class="docutils literal notranslate"><span class="pre">numpy.min</span></code> functions.</p></li>
-<li><p>The max/min argument i.e. the index corresponding to the max/min value is obtained by <code class="docutils literal notranslate"><span class="pre">numpy.argmax</span></code> and <code class="docutils literal notranslate"><span class="pre">numpy.argmin</span></code> functions.</p>
+<li><p>The maximum and minimum values in an array are easily found with the <code class="docutils literal notranslate"><span class="pre">numpy.max</span></code> and <code class="docutils literal notranslate"><span class="pre">numpy.min</span></code> functions.</p></li>
+<li><p>The index of the maximum or minimum value (called the max/min argument) is obtained with the <code class="docutils literal notranslate"><span class="pre">numpy.argmax</span></code> and <code class="docutils literal notranslate"><span class="pre">numpy.argmin</span></code> functions.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
 <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>

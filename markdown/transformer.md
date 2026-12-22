@@ -8,7 +8,7 @@
 
 ## Text generation
 * A model that generates text is called a **language model**. What it does is simple: it **predicts the next character** from the text so far.
-* By adding the predicted character to the text and predicting again, the text is generated one character by one.
+* By adding the predicted character to the text and predicting again, the text is generated one character at a time.
 
 ```
 "Once upon a tim"   ──▶  Model  ──▶  "e"
@@ -185,8 +185,8 @@ when the input is 'o be', the next character is ','
 ```
 
 ### Loss function
-* Predicting the next character is the classification problem: choose one from all the characters (67 kinds).
-* The **cross entropy loss** is used for it, which is the extension of the binary cross entropy loss to many classes. In PyTorch, `nn.CrossEntropyLoss` is used.
+* Predicting the next character is a classification problem: the model chooses one from all the characters (67 kinds).
+* The **cross entropy loss** is used for it. It is the extension of the binary cross entropy loss to many classes. In PyTorch, `nn.CrossEntropyLoss` is used.
 * The loss is $-\ln p$, where $p$ is the probability that the model gives to the correct next character.
   - $p = 0.9$ (good prediction) → loss = $-\ln 0.9$ = 0.11
   - $p = 0.1$ (bad prediction) → loss = $-\ln 0.1$ = 2.30
@@ -515,7 +515,7 @@ The cat smiled and looked for her mom. Tim
 | 3 | Self-attention (once) | 74,947 | 2.02 |
 | 4 | Transformer | 620,483 | 1.08 |
 
-* Note that the model has only about 0.6 million parameters and learned from the text of 1 MB. The large language models have more than billions of parameters and learn from far larger text, but the basic mechanism is the same.
+* Note that the model has only about 0.6 million parameters and learned from the text of 1 MB. The large language models have billions of parameters or more and learn from far larger text, but the basic mechanism is the same.
 
 ## Summary
 

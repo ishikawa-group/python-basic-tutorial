@@ -265,8 +265,8 @@
           <section class="tex2jax_ignore mathjax_ignore" id="file">
 <h1>File<a class="headerlink" href="#file" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>In this lecture, we’ll learn how to treat the files in Python.</p></li>
-<li><p>To access the files from Python code, you should use <code class="docutils literal notranslate"><span class="pre">open</span></code> function. When opening a file, you need to specify the <em>mode</em>.</p></li>
+<li><p>In this lecture, we learn how to treat files in Python.</p></li>
+<li><p>To access a file from Python code, use the <code class="docutils literal notranslate"><span class="pre">open</span></code> function. When you open a file, you need to specify the <em>mode</em>.</p></li>
 </ul>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -289,12 +289,12 @@
 </table>
 </div>
 <ul class="simple">
-<li><p>You can choose <em>text</em> or <em>binary</em> mode after the <code class="docutils literal notranslate"><span class="pre">r</span></code>, <code class="docutils literal notranslate"><span class="pre">w</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span></code> character by specifying <code class="docutils literal notranslate"><span class="pre">t</span></code> or <code class="docutils literal notranslate"><span class="pre">b</span></code>. Text mode is used by default.</p></li>
+<li><p>You can also choose the <em>text</em> or <em>binary</em> mode by adding <code class="docutils literal notranslate"><span class="pre">t</span></code> or <code class="docutils literal notranslate"><span class="pre">b</span></code> after <code class="docutils literal notranslate"><span class="pre">r</span></code>, <code class="docutils literal notranslate"><span class="pre">w</span></code>, or <code class="docutils literal notranslate"><span class="pre">a</span></code>. The text mode is used by default.</p></li>
 </ul>
 <section id="open">
 <h2>open<a class="headerlink" href="#open" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>You need to open the file anyway.</p>
+<li><p>First, you need to open the file.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"filename.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>  <span class="c1"># write (the file is made when it does not exist)</span>
 <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"filename.txt"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">)</span>  <span class="c1"># append</span>
 <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"filename.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>  <span class="c1"># read (the file must exist)</span>
@@ -306,7 +306,7 @@
 <section id="write">
 <h2>write<a class="headerlink" href="#write" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>You can write to file with <code class="docutils literal notranslate"><span class="pre">write</span></code> function.</p>
+<li><p>You can write to the file with the <code class="docutils literal notranslate"><span class="pre">write</span></code> function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
 <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"The first line.</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"The second line.</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
@@ -315,34 +315,34 @@
 </div>
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">\n</span></code> means the end of the line (line break).</p></li>
-<li><p>Note that <code class="docutils literal notranslate"><span class="pre">w</span></code> mode will <strong>overwrite</strong> the file. If you want append to a file, use the append mode <code class="docutils literal notranslate"><span class="pre">a</span></code>.</p></li>
+<li><p>Note that the <code class="docutils literal notranslate"><span class="pre">w</span></code> mode will <strong>overwrite</strong> the file. If you want to append to a file, use the append mode <code class="docutils literal notranslate"><span class="pre">a</span></code>.</p></li>
 </ul>
 </section>
 <section id="read">
 <h2>read<a class="headerlink" href="#read" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>To read the file, <code class="docutils literal notranslate"><span class="pre">read</span></code> function can be used. Here we read <code class="docutils literal notranslate"><span class="pre">test.txt</span></code> written above.</p>
+<li><p>To read the file, you can use the <code class="docutils literal notranslate"><span class="pre">read</span></code> function. Here we read <code class="docutils literal notranslate"><span class="pre">test.txt</span></code> written above.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
 <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p>However, <code class="docutils literal notranslate"><span class="pre">read</span></code> gives the whole file in one string, so not very useful for the file with multiple lines (which is usual).</p></li>
-<li><p>Instead, use <code class="docutils literal notranslate"><span class="pre">readlines</span></code></p>
+<li><p>However, <code class="docutils literal notranslate"><span class="pre">read</span></code> gives the whole file as one string. So it is not very useful for a file with multiple lines (which is usual).</p></li>
+<li><p>Instead, use <code class="docutils literal notranslate"><span class="pre">readlines</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
 <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>  <span class="c1"># ['The first line.\n', 'The second line.\n']</span>
 </pre></div>
 </div>
 </li>
-<li><p>This will give the <em>list of strings</em> contained in the file.</p></li>
+<li><p>This gives a <em>list of strings</em>: each line of the file is one string.</p></li>
 </ul>
 </section>
 <section id="close">
 <h2>close<a class="headerlink" href="#close" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>After accessing the file, you should close the file.</p>
+<li><p>After accessing the file, you should close it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"filename.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
 <span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
@@ -353,13 +353,13 @@
 <section id="with-context-manager">
 <h2>with (context manager)<a class="headerlink" href="#with-context-manager" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>You can use <code class="docutils literal notranslate"><span class="pre">with</span></code> statement to open the file, and in this way, you can omit the closing procedure of the file.</p>
+<li><p>You can also open the file with the <code class="docutils literal notranslate"><span class="pre">with</span></code> statement. In this way, you can omit closing the file.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Some string</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </li>
-<li><p>reading text file</p>
+<li><p>The following reads a text file line by line.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"test.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
     <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">line</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
@@ -367,8 +367,8 @@
 </pre></div>
 </div>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">strip</span></code> is the function to remove change-line characters.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">with</span></code> statement works with any “context manager” that needs setup/cleanup. For example, in PyTorch:</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">strip</span></code> is a function that removes the line break characters.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">with</span></code> statement works with any “context manager”, that is, something that needs setup and cleanup. For example, in PyTorch:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
 

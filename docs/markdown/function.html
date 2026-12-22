@@ -266,9 +266,9 @@
 <h1>Function<a class="headerlink" href="#function" title="Link to this heading">¶</a></h1>
 <ul>
 <li><p>In this lecture, we learn how to define and use functions in Python.</p></li>
-<li><p>A <strong>function</strong> summarizes several instructions (or commands) into one.</p></li>
-<li><p>First you <strong>define</strong> a function, then you <strong>call</strong> it to use.</p></li>
-<li><p>Let’s try to calculate the average score of Math, English, and Science for students A and B.</p>
+<li><p>A <strong>function</strong> puts several instructions (or commands) together into one.</p></li>
+<li><p>First you <strong>define</strong> a function, and then you <strong>call</strong> it to use it.</p></li>
+<li><p>As an example, let’s calculate the average scores of Math, English, and Science for students A and B.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stu_A_score</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Math"</span><span class="p">:</span> <span class="mi">89</span><span class="p">,</span> <span class="s2">"English"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"Science"</span><span class="p">:</span> <span class="mi">86</span><span class="p">}</span>
 <span class="n">stu_B_score</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Math"</span><span class="p">:</span> <span class="mi">59</span><span class="p">,</span> <span class="s2">"English"</span><span class="p">:</span> <span class="mi">70</span><span class="p">,</span> <span class="s2">"Science"</span><span class="p">:</span> <span class="mi">65</span><span class="p">}</span>
 
@@ -279,7 +279,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>Clearly, taking average is common procedure so you do not want to write it twice.</p>
+<li><p>Taking the average is a common procedure, so you do not want to write it twice. With a function, you write it only once.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">scores</span><span class="p">):</span>
     <span class="nb">sum</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">scores</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -301,13 +301,13 @@
 <section id="basic">
 <h2>Basic<a class="headerlink" href="#basic" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>You can define a function like</p>
+<li><p>You can define a function with <code class="docutils literal notranslate"><span class="pre">def</span></code>, like</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">():</span>
     <span class="k">return</span> <span class="s2">"hello"</span>
 </pre></div>
 </div>
 </li>
-<li><p>A function will <code class="docutils literal notranslate"><span class="pre">return</span></code> the result when it is called, and returned value will be stored to other variable.</p>
+<li><p>A function <code class="docutils literal notranslate"><span class="pre">return</span></code>s the result when it is called. The returned value can be stored in a variable.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">say_hello</span><span class="p">():</span>
     <span class="k">return</span> <span class="s2">"hello"</span>
 
@@ -324,7 +324,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>But I recommend writing return for safety. If no need to return, you can put <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
+<li><p>However, I recommend writing <code class="docutils literal notranslate"><span class="pre">return</span></code> to be safe. If there is nothing to return, you can return <code class="docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">say_hello3</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">None</span>
@@ -345,7 +345,7 @@
 <section id="argument">
 <h2>Argument<a class="headerlink" href="#argument" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p><strong>argument</strong> is the variable that one passes to the function. The function usually does some procedure using that argument. You can pass an argument to the function, like</p>
+<li><p>An <strong>argument</strong> is a variable that you pass to the function. The function usually does some procedure using the argument. You can pass an argument like</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">say_something</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
     <span class="k">return</span> <span class="kc">None</span>
@@ -354,7 +354,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>You can set the default value for arguments like</p>
+<li><p>You can set a default value for an argument, like</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">say_something</span><span class="p">(</span><span class="n">s</span><span class="o">=</span><span class="s2">"hello"</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">s</span>
@@ -364,7 +364,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>You can use multiple arguments</p>
+<li><p>You can also use multiple arguments.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">combine_string</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span><span class="p">):</span>
     <span class="n">new_string</span> <span class="o">=</span> <span class="n">s1</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">s2</span>
     <span class="k">return</span> <span class="n">new_string</span>
@@ -374,7 +374,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>You can also use multiple return-value, as</p>
+<li><p>You can also return multiple values, as</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">say_strong</span><span class="p">(</span><span class="n">s1</span><span class="p">,</span> <span class="n">s2</span><span class="p">):</span>
     <span class="n">s1new</span> <span class="o">=</span> <span class="n">s1</span> <span class="o">+</span> <span class="s2">"!"</span>
     <span class="n">s2new</span> <span class="o">=</span> <span class="n">s2</span> <span class="o">+</span> <span class="s2">"!"</span>
@@ -390,8 +390,8 @@
 <section id="scope-of-variables">
 <h2>Scope of variables<a class="headerlink" href="#scope-of-variables" title="Link to this heading">¶</a></h2>
 <ul>
-<li><p>When you define the function, you have to know about the <em>scope</em> of variables.</p></li>
-<li><p>The variables defined <em>inside</em> the function cannot be used outside the function.</p>
+<li><p>When you define a function, you have to know about the <em>scope</em> of variables.</p></li>
+<li><p>A variable defined <em>inside</em> the function cannot be used outside the function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hello</span><span class="p">():</span>
   <span class="n">i</span> <span class="o">=</span> <span class="mi">10</span>
   <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
@@ -402,8 +402,8 @@
 </pre></div>
 </div>
 </li>
-<li><p>This is because <code class="docutils literal notranslate"><span class="pre">i</span></code> in the above function is <em>local variable</em>.</p></li>
-<li><p>Instead, variables defined outside the function is <em>global variable</em> so they can be accessed even inside the function.</p>
+<li><p>This is because <code class="docutils literal notranslate"><span class="pre">i</span></code> in the above function is a <em>local variable</em>.</p></li>
+<li><p>On the other hand, a variable defined outside the function is a <em>global variable</em>, so it can be accessed even inside the function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">i</span> <span class="o">=</span> <span class="mi">10</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">hello</span><span class="p">():</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>

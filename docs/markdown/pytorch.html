@@ -266,8 +266,8 @@
 <h1>PyTorch Basics<a class="headerlink" href="#pytorch-basics" title="Link to this heading">¶</a></h1>
 <ul class="simple">
 <li><p>PyTorch is a deep learning library developed by Meta (Facebook).</p></li>
-<li><p>It provides tensors (like NumPy arrays but with GPU support).</p></li>
-<li><p>It also supports automatic differentiation for building neural networks.</p></li>
+<li><p>It provides tensors, which are like NumPy arrays but can also be used on GPU.</p></li>
+<li><p>It also calculates the gradients automatically (automatic differentiation), which is needed to train neural networks.</p></li>
 <li><p>In this page, we first train the simplest neural network. After that, the functions of PyTorch used in the later pages are explained one by one.</p></li>
 </ul>
 <section id="first-example-training-one-neuron">
@@ -324,7 +324,7 @@ w = 2.00, b = 1.00
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">torch.tensor</span></code> makes a <em>tensor</em>: a multi-dimensional array like the array of NumPy. It is used for the data and the weights of the model.</p></li>
 <li><p>In the example, there are four data, and each of them has one number (so they are written as <code class="docutils literal notranslate"><span class="pre">[1.0]</span></code>, <code class="docutils literal notranslate"><span class="pre">[2.0]</span></code>, …). The answers follow <span class="math notranslate nohighlight">\(y = 2x + 1\)</span>, but this rule is not given to the model.</p></li>
-<li><p>Two basics you will see all the time are <code class="docutils literal notranslate"><span class="pre">shape</span></code> (size) and <code class="docutils literal notranslate"><span class="pre">dtype</span></code> (type).</p></li>
+<li><p>A tensor has <code class="docutils literal notranslate"><span class="pre">shape</span></code> (its size) and <code class="docutils literal notranslate"><span class="pre">dtype</span></code> (the type of its values). You will see these two very often.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
@@ -392,7 +392,7 @@ w = 2.00, b = 1.00
 <section id="nn-module-defining-models">
 <span id="nnmodule-defining-models"></span><h2>nn.Module (defining models)<a class="headerlink" href="#nn-module-defining-models" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Neural networks are defined as classes that inherit from <code class="docutils literal notranslate"><span class="pre">nn.Module</span></code>.</p></li>
+<li><p>A neural network is defined as a class that inherits from <code class="docutils literal notranslate"><span class="pre">nn.Module</span></code>. The layers are made in <code class="docutils literal notranslate"><span class="pre">__init__</span></code>, and the calculation is written in <code class="docutils literal notranslate"><span class="pre">forward</span></code>.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
@@ -420,7 +420,7 @@ w = 2.00, b = 1.00
 <section id="nn-sequential">
 <span id="nnsequential"></span><h2>nn.Sequential<a class="headerlink" href="#nn-sequential" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>For simple networks, you can use <code class="docutils literal notranslate"><span class="pre">nn.Sequential</span></code> to stack layers.</p></li>
+<li><p>For a simple network, you can use <code class="docutils literal notranslate"><span class="pre">nn.Sequential</span></code> instead of a class. It applies the layers in the written order.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
 
@@ -522,9 +522,9 @@ w = 2.00, b = 1.00
 <section id="dataloader">
 <h2>DataLoader<a class="headerlink" href="#dataloader" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">DataLoader</span></code> turns a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> into an iterator of <strong>mini-batches</strong>.</p></li>
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> to control batch size and <code class="docutils literal notranslate"><span class="pre">shuffle=True</span></code> for training.</p></li>
-<li><p>Very small example:</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DataLoader</span></code> divides the data (a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>) into small groups called <strong>mini-batches</strong>, and gives them one by one in a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_size</span></code> is the number of data in one mini-batch. <code class="docutils literal notranslate"><span class="pre">shuffle=True</span></code> changes the order of the data randomly, and it is used for the training.</p></li>
+<li><p>The following is a very small example.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span><span class="p">,</span> <span class="n">TensorDataset</span>
@@ -544,7 +544,7 @@ w = 2.00, b = 1.00
 <section id="torch-no-grad">
 <span id="torchno_grad"></span><h2>torch.no_grad()<a class="headerlink" href="#torch-no-grad" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Disable gradient computation during inference (saves memory).</p></li>
+<li><p>Inside <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">torch.no_grad():</span></code>, the gradients are not calculated, which saves memory. It is used for the inference: when the model is only used and not trained.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
@@ -569,9 +569,9 @@ w = 2.00, b = 1.00
 <h2>Running the scripts of the following pages<a class="headerlink" href="#running-the-scripts-of-the-following-pages" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>The pages <a class="reference internal" href="gan_basic.html"><span class="std std-doc">GAN basics</span></a>, <a class="reference internal" href="gan_advanced.html"><span class="std std-doc">GAN advanced</span></a> and <a class="reference internal" href="transformer.html"><span class="std std-doc">Transformer</span></a> make a program <strong>step by step</strong>. The first script (e.g. <code class="docutils literal notranslate"><span class="pre">mnist_gan00.py</span></code>) is a <strong>skeleton</strong>: only the flow of the program is written, as comments. The script of each step (<code class="docutils literal notranslate"><span class="pre">mnist_gan01.py</span></code>, <code class="docutils literal notranslate"><span class="pre">mnist_gan02.py</span></code>, …) is the previous script with some code added or changed. Each script can be executed by itself.</p></li>
-<li><p>Only this part is shown in the pages. It does not work when only it is pasted into a code cell, so execute the whole script with <code class="docutils literal notranslate"><span class="pre">%run</span></code>. (The small examples in the pages can be executed by themselves.)</p></li>
+<li><p>In the pages, only the added or changed part is shown. This part alone does not work when it is pasted into a code cell, so execute the whole script with <code class="docutils literal notranslate"><span class="pre">%run</span></code>. (The small examples in the pages can be executed by themselves.)</p></li>
 <li><p>The first scripts end with a short part named <code class="docutils literal notranslate"><span class="pre">Check</span></code>, which shows the result of that step. The next step replaces it.</p></li>
-<li><p>In Google Colab:</p>
+<li><p>In Google Colab, do as follows.</p>
 <ul>
 <li><p>To use GPU, choose the GPU runtime <strong>before</strong> downloading the repository (see <a class="reference internal" href="setup.html"><span class="std std-doc">Environment setup</span></a>). Changing the runtime later deletes the downloaded files.</p></li>
 <li><p>Download the repository once, move to the directory of the page (<code class="docutils literal notranslate"><span class="pre">gan</span></code> or <code class="docutils literal notranslate"><span class="pre">transformer</span></code>), and execute the scripts:</p>

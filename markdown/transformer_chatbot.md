@@ -152,7 +152,7 @@ BOT: You are welcome!
 * The bot answers correctly to the kinds of questions in `data/chat.txt`, and remembers the name told before: when the bot writes `Your name is`, the attention looks back at the name in the earlier line.
 * However, the bot has clear limitations.
   - **Unknown questions**: to `tell me a joke`, which is not in the data, it wrote a strange answer.
-  - **New words**: a name that is not in `data/chat.txt` is sometimes copied wrongly. For example, the bot wrote `Daike` for `Daisuke`. It learned to copy names to some extent (thanks to the random names), but not perfectly.
+  - **New words**: a name that is not in `data/chat.txt` is sometimes copied wrongly. For example, the bot wrote `Daike` for `Daisuke`. Because of the random names, it learned to copy names to some extent, but not perfectly.
   - **Length of the text**: the model looks at the last `block_size` = 128 characters only. When the name was told more than 128 characters before, the bot cannot find it: in one conversation, it answered `Your name is Berlin.` just after talking about Germany. Large language models also have such a limit (called the *context length*), but it is much longer (tens of thousands of tokens or more).
 * The bot always chooses the character with the highest score, so the same question always gets the same answer in your environment, but it may be different from this page.
 * **Extension: a pretrained model.** Real chatbots use far larger models, trained with a huge amount of text and then with conversations. Many of such models are published, and they can be used with the [transformers](https://huggingface.co/docs/transformers) library of Hugging Face (already installed in Google Colab).
