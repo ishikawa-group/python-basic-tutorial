@@ -300,9 +300,10 @@
 </pre></div>
 </div>
 </li>
-<li><p>Class needs <em>at least one argument</em>, and <code class="docutils literal notranslate"><span class="pre">self</span></code> is used for this purpose. It means the instance itself, and <em>should always be included</em>.</p></li>
+<li><p>A method needs <em>at least one argument</em>, and <code class="docutils literal notranslate"><span class="pre">self</span></code> is used for this purpose. It means the instance itself, and <em>should always be included</em>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">sum</span></code> and <code class="docutils literal notranslate"><span class="pre">set</span></code> are the methods belonging to <code class="docutils literal notranslate"><span class="pre">SimpleData</span></code>.</p></li>
-<li><p>In <code class="docutils literal notranslate"><span class="pre">set</span></code>, the <em>instance variables</em> <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span></code> are set.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">=</span> <span class="pre">0</span></code> and <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">=</span> <span class="pre">0</span></code> at the top are <em>class variables</em>: they are shared by all the instances, and they are used as the initial values here.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">set</span></code>, the <em>instance variables</em> <code class="docutils literal notranslate"><span class="pre">self.a</span></code> and <code class="docutils literal notranslate"><span class="pre">self.b</span></code> are set. Each instance has its own values.</p></li>
 <li><p>You can use the above class in the main routine, as</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data1</span> <span class="o">=</span> <span class="n">SimpleData</span><span class="p">()</span>
 <span class="n">data1</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
@@ -407,7 +408,7 @@
 </pre></div>
 </div>
 </li>
-<li><p>These methods are commonly used in PyTorch Dataset classes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">__len__</span></code> and <code class="docutils literal notranslate"><span class="pre">__getitem__</span></code> are commonly used in PyTorch Dataset classes.</p></li>
 </ul>
 </section>
 <hr class="docutils" />

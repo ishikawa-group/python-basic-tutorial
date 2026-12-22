@@ -22,8 +22,8 @@
 ```python
 a = 1.23
 print(f"a = {a}")         # simplest
-print(f"a = {a:.2f}")     # float with 2 decimal points
-print(f"a = {a:10.5f}")   # 5 decimal points with field length of 10
+print(f"a = {a:.2f}")     # float with 2 decimal places
+print(f"a = {a:10.5f}")   # 5 decimal places with field length of 10
 print(f"a = {a:<10.5f}")  # left align
 print(f"a = {a:>10.5f}")  # right align
 print(f"a = {a:10.5e}")   # exponential
@@ -34,8 +34,8 @@ print(f"a = {a}, b={b}")
 
 ## Exercise
 1. Define the variables `name` (string) and `age` (integer), and print them in one sentence like "My name is John and I am 20 years old." using the f-string.
-2. Define `pi = 3.14159265`, and print it (a) as a float with 2 decimal points, (b) in the exponential format with 3 decimal points, and (c) as a float with 4 decimal points, right aligned in the field length of 12.
-3. With a `for` loop, print `i` and its square root `i ** 0.5` for `i` = 1, 2, ..., 5, in one line each. Print the square root with 3 decimal points in the field length of 8, like the following.
+2. Define `pi = 3.14159265`, and print it (a) as a float with 2 decimal places, (b) in the exponential format with 3 decimal places, and (c) as a float with 4 decimal places, right aligned in the field length of 12.
+3. With a `for` loop, print `i` and its square root `i ** 0.5` for `i` = 1, 2, ..., 5, in one line each. Print the square root with 3 decimal places in the field length of 8, like the following.
 
 ```
 1    1.000

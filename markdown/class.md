@@ -28,9 +28,10 @@
           self.a = a
           self.b = b
   ```
-* Class needs *at least one argument*, and `self` is used for this purpose. It means the instance itself, and *should always be included*.
+* A method needs *at least one argument*, and `self` is used for this purpose. It means the instance itself, and *should always be included*.
 * `sum` and `set` are the methods belonging to `SimpleData`.
-* In `set`, the *instance variables* `a` and `b` are set.
+* `a = 0` and `b = 0` at the top are *class variables*: they are shared by all the instances, and they are used as the initial values here.
+* In `set`, the *instance variables* `self.a` and `self.b` are set. Each instance has its own values.
 
 * You can use the above class in the main routine, as
   ```python
@@ -109,7 +110,7 @@
   print(my_list[0])  # => 10
   print(my_list[2])  # => 30
   ```
-* These methods are commonly used in PyTorch Dataset classes.
+* `__len__` and `__getitem__` are commonly used in PyTorch Dataset classes.
 
 ---
 

@@ -22,7 +22,7 @@
   plt.ylabel("f = cos(x)")
   plt.show()
   ```
-* Do not forget to call the `show` function. Otherwise, the plot is made but not shown.
+* Do not forget to call the `show` function. In a script, the plot is made but not shown without it. (In Google Colab, the plot is shown even without it.)
 
 ### Scatter plot
 * By changing `plot` to `scatter`, you can make a scatter plot.
@@ -74,7 +74,7 @@
 
 ## Figure and Axes
 * In matplotlib, there are two ways to make plots.
-* One way is to use `plt.plot()`, which is shown above. This way is similar to MATLAB (actually, MATplotlib means MATLAB-like plot library).
+* One way is to use `plt.plot()`, which is shown above. This way is similar to MATLAB (the name Matplotlib comes from MATLAB).
 * The other way is to use the `Figure` and `Axes` objects. `Figure` controls the figure part, and `Axes` controls the axes part of each figure.
 * This way is more advanced, but I recommend using it because it gives finer control of the figure.
 

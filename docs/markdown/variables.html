@@ -358,7 +358,7 @@
 <h2>comment<a class="headerlink" href="#comment" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>A comment starts with <code class="docutils literal notranslate"><span class="pre">#</span></code>. This is a single-line comment.</p></li>
-<li><p>A comment with multiple lines is written between two <code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;</span></code>.</p>
+<li><p>The text between two <code class="docutils literal notranslate"><span class="pre">&quot;&quot;&quot;</span></code> can have multiple lines. It is actually a string, but it is often used as a comment with multiple lines.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># this is a comment.</span>
 
 <span class="sd">"""</span>
@@ -422,7 +422,7 @@
 <td><p>-</p></td>
 </tr>
 <tr class="row-odd"><td><p>==</p></td>
-<td><p>identical</p></td>
+<td><p>equal</p></td>
 <td><p>a == 1 (returns True or False)</p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\gt\)</span></p></td>
@@ -490,12 +490,12 @@
 <td><p>a //= 2 means a = a // 2</p></td>
 </tr>
 <tr class="row-even"><td><p>&amp;=</p></td>
-<td><p>replace after logical and</p></td>
+<td><p>replace after bitwise and</p></td>
 <td><p>a &amp;= 2 means a = a &amp; 2</p></td>
 </tr>
 <tr class="row-odd"><td><p></p></td>
 <td><p>=</p></td>
-<td><p>replace after logical or</p></td>
+<td><p>replace after bitwise or</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Others</strong></p></td>
 <td><p>-</p></td>
@@ -507,7 +507,7 @@
 </tr>
 <tr class="row-even"><td><p>is</p></td>
 <td><p>identity operator</p></td>
-<td><p>a is 1</p></td>
+<td><p>a is None</p></td>
 </tr>
 </tbody>
 </table>

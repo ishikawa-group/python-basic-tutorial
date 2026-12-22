@@ -351,7 +351,7 @@
 <section id="fully-connected-layers">
 <h2>Fully Connected Layers<a class="headerlink" href="#fully-connected-layers" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>After the convolutional and pooling layers, the feature maps are flattened into a 1D vector (<code class="docutils literal notranslate"><span class="pre">nn.Flatten</span></code>).</p></li>
+<li><p>After the convolutional and pooling layers, the feature maps of each image are flattened into a 1D vector (<code class="docutils literal notranslate"><span class="pre">nn.Flatten</span></code>).</p></li>
 <li><p>The vector is passed to <strong>fully connected (FC) layers</strong>: the layers of the MLP (<code class="docutils literal notranslate"><span class="pre">nn.Linear</span></code>). The last FC layer usually has as many neurons as the classes.</p></li>
 <li><p>The following is a small CNN that classifies a 28x28 grayscale image into 10 classes.</p></li>
 </ul>

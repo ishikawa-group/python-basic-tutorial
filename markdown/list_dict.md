@@ -4,13 +4,13 @@
 ## list
 * A set of variables can be stored in a *list*.
   ```python
-  float_list  = [1, 2, 3]
+  number_list  = [1, 2, 3]
   string_list = ["A", "B", "Three"]
   ```
 * Each element in the list can be accessed with its *index*.
   ```python
-  float_list[0]  # => 1
-  float_list[0] = 0  # replacing the element
+  number_list[0]  # => 1
+  number_list[0] = 0  # replacing the element
   ```
 * Note that **in Python, the index starts with zero (not one)**: `list[0]` is the first element and `list[1]` is the second element.
 * You can get the length of the list with the `len` function.
@@ -52,11 +52,12 @@
 * You can take a part of the list as follows: `x[start=0 : stop=size : step=1]` (the values shown are the defaults).
 * This is called *slicing*. In the script, you write it like
   ```python
-  a = [1]*10
+  a = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
   print(a[:])    # all elements
-  print(a[0:9])  # from 0 to 8 (not 9!)
-  print(a[:5])   # from 0 to 4
-  print(a[4:])   # from 5 to the last(10)
+  print(a[0:9])  # index 0 to 8 (not 9!)
+  print(a[:5])   # index 0 to 4
+  print(a[4:])   # index 4 to the last
+  print(a[::2])  # every second element
   ```
 
 ## Tuple

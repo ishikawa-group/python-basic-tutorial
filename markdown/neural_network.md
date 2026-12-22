@@ -32,7 +32,7 @@
 ```
 
 * A single LTU can be used for simple linear binary classification. It calculates the weighted sum of the inputs. If the result is larger than a threshold, it outputs the positive class. Otherwise, it outputs the negative class.
-* For example, a single LTU can classify iris flowers from the petal length and width. Training an LTU means finding the right values of the weights $w_0$, $w_1$, and $w_2$.
+* For example, a single LTU can classify iris flowers from the petal length and width. Training an LTU means finding the right values of the weights $w_1$ and $w_2$ and of the threshold.
 
 ### Multi-layer perceptron
 * A multi-layer perceptron (MLP) usually has three kinds of layers. The first is one input layer, which only passes the inputs to the next layer. Then there are one or more layers of LTUs (called *hidden layers*), and one last layer of LTUs (called the output layer).
@@ -116,15 +116,15 @@ $$
 * Here, $y_i$ is the answer of the $i$-th data, and $\hat{y}_i$ is the output of the network for it. When the outputs are close to the answers, the MSE loss is small.
 
 **Binary cross entropy (BCE) loss**
-* An MLP is often used for classification. In that case, each output corresponds to a different binary class.
+* An MLP is often used for classification.
 * Let's consider the binary classification problem. In this problem, the machine learning model classifies each sample into 0 or 1.
 * The classifier calculates the probability of the class for each sample. A good classifier has a small loss. In the binary classification problem, the binary cross entropy (BCE) loss is often used.
 
 $$
-BCE = -\frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left\{ y_i\ln p(y_i) + (1-y_i)\ln(1-p(y_i)) \right\}
+BCE = -\frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left\{ y_i\ln p_i + (1-y_i)\ln(1-p_i) \right\}
 $$
 
-* Here, $y_i$ is the actual class label (e.g. 0 or 1) obtained from the labeled data. $p(y_i)$ is the probability of that class, calculated by the model. When $p(y_i)$ is close to $y_i$, the BCE loss is small.
+* Here, $y_i$ is the actual class label (e.g. 0 or 1) obtained from the labeled data. $p_i$ is the probability of the class 1 for the $i$-th data, calculated by the model. When $p_i$ is close to $y_i$, the BCE loss is small.
 
 ## Next step
 * In the [next page](./pytorch.md), we train the simplest neural network (one neuron) with PyTorch, following the four steps of [Backpropagation](#backpropagation).

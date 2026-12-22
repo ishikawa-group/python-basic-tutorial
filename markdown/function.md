@@ -16,10 +16,10 @@
 * Taking the average is a common procedure, so you do not want to write it twice. With a function, you write it only once.
   ```python
   def average(scores):
-      sum = 0
+      total = 0
       for key, val in scores.items():
-          sum += val
-      ave = sum/len(scores)
+          total += val
+      ave = total/len(scores)
       return ave
 
   stu_A_score = {"Math": 89, "English": 30, "Science": 86}
@@ -115,9 +115,9 @@
 * A variable defined *inside* the function cannot be used outside the function.
   ```python
   def hello():
-    i = 10
-    print(i)
-    return
+      i = 10
+      print(i)
+      return
 
   hello()   # => 10
   print(i)  # => not defined

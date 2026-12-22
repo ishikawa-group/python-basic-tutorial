@@ -732,7 +732,7 @@ Wharbin. f giry toonga y t, d lpund fan fthe Splor averbe Tid as tollindacknd Th
 </div>
 <ul class="simple">
 <li><p>Before the training, the model gives random scores, so the generated text is just a row of random characters.</p></li>
-<li><p>At the first step the loss is about 4.7. If the model gave the same probability 1/67 to all the characters, the loss would be <span class="math notranslate nohighlight">\(-\ln(1/67) = \ln 67 = 4.20\)</span>. The untrained model gives random scores, so the loss is a little larger than that: it knows nothing yet.</p></li>
+<li><p>At the first step the loss is about 4.7. If the model gave the same probability 1/67 to all the characters, the loss would be <span class="math notranslate nohighlight">\(-\ln(1/67) = \ln 67 = 4.20\)</span>. The untrained model gives random scores, so the loss is larger than that: it knows nothing yet.</p></li>
 <li><p>The loss decreases to about 2.3, and does not become lower than that, because the model looks at one character only.</p></li>
 <li><p>The text generated after the training still has almost no words, but it is clearly different from that before the training: the frequent pairs of characters such as “th” and “he” appear, and the lengths of the “words” are similar to those of English.</p></li>
 <li><p>Now we have a complete program: data → model → generation → training. In the following steps, we improve the model only.</p></li>

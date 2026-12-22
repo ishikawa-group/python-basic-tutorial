@@ -281,10 +281,10 @@
 </li>
 <li><p>Taking the average is a common procedure, so you do not want to write it twice. With a function, you write it only once.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">scores</span><span class="p">):</span>
-    <span class="nb">sum</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">scores</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="nb">sum</span> <span class="o">+=</span> <span class="n">val</span>
-    <span class="n">ave</span> <span class="o">=</span> <span class="nb">sum</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">+=</span> <span class="n">val</span>
+    <span class="n">ave</span> <span class="o">=</span> <span class="n">total</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">ave</span>
 
 <span class="n">stu_A_score</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Math"</span><span class="p">:</span> <span class="mi">89</span><span class="p">,</span> <span class="s2">"English"</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"Science"</span><span class="p">:</span> <span class="mi">86</span><span class="p">}</span>
@@ -393,9 +393,9 @@
 <li><p>When you define a function, you have to know about the <em>scope</em> of variables.</p></li>
 <li><p>A variable defined <em>inside</em> the function cannot be used outside the function.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">hello</span><span class="p">():</span>
-  <span class="n">i</span> <span class="o">=</span> <span class="mi">10</span>
-  <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-  <span class="k">return</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="k">return</span>
 
 <span class="n">hello</span><span class="p">()</span>   <span class="c1"># =&gt; 10</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>  <span class="c1"># =&gt; not defined</span>

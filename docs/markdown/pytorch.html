@@ -265,7 +265,7 @@
           <section class="tex2jax_ignore mathjax_ignore" id="pytorch-basics">
 <h1>PyTorch Basics<a class="headerlink" href="#pytorch-basics" title="Link to this heading">¶</a></h1>
 <ul class="simple">
-<li><p>PyTorch is a deep learning library developed by Meta (Facebook).</p></li>
+<li><p>PyTorch is a deep learning library originally developed by Meta (Facebook).</p></li>
 <li><p>It provides tensors, which are like NumPy arrays but can also be used on GPU.</p></li>
 <li><p>It also calculates the gradients automatically (automatic differentiation), which is needed to train neural networks.</p></li>
 <li><p>In this page, we first train the simplest neural network. After that, the functions of PyTorch used in the later pages are explained one by one.</p></li>
@@ -449,7 +449,7 @@ w = 2.00, b = 1.00
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Flatten</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nn.Flatten()</span></code></p></td>
-<td><p>Flatten tensor to 1D</p></td>
+<td><p>Flatten each data to a 1D vector</p></td>
 </tr>
 </tbody>
 </table>
@@ -478,16 +478,16 @@ w = 2.00, b = 1.00
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn.LeakyReLU</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nn.LeakyReLU(0.2)</span></code></p></td>
 <td><p>(-∞, ∞)</p></td>
-<td><p>Avoid dead gradients</p></td>
+<td><p>Keep a small gradient for negative inputs</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Tanh</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nn.Tanh()</span></code></p></td>
-<td><p>[-1, 1]</p></td>
+<td><p>(-1, 1)</p></td>
 <td><p>Image output</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nn.Sigmoid</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">nn.Sigmoid()</span></code></p></td>
-<td><p>[0, 1]</p></td>
+<td><p>(0, 1)</p></td>
 <td><p>Binary classification</p></td>
 </tr>
 </tbody>

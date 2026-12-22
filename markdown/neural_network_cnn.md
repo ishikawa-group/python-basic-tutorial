@@ -74,7 +74,7 @@ print(pool(x))             # [[4., 1.], [2., 8.]]: the maximum of each 2x2 windo
 ```
 
 ## Fully Connected Layers
-* After the convolutional and pooling layers, the feature maps are flattened into a 1D vector (`nn.Flatten`).
+* After the convolutional and pooling layers, the feature maps of each image are flattened into a 1D vector (`nn.Flatten`).
 * The vector is passed to **fully connected (FC) layers**: the layers of the MLP (`nn.Linear`). The last FC layer usually has as many neurons as the classes.
 * The following is a small CNN that classifies a 28x28 grayscale image into 10 classes.
 

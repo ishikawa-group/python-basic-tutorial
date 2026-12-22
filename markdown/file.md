@@ -36,6 +36,7 @@
   f = open("test.txt", "r")
   lines = f.read()
   print(lines)
+  f.close()
   ```
 * However, `read` gives the whole file as one string. So it is not very useful for a file with multiple lines (which is usual).
 * Instead, use `readlines`.
@@ -43,6 +44,7 @@
   f = open("test.txt", "r")
   lines = f.readlines()
   print(lines)  # ['The first line.\n', 'The second line.\n']
+  f.close()
   ```
 * This gives a *list of strings*: each line of the file is one string.
 
@@ -66,7 +68,7 @@
           line = line.strip()
           print(line)
   ```
-* `strip` is a function that removes the line break characters.
+* `strip` is a function that removes the spaces and the line break characters at both ends of a string.
 
 * The `with` statement works with any "context manager", that is, something that needs setup and cleanup. For example, in PyTorch:
   ```python

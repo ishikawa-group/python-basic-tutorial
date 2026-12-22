@@ -300,7 +300,7 @@
 </a>
 <ul class="simple">
 <li><p>A single LTU can be used for simple linear binary classification. It calculates the weighted sum of the inputs. If the result is larger than a threshold, it outputs the positive class. Otherwise, it outputs the negative class.</p></li>
-<li><p>For example, a single LTU can classify iris flowers from the petal length and width. Training an LTU means finding the right values of the weights <span class="math notranslate nohighlight">\(w_0\)</span>, <span class="math notranslate nohighlight">\(w_1\)</span>, and <span class="math notranslate nohighlight">\(w_2\)</span>.</p></li>
+<li><p>For example, a single LTU can classify iris flowers from the petal length and width. Training an LTU means finding the right values of the weights <span class="math notranslate nohighlight">\(w_1\)</span> and <span class="math notranslate nohighlight">\(w_2\)</span> and of the threshold.</p></li>
 </ul>
 <section id="multi-layer-perceptron">
 <h3>Multi-layer perceptron<a class="headerlink" href="#multi-layer-perceptron" title="Link to this heading">¶</a></h3>
@@ -432,16 +432,16 @@
 </ul>
 <p><strong>Binary cross entropy (BCE) loss</strong></p>
 <ul class="simple">
-<li><p>An MLP is often used for classification. In that case, each output corresponds to a different binary class.</p></li>
+<li><p>An MLP is often used for classification.</p></li>
 <li><p>Let’s consider the binary classification problem. In this problem, the machine learning model classifies each sample into 0 or 1.</p></li>
 <li><p>The classifier calculates the probability of the class for each sample. A good classifier has a small loss. In the binary classification problem, the binary cross entropy (BCE) loss is often used.</p></li>
 </ul>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
-\[BCE = -\frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left\{ y_i\ln p(y_i) + (1-y_i)\ln(1-p(y_i)) \right\}\]</div>
+\[BCE = -\frac{1}{N_{sample}}\sum_{i=1}^{N_{sample}}\left\{ y_i\ln p_i + (1-y_i)\ln(1-p_i) \right\}\]</div>
 </div>
 <ul class="simple">
-<li><p>Here, <span class="math notranslate nohighlight">\(y_i\)</span> is the actual class label (e.g. 0 or 1) obtained from the labeled data. <span class="math notranslate nohighlight">\(p(y_i)\)</span> is the probability of that class, calculated by the model. When <span class="math notranslate nohighlight">\(p(y_i)\)</span> is close to <span class="math notranslate nohighlight">\(y_i\)</span>, the BCE loss is small.</p></li>
+<li><p>Here, <span class="math notranslate nohighlight">\(y_i\)</span> is the actual class label (e.g. 0 or 1) obtained from the labeled data. <span class="math notranslate nohighlight">\(p_i\)</span> is the probability of the class 1 for the <span class="math notranslate nohighlight">\(i\)</span>-th data, calculated by the model. When <span class="math notranslate nohighlight">\(p_i\)</span> is close to <span class="math notranslate nohighlight">\(y_i\)</span>, the BCE loss is small.</p></li>
 </ul>
 </section>
 </section>

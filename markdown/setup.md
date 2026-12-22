@@ -157,7 +157,7 @@ Then run the following.
 
 ### Installing pip
 * `pip` is the Python package manager.
-* If pyenv is installed, pip is installed automatically.
+* pip is installed together with Python, so you can use it after installing Python with pyenv.
 * If it is not installed, run the following commands to install it (both Windows WSL2 and MacOS).
   1. `curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py`
   2. `python get-pip.py`

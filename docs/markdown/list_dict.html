@@ -271,14 +271,14 @@
 <h2>list<a class="headerlink" href="#list" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p>A set of variables can be stored in a <em>list</em>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">float_list</span>  <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">number_list</span>  <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
 <span class="n">string_list</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"A"</span><span class="p">,</span> <span class="s2">"B"</span><span class="p">,</span> <span class="s2">"Three"</span><span class="p">]</span>
 </pre></div>
 </div>
 </li>
 <li><p>Each element in the list can be accessed with its <em>index</em>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">float_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># =&gt; 1</span>
-<span class="n">float_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># replacing the element</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">number_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>  <span class="c1"># =&gt; 1</span>
+<span class="n">number_list</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># replacing the element</span>
 </pre></div>
 </div>
 </li>
@@ -329,11 +329,12 @@
 <ul>
 <li><p>You can take a part of the list as follows: <code class="docutils literal notranslate"><span class="pre">x[start=0</span> <span class="pre">:</span> <span class="pre">stop=size</span> <span class="pre">:</span> <span class="pre">step=1]</span></code> (the values shown are the defaults).</p></li>
 <li><p>This is called <em>slicing</em>. In the script, you write it like</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">10</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[:])</span>    <span class="c1"># all elements</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">9</span><span class="p">])</span>  <span class="c1"># from 0 to 8 (not 9!)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>   <span class="c1"># from 0 to 4</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">4</span><span class="p">:])</span>   <span class="c1"># from 5 to the last(10)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">9</span><span class="p">])</span>  <span class="c1"># index 0 to 8 (not 9!)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[:</span><span class="mi">5</span><span class="p">])</span>   <span class="c1"># index 0 to 4</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">4</span><span class="p">:])</span>   <span class="c1"># index 4 to the last</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">a</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>  <span class="c1"># every second element</span>
 </pre></div>
 </div>
 </li>

@@ -8,8 +8,10 @@
   if a > 0:
       print("a is larger than zero")
   else:
-      print("a is smaller than zero")
+      print("a is not larger than zero")
   ```
+* In Python, a code block is expressed by the *indent*.
+* Both `tab` and `spaces` are OK for the indent, but **do not mix them**.
 * You can add more conditions with the `elif` statement, as
   ```python
   a = 0
@@ -22,8 +24,6 @@
   ```
 
 ## for statement
-* In Python, a code block is expressed by the *indent*.
-* Both `tab` and `spaces` are OK for the indent, but **do not mix them**.
 * A `for` statement is written as follows:
   ```python
   for i in [0, 1, 2]:

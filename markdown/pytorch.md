@@ -1,5 +1,5 @@
 # PyTorch Basics
-* PyTorch is a deep learning library developed by Meta (Facebook).
+* PyTorch is a deep learning library originally developed by Meta (Facebook).
 * It provides tensors, which are like NumPy arrays but can also be used on GPU.
 * It also calculates the gradients automatically (automatic differentiation), which is needed to train neural networks.
 * In this page, we first train the simplest neural network. After that, the functions of PyTorch used in the later pages are explained one by one.
@@ -148,7 +148,7 @@ model = nn.Sequential(
 | Layer | Example | Role |
 |-------|---------|------|
 | `nn.Linear` | `nn.Linear(128, 64)` | Fully connected layer |
-| `nn.Flatten` | `nn.Flatten()` | Flatten tensor to 1D |
+| `nn.Flatten` | `nn.Flatten()` | Flatten each data to a 1D vector |
 
 * The layers for images (`nn.Conv2d` etc.) are in [Convolutional neural networks](./neural_network_cnn.md).
 
@@ -157,9 +157,9 @@ model = nn.Sequential(
 | Function | Example | Output Range | Use Case |
 |----------|---------|--------------|----------|
 | `nn.ReLU` | `nn.ReLU()` | [0, ∞) | General purpose |
-| `nn.LeakyReLU` | `nn.LeakyReLU(0.2)` | (-∞, ∞) | Avoid dead gradients |
-| `nn.Tanh` | `nn.Tanh()` | [-1, 1] | Image output |
-| `nn.Sigmoid` | `nn.Sigmoid()` | [0, 1] | Binary classification |
+| `nn.LeakyReLU` | `nn.LeakyReLU(0.2)` | (-∞, ∞) | Keep a small gradient for negative inputs |
+| `nn.Tanh` | `nn.Tanh()` | (-1, 1) | Image output |
+| `nn.Sigmoid` | `nn.Sigmoid()` | (0, 1) | Binary classification |
 
 ## Loss Functions
 * PyTorch has the loss functions as classes. For example, `nn.MSELoss()` gives the same value as `((output - y) ** 2).mean()` of the first example.

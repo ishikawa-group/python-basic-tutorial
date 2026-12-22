@@ -50,7 +50,7 @@
 
 ## comment
 * A comment starts with `#`. This is a single-line comment.
-* A comment with multiple lines is written between two `"""`.
+* The text between two `"""` can have multiple lines. It is actually a string, but it is often used as a comment with multiple lines.
   ```python
   # this is a comment.
 
@@ -75,7 +75,7 @@
 | //                       | floor division (truncation)  | 10//3 (becomes 3, not 3.3)         |
 | %                        | modulus                      | 10 % 3 (becomes 1)                 |
 | **Comparison operators** | -                            | -                                  |
-| ==                       | identical                    | a == 1 (returns True or False)     |
+| ==                       | equal                        | a == 1 (returns True or False)     |
 | $\gt$                    | greater than                 | a > 1                              |
 | $\lt$                    | less than                    | a < 1                              |
 | $\gt$=                   | greater than or equal        | a >= 1                             |
@@ -92,11 +92,11 @@
 | %=                       | replace after modulus        | a %= 2 means a = a % 2             |
 | **=                      | replace after power          | a **= 2 means a = a ** 2           |
 | //=                      | replace after floor          | a //= 2 means a = a // 2           |
-| &=                       | replace after logical and    | a &= 2 means a = a & 2             |
-| |=                       | replace after logical or     | a |= 2 means a = a | 2             |
+| &=                       | replace after bitwise and    | a &= 2 means a = a & 2             |
+| |=                       | replace after bitwise or     | a |= 2 means a = a | 2             |
 | **Others**               | -                            | -                                  |
 | in                       | membership operator          | a in ["a", "b", "c"]               |
-| is                       | identity operator            | a is 1                             |
+| is                       | identity operator            | a is None                          |
 
 ```python
 a = 1
